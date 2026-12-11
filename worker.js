@@ -3,132 +3,363 @@ const HTML = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BateuBet Green</title>
+<meta name="theme-color" content="#07130d">
+<title>BateuBet Green | Esportes e Cassino</title>
 <style>
+:root{
+ --bg:#07130d;
+ --panel:#102319;
+ --panel2:#142d20;
+ --green:#00d477;
+ --green2:#00a85d;
+ --white:#f5fff8;
+ --muted:#9bb3a3;
+ --border:#244733;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#07110d;color:white;font-family:Arial,sans-serif}
-header{padding:20px;background:#0d1d14;border-bottom:1px solid #24543a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:24px;font-weight:bold;color:#00d477}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Arial,Helvetica,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{
+ background:#0b1b12;border-bottom:1px solid var(--border);
+ padding:15px 4%;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;flex-wrap:wrap;
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--green)}
 nav{display:flex;gap:7px;flex-wrap:wrap}
-button{border:0;border-radius:8px;padding:12px;cursor:pointer;font-weight:bold}
-nav button{background:#20372a;color:white}
-.active,.action{background:#00d477;color:#07110d}
-main{max-width:1100px;margin:auto;padding:22px 15px}
+nav button{
+ background:transparent;color:#c6d8cc;border:0;
+ padding:11px 13px;border-radius:8px;font-weight:bold;
+}
+nav button:hover,nav button.active{
+ background:var(--green);color:#06130b;
+}
+.container{max-width:1250px;margin:auto;padding:25px 18px}
 section{display:none}
 section.show{display:block}
-.hero,.card{background:#102219;border:1px solid #254a34;border-radius:14px;padding:22px;margin-bottom:15px}
-.hero{background:linear-gradient(120deg,#17452d,#07110d);padding:38px}
-h1{font-size:36px}
-.green{color:#00d477}
-.muted{color:#a9bdb0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.tag{color:#00d477;font-size:12px;font-weight:bold}
-.odds{display:flex;gap:8px}
-.odds span{background:#243e2d;padding:12px;border-radius:7px;flex:1;text-align:center}
-input{width:100%;padding:12px;margin:8px 0;background:#07110d;border:1px solid #42614c;color:white;border-radius:7px}
-.notice{background:#1b3022;padding:14px;border-radius:9px;color:#c7d9cc}
-footer{text-align:center;color:#9aada2;padding:30px}
+.hero{
+ min-height:300px;border-radius:19px;padding:35px;
+ display:flex;align-items:center;
+ background:linear-gradient(110deg,#174d31,#10291b 60%,#07130d);
+ border:1px solid #28613e;margin-bottom:22px;
+}
+.hero-content{max-width:620px}
+.eyebrow{
+ color:var(--green);font-size:12px;font-weight:900;
+ letter-spacing:2px;text-transform:uppercase;
+}
+h1{font-size:clamp(32px,5vw,53px);margin:15px 0}
+h2{font-size:26px;margin:12px 0}
+h3{margin:10px 0}
+p{line-height:1.55}
+.muted{color:var(--muted)}
+.primary{
+ background:var(--green);color:#06130b;border:0;
+ padding:13px 20px;border-radius:9px;font-weight:900;
+}
+.secondary{
+ background:#203b2b;color:white;border:1px solid var(--border);
+ padding:12px 17px;border-radius:9px;font-weight:bold;
+}
+.notice{
+ padding:13px 16px;background:#172d20;
+ border:1px solid var(--border);border-radius:10px;
+ color:#c7ddce;margin:16px 0;
+}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin:20px 0;
+}
+.stat{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:12px;padding:17px;
+}
+.stat strong{display:block;color:var(--green);font-size:22px}
+.stat small{color:var(--muted)}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap;margin:25px 0 14px;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:14px;
+}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:13px;padding:18px;min-width:0;
+}
+.card:hover{border-color:var(--green)}
+.tag{
+ color:var(--green);font-size:11px;font-weight:900;
+ letter-spacing:1px;text-transform:uppercase;
+}
+.match{
+ background:var(--panel);border:1px solid var(--border);
+ padding:18px;border-radius:13px;
+}
+.teams{font-size:17px;font-weight:bold;margin:13px 0}
+.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.odd{
+ background:#203d2b;padding:11px 5px;
+ text-align:center;border-radius:8px;
+}
+.odd b{display:block;color:var(--green);margin-top:5px}
+.game-icon{
+ height:105px;border-radius:10px;
+ background:linear-gradient(135deg,#174c30,#0b1b12);
+ display:flex;align-items:center;justify-content:center;
+ font-size:43px;margin-bottom:13px;
+}
+.game-card button{width:100%;margin-top:12px}
+.search{
+ width:100%;max-width:420px;background:#102319;
+ border:1px solid var(--border);border-radius:9px;
+ color:white;padding:13px;
+}
+.category{
+ display:flex;gap:8px;flex-wrap:wrap;margin:16px 0;
+}
+.category button{
+ background:#183324;border:1px solid var(--border);
+ color:white;padding:10px 15px;border-radius:20px;
+}
+.category button.active{
+ background:var(--green);color:#06130b;
+}
+.account-box{max-width:520px}
+.account-box input{
+ width:100%;padding:13px;margin:7px 0;
+ background:#07130d;border:1px solid var(--border);
+ border-radius:8px;color:white;
+}
+footer{
+ border-top:1px solid var(--border);padding:28px 18px;
+ text-align:center;color:var(--muted);margin-top:35px;
+}
+.mobile-note{font-size:12px;color:var(--muted)}
+@media(max-width:650px){
+ .topbar{position:relative;padding:14px}
+ nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+ nav button{padding:10px 4px;font-size:12px}
+ .container{padding:18px 12px}
+ .hero{padding:25px 19px;min-height:260px}
+ .stats{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">BATEUBET <span class="green">GREEN</span></div>
-<nav>
-<button class="active" onclick="showPage('home',this)">Início</button>
-<button onclick="showPage('sports',this)">Esportes</button>
-<button onclick="showPage('live',this)">Ao vivo</button>
-<button onclick="showPage('casino',this)">Cassino PG</button>
-<button onclick="showPage('account',this)">Minha conta</button>
-</nav>
+
+<header class="topbar">
+ <div class="logo">BATEUBET <span>GREEN</span></div>
+ <nav>
+  <button class="active" data-page="home">Início</button>
+  <button data-page="sports">Esportes</button>
+  <button data-page="live">Ao vivo</button>
+  <button data-page="casino">Cassino</button>
+  <button data-page="account">Minha conta</button>
+ </nav>
 </header>
-<main>
+
+<main class="container">
+
 <section id="home" class="show">
-<div class="hero">
-<div class="tag">PLATAFORMA DEMONSTRATIVA</div>
-<h1>Bem-vindo à <span class="green">BateuBet Green</span></h1>
-<p>Esportes e entretenimento em uma experiência moderna.</p>
-<button class="action" onclick="showPage('sports')">Explorar esportes</button>
-</div>
-<div class="notice">Esta é uma demonstração. Não aceita apostas nem movimenta dinheiro real.</div>
-<div class="grid">
-<div class="card"><h3>⚽ Esportes</h3><p class="muted">Central esportiva demonstrativa.</p></div>
-<div class="card"><h3>🎰 Cassino PG</h3><p class="muted">Catálogo visual de jogos.</p></div>
-<div class="card"><h3>👤 Minha conta</h3><p class="muted">Interface de demonstração.</p></div>
-</div>
+ <div class="hero">
+  <div class="hero-content">
+   <div class="eyebrow">Sua experiência de entretenimento</div>
+   <h1>O jogo é viver a <span style="color:#00d477">emoção.</span></h1>
+   <p>Esportes e entretenimento em um ambiente moderno, com a identidade BateuBet Green.</p>
+   <button class="primary" data-page="sports">EXPLORAR ESPORTES</button>
+   <button class="secondary" data-page="casino">CONHECER CASSINO</button>
+  </div>
+ </div>
+
+ <div class="notice">
+  AMBIENTE DEMONSTRATIVO — não aceita apostas, depósitos ou saques.
+ </div>
+
+ <div class="stats">
+  <div class="stat"><strong>ESPORTES</strong><small>Central esportiva demonstrativa</small></div>
+  <div class="stat"><strong>CASSINO</strong><small>Catálogo ilustrativo de jogos</small></div>
+  <div class="stat"><strong>GREEN</strong><small>Nossa identidade, nossa marca</small></div>
+ </div>
+
+ <div class="section-head">
+  <h2>Explore a plataforma</h2>
+ </div>
+ <div class="grid">
+  <div class="card">
+   <div class="tag">01 · Esportes</div>
+   <h3>Central esportiva</h3>
+   <p class="muted">Confira partidas e cotações fictícias de demonstração.</p>
+   <button class="secondary" data-page="sports">Ver esportes →</button>
+  </div>
+  <div class="card">
+   <div class="tag">02 · Cassino</div>
+   <h3>Universo de jogos</h3>
+   <p class="muted">Conheça o catálogo visual de títulos.</p>
+   <button class="secondary" data-page="casino">Ver catálogo →</button>
+  </div>
+  <div class="card">
+   <div class="tag">03 · Usuário</div>
+   <h3>Área pessoal</h3>
+   <p class="muted">Conheça a interface demonstrativa do usuário.</p>
+   <button class="secondary" data-page="account">Minha conta →</button>
+  </div>
+ </div>
 </section>
+
 <section id="sports">
-<h2>⚽ Central de esportes</h2>
-<p class="muted">Partidas e cotações fictícias, apenas para demonstração.</p>
-<div id="sportsList" class="grid"></div>
+ <div class="eyebrow">BateuBet Green Sports</div>
+ <h1>Central de esportes</h1>
+ <p class="muted">Partidas e odds fictícias para demonstração visual.</p>
+ <div class="notice">As cotações abaixo não são reais e não permitem realizar apostas.</div>
+ <div class="category">
+  <button class="active">Todos</button>
+  <button>Futebol</button>
+  <button>Campeonatos</button>
+ </div>
+ <div id="sportsList" class="grid"></div>
 </section>
+
 <section id="live">
-<h2>🔴 Ao vivo</h2>
-<div class="notice">A conexão com um fornecedor de dados esportivos ainda não foi configurada.</div>
+ <div class="eyebrow">Acompanhamento</div>
+ <h1>Ao vivo</h1>
+ <div class="card">
+  <h2>🔴 Central ao vivo</h2>
+  <p class="muted">A conexão com fornecedores de dados esportivos ainda não foi contratada ou configurada.</p>
+  <p>Esta área está preparada visualmente para receber informações autorizadas no futuro.</p>
+ </div>
 </section>
+
 <section id="casino">
-<h2>🎰 Catálogo PG Soft</h2>
-<p class="muted">Catálogo demonstrativo. Jogos originais dependem de integração autorizada.</p>
-<div id="gamesList" class="grid"></div>
+ <div class="eyebrow">BateuBet Green Casino</div>
+ <h1>Universo de jogos</h1>
+ <p class="muted">Catálogo visual demonstrativo. Jogos originais dependem de integração autorizada.</p>
+ <input class="search" id="gameSearch" placeholder="Pesquisar jogo...">
+ <div class="category">
+  <button class="active" data-filter="all">Todos</button>
+  <button data-filter="fortune">Fortune</button>
+  <button data-filter="adventure">Aventura</button>
+  <button data-filter="other">Outros</button>
+ </div>
+ <div id="gamesList" class="grid"></div>
+ <p class="mobile-note">Os cartões representam títulos de catálogo. Nenhum jogo está conectado ou disponível para jogar.</p>
 </section>
+
 <section id="account">
-<h2>Minha conta</h2>
-<div class="card">
-<p class="muted">Interface ilustrativa, sem cadastro real.</p>
-<input placeholder="Nome fictício">
-<input type="email" placeholder="E-mail de exemplo">
-<button class="action" onclick="alert('Demonstração: nenhum cadastro foi realizado.')">Testar interface</button>
-</div>
+ <div class="eyebrow">Área do usuário</div>
+ <h1>Minha conta</h1>
+ <div class="card account-box">
+  <h2>Bem-vindo à BateuBet Green</h2>
+  <p class="muted">Esta é uma interface de demonstração. Nenhum cadastro ou login real será realizado.</p>
+  <input placeholder="Nome fictício" disabled>
+  <input placeholder="E-mail de exemplo" disabled>
+  <button class="primary" disabled>Cadastro futuro</button>
+  <p class="mobile-note">A funcionalidade de cadastro será desenvolvida posteriormente com banco de dados, autenticação e controles de segurança.</p>
+ </div>
 </section>
+
 </main>
-<footer>BateuBet Green · Projeto demonstrativo · 2026</footer>
-<script>function showPage(id,btn){
- document.querySelectorAll('main section').forEach(s=>s.classList.remove('show'));
- document.getElementById(id).classList.add('show');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
+
+<footer>
+ <div class="logo">BATEUBET <span>GREEN</span></div>
+ <p>Projeto demonstrativo · 2026</p>
+ <p class="mobile-note">Sem apostas, pagamentos ou movimentação de dinheiro real.</p>
+</footer>
+
+<script>
+function showPage(id){
+ document.querySelectorAll('main section').forEach(function(s){
+  s.classList.remove('show');
+ });
+ var page=document.getElementById(id);
+ if(page){page.classList.add('show');}
+ document.querySelectorAll('nav button').forEach(function(b){
+  b.classList.toggle('active',b.getAttribute('data-page')===id);
+ });
  window.scrollTo(0,0);
 }
 
-const matches=[
+document.addEventListener('click',function(e){
+ var button=e.target.closest('[data-page]');
+ if(button){showPage(button.getAttribute('data-page'));}
+});
+
+var matches=[
  {league:'Brasileirão · Exemplo',home:'Santos',away:'Palmeiras',odds:['2.40','3.20','2.70']},
  {league:'Premier League · Exemplo',home:'Arsenal',away:'Liverpool',odds:['2.10','3.40','3.00']},
  {league:'La Liga · Exemplo',home:'Real Madrid',away:'Barcelona',odds:['2.20','3.50','2.80']},
  {league:'Champions · Exemplo',home:'Bayern',away:'PSG',odds:['2.00','3.60','3.10']}
 ];
 
-document.getElementById('sportsList').innerHTML = matches.map(m =>
-  '<div class="card">' +
-  '<div class="tag">' + m.league + '</div>' +
-  '<h3>' + m.home + ' × ' + m.away + '</h3>' +
-  '<p class="muted">Cotações fictícias</p>' +
-  '<div class="odds">' +
-  '<span>1<br><b>' + m.odds[0] + '</b></span>' +
-  '<span>X<br><b>' + m.odds[1] + '</b></span>' +
-  '<span>2<br><b>' + m.odds[2] + '</b></span>' +
-  '</div>' +
-  '</div>'
-).join('');
+document.getElementById('sportsList').innerHTML=matches.map(function(m){
+ return '<article class="match">'+
+ '<div class="tag">'+m.league+'</div>'+
+ '<div class="teams">'+m.home+' × '+m.away+'</div>'+
+ '<p class="muted">Cotação ilustrativa</p>'+
+ '<div class="odds">'+
+ '<div class="odd">1<b>'+m.odds[0]+'</b></div>'+
+ '<div class="odd">X<b>'+m.odds[1]+'</b></div>'+
+ '<div class="odd">2<b>'+m.odds[2]+'</b></div>'+
+ '</div></article>';
+}).join('');
 
-const games=[
-'Fortune Tiger','Fortune Ox','Fortune Rabbit','Fortune Mouse',
-'Fortune Dragon','Fortune Snake','Fortune Horse','Fortune Panda',
-'Fortune Gods','Dragon Hatch','Dragon Tiger Luck','Double Fortune',
-'Lucky Neko','Ways of the Qilin','Wild Bandito','Treasures of Aztec',
-'Ganesha Gold','Mahjong Ways','Mahjong Ways 2','Candy Burst',
-'Caishen Wins','Prosperity Fortune Tree','Gem Saviour','Gem Saviour Sword',
-'Medusa','The Great Icescape','Bikini Paradise','Dreams of Macau',
-'Rise of Apollo','Queen of Bounty','Cocktail Nights'
+var games=[
+ {name:'Fortune Tiger',category:'fortune',emoji:'🐯'},
+ {name:'Fortune Ox',category:'fortune',emoji:'🐂'},
+ {name:'Fortune Rabbit',category:'fortune',emoji:'🐰'},
+ {name:'Fortune Mouse',category:'fortune',emoji:'🐭'},
+ {name:'Fortune Dragon',category:'fortune',emoji:'🐉'},
+ {name:'Fortune Snake',category:'fortune',emoji:'🐍'},
+ {name:'Fortune Horse',category:'fortune',emoji:'🐎'},
+ {name:'Fortune Panda',category:'fortune',emoji:'🐼'},
+ {name:'Wild Bandito',category:'adventure',emoji:'🤠'},
+ {name:'Treasures of Aztec',category:'adventure',emoji:'🏺'},
+ {name:'Dragon Hatch',category:'adventure',emoji:'🐲'},
+ {name:'The Great Icescape',category:'adventure',emoji:'❄️'},
+ {name:'Mahjong Ways',category:'other',emoji:'🀄'},
+ {name:'Lucky Neko',category:'other',emoji:'🐱'},
+ {name:'Ganesha Gold',category:'other',emoji:'✨'},
+ {name:'Queen of Bounty',category:'adventure',emoji:'👑'}
 ];
 
-document.getElementById('gamesList').innerHTML = games.map(g =>
-  '<div class="card">' +
-  '<div class="tag">CATÁLOGO PG SOFT</div>' +
-  '<h3>🎮 ' + g + '</h3>' +
-  '<p class="muted">Título apresentado para fins demonstrativos.</p>' +
-  '<button class="action" onclick="alert(&quot;Jogo não integrado. Catálogo demonstrativo.&quot;)">Ver demonstração</button>' +
-  '</div>'
-).join('');
+var activeFilter='all';
 
+function renderGames(){
+ var search=document.getElementById('gameSearch').value.toLowerCase();
+ var filtered=games.filter(function(g){
+  var categoryOk=activeFilter==='all'||g.category===activeFilter;
+  return categoryOk&&g.name.toLowerCase().includes(search);
+ });
+ document.getElementById('gamesList').innerHTML=filtered.map(function(g){
+  return '<article class="card game-card">'+
+   '<div class="game-icon">'+g.emoji+'</div>'+
+   '<div class="tag">CATÁLOGO DEMONSTRATIVO</div>'+
+   '<h3>'+g.name+'</h3>'+
+   '<p class="muted">Título ilustrativo · Integração futura</p>'+
+   '<button class="secondary" type="button" disabled>Em breve</button>'+
+   '</article>';
+ }).join('');
+}
+
+document.getElementById('gameSearch').addEventListener('input',renderGames);
+
+document.querySelectorAll('[data-filter]').forEach(function(button){
+ button.addEventListener('click',function(){
+  activeFilter=button.getAttribute('data-filter');
+  document.querySelectorAll('[data-filter]').forEach(function(b){
+   b.classList.toggle('active',b===button);
+  });
+  renderGames();
+ });
+});
+
+renderGames();
 </script>
 </body>
 </html>`;
