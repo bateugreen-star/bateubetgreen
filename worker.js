@@ -436,9 +436,9 @@ async function renderAccount(mode) {
     '<label for="demoNickname">Apelido fictício</label>' +
     '<input class="form-input" id="demoNickname" maxlength="18" placeholder="Ex.: GreenPlayer">') +
    '<label for="demoPhone">Telefone de teste com DDD</label>' +
-   '<input class="form-input" id="demoPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="DDD + número (10 ou 11 dígitos)">' +
+   '<input class="form-input" id="demoPhone" type="tel" maxlength="15" placeholder="Ex.: 35999990000">' +
    '<label for="demoPassword">Senha de teste</label>' +
-   '<input class="form-input" id="demoPassword" type="password" inputmode="numeric" autocomplete="new-password" maxlength="128" placeholder="Mínimo de 6 números">' +
+   '<input class="form-input" id="demoPassword" type="password" maxlength="128" placeholder="Mínimo de 6 números">' +
    '<button class="primary" id="demoSubmit">' +
     (loginMode ? 'ENTRAR' : 'CRIAR CONTA DEMO') +
    '</button>' +
@@ -472,13 +472,13 @@ async function renderAccount(mode) {
    }
   }
 
-  if (!/^(\d{10}|\d{11})$/.test(phone)) {
+  if (!/^\d+$/.test(phone) || (phone.length !== 10 && phone.length !== 11)) {
    msg.textContent = 'Informe um telefone fictício de teste com DDD e 10 ou 11 números.';
    return;
   }
 
-  if (!/^\d{6,128}$/.test(password)) {
-   msg.textContent = 'A senha deve conter somente números e ter pelo menos 6 dígitos.';
+  if (!loginMode && !/^\d{6,128}$/.test(password)) {
+   msg.textContent = 'A senha de teste deve ter pelo menos 6 números.';
    return;
   }
 
@@ -639,11 +639,11 @@ async function handleApi(request, env, url) {
     if (!/^[a-zA-Z0-9 _-]+$/.test(nickname)) {
       return jsonResponse({ error: "Use apenas letras, n\xFAmeros, espa\xE7os, h\xEDfen ou underline no apelido." }, 400);
     }
-    if (!/^(\d{10}|\d{11})$/.test(phone)) {
+    if (!/^\d+$/.test(phone) || (phone.length !== 10 && phone.length !== 11)) {
       return jsonResponse({ error: "Informe um telefone brasileiro com DDD." }, 400);
     }
     if (!/^\d{6,128}$/.test(password)) {
-      return jsonResponse({ error: "A senha deve conter somente números e ter pelo menos 6 dígitos." }, 400);
+      return jsonResponse({ error: "A senha deve conter pelo menos 6 números." }, 400);
     }
     var userId = randomToken(18);
     var salt = randomToken(16);
