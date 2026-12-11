@@ -806,7 +806,7 @@ var worker_default = {
        try {
         return await handleApi(request, env, url);
       } catch (error) {
-        console.error("ERRO DETALHADO DA API:", url.pathname, error);
+       console.error("ERRO DETALHADO DA API:", url.pathname, "NOME:", error?.name, "MENSAGEM:", error?.message, "PILHA:", error?.stack);
         return jsonResponse({ error: "Erro interno. Consulte os logs." }, 500);
       }
     }
