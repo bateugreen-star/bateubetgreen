@@ -438,7 +438,7 @@ async function renderAccount(mode) {
    '<label for="demoPhone">Telefone de teste com DDD</label>' +
    '<input class="form-input" id="demoPhone" type="tel" maxlength="15" placeholder="Ex.: 35999990000">' +
    '<label for="demoPassword">Senha de teste</label>' +
-   '<input class="form-input" id="demoPassword" type="password" maxlength="128" placeholder="Mínimo de 6 números">' +
+   '<input class="form-input" id="demoPassword" type="password" inputmode="numeric" maxlength="128" placeholder="Mínimo de 6 números">' +
    '<button class="primary" id="demoSubmit">' +
     (loginMode ? 'ENTRAR' : 'CRIAR CONTA DEMO') +
    '</button>' +
@@ -455,7 +455,7 @@ async function renderAccount(mode) {
  document.getElementById('demoSubmit').addEventListener('click', async function () {
   var msg = document.getElementById('accountMessage');
   var button = document.getElementById('demoSubmit');
-  var phone = document.getElementById('demoPhone').value.replace(/\D/g, '');
+  var phone = document.getElementById('demoPhone').value.replace(/[^0-9]/g, '');
   var password = document.getElementById('demoPassword').value;
 
   var body = {
@@ -472,13 +472,13 @@ async function renderAccount(mode) {
    }
   }
 
-  if (!/^\d+$/.test(phone) || (phone.length !== 10 && phone.length !== 11)) {
+  if (!/^([0-9]{10}|[0-9]{11})$/.test(phone)) {
    msg.textContent = 'Informe um telefone fictício de teste com DDD e 10 ou 11 números.';
    return;
   }
 
-  if (!loginMode && !/^\d{6,128}$/.test(password)) {
-   msg.textContent = 'A senha de teste deve ter pelo menos 6 números.';
+  if (!/^[0-9]{6,128}$/.test(password)) {
+   msg.textContent = 'A senha deve conter somente números e ter pelo menos 6 dígitos.';
    return;
   }
 
@@ -639,11 +639,11 @@ async function handleApi(request, env, url) {
     if (!/^[a-zA-Z0-9 _-]+$/.test(nickname)) {
       return jsonResponse({ error: "Use apenas letras, n\xFAmeros, espa\xE7os, h\xEDfen ou underline no apelido." }, 400);
     }
-    if (!/^\d+$/.test(phone) || (phone.length !== 10 && phone.length !== 11)) {
+    if (!/^([0-9]{10}|[0-9]{11})$/.test(phone)) {
       return jsonResponse({ error: "Informe um telefone brasileiro com DDD." }, 400);
     }
-    if (!/^\d{6,128}$/.test(password)) {
-      return jsonResponse({ error: "A senha deve conter pelo menos 6 números." }, 400);
+    if (!/^[0-9]{6,128}$/.test(password)) {
+      return jsonResponse({ error: "A senha deve conter somente números e ter entre 6 e 128 dígitos." }, 400);
     }
     var userId = randomToken(18);
     var salt = randomToken(16);
