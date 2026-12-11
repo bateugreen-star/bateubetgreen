@@ -436,9 +436,9 @@ async function renderAccount(mode) {
     '<label for="demoNickname">Apelido fictício</label>' +
     '<input class="form-input" id="demoNickname" maxlength="18" placeholder="Ex.: GreenPlayer">') +
    '<label for="demoPhone">Telefone de teste com DDD</label>' +
-   '<input class="form-input" id="demoPhone" type="tel" maxlength="15" placeholder="Ex.: 35999990000">' +
+   '<input class="form-input" id="demoPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="DDD + número (10 ou 11 dígitos)">' +
    '<label for="demoPassword">Senha de teste</label>' +
-   '<input class="form-input" id="demoPassword" type="password" maxlength="128" placeholder="Mínimo de 10 caracteres">' +
+   '<input class="form-input" id="demoPassword" type="password" inputmode="numeric" autocomplete="new-password" maxlength="128" placeholder="Mínimo de 6 números">' +
    '<button class="primary" id="demoSubmit">' +
     (loginMode ? 'ENTRAR' : 'CRIAR CONTA DEMO') +
    '</button>' +
@@ -477,8 +477,8 @@ async function renderAccount(mode) {
    return;
   }
 
-  if (password.length < 10) {
-   msg.textContent = 'A senha de teste precisa ter pelo menos 10 caracteres.';
+  if (!/^\d{6,128}$/.test(password)) {
+   msg.textContent = 'A senha deve conter somente números e ter pelo menos 6 dígitos.';
    return;
   }
 
@@ -642,8 +642,8 @@ async function handleApi(request, env, url) {
     if (!/^(\d{10}|\d{11})$/.test(phone)) {
       return jsonResponse({ error: "Informe um telefone brasileiro com DDD." }, 400);
     }
-    if (password.length < 10 || password.length > 128) {
-      return jsonResponse({ error: "A senha deve ter entre 10 e 128 caracteres." }, 400);
+    if (!/^\d{6,128}$/.test(password)) {
+      return jsonResponse({ error: "A senha deve conter somente números e ter pelo menos 6 dígitos." }, 400);
     }
     var userId = randomToken(18);
     var salt = randomToken(16);
