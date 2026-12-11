@@ -291,48 +291,307 @@ renderGames();renderAccount();
 </body>
 </html>`;
 
-export default {
- async fetch(request) {
-  const url = new URL(request.url);
+/* AUTENTICAÇÃO BATEUBET GREEN — CLOUDFLARE D1 */
 
-  if(url.pathname === "/" || url.pathname === "/index.html"){
-   return new Response(HTML,{
-    headers:{
-     "content-type":"text/html;charset=UTF-8",
-     "cache-control":"no-store"
-    }
-   });
-  }
-
-  if(url.pathname === "/api/status"){
-   return Response.json({
-    status:"demo",
-    platform:"BateuBet Green",
-    edition:"premium-lobby-3",
-    realMoney:false,
-    originalGames:true,
-    demoProfile:true,
-    pgSoft:{
-     integrationReady:"pending",
-     connected:false,
-     credentialsConfigured:false,
-     authorized:false
-    }
-   });
-  }
-
-  if(url.pathname === "/api/integrations/pgsoft"){
-   return Response.json({
-    provider:"PG Soft",
-    status:"pending",
-    connected:false,
-    message:"Aguardando contrato, autorização do fornecedor e credenciais oficiais."
-   });
-  }
-
-  return new Response("BateuBet Green - Página não encontrada",{
-   status:404,
-   headers:{"content-type":"text/plain;charset=UTF-8"}
+function jsonResponse(data, status, extraHeaders) {
+  return new Response(JSON.stringify(data), {
+    status: status || 200,
+    headers: Object.assign({
+      "content-type": "application/json;charset=UTF-8",
+      "cache-control": "no-store"
+    }, extraHeaders || {})
   });
- }
+}
+
+function randomToken(bytes) {
+  var data = crypto.getRandomValues(new Uint8Array(bytes || 32));
+  var binary = "";
+  for (var i = 0; i < data.length; i++) {
+    binary += String.fromCharCode(data[i]);
+  }
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+async function sha256(value) {
+  var data = new TextEncoder().encode(value);
+  var digest = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(digest))
+    .map(function (b) { return b.toString(16).padStart(2, "0"); })
+    .join("");
+}
+
+async function passwordHash(password, salt) {
+  var encoder = new TextEncoder();
+  var key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
+  );
+
+  var bits = await crypto.subtle.deriveBits({
+    name: "PBKDF2",
+    salt: encoder.encode(salt),
+    iterations: 210000,
+    hash: "SHA-256"
+  }, key, 256);
+
+  return Array.from(new Uint8Array(bits))
+    .map(function (b) { return b.toString(16).padStart(2, "0"); })
+    .join("");
+}
+
+function getCookie(request, name) {
+  var header = request.headers.get("Cookie") || "";
+  var parts = header.split(";");
+  for (var i = 0; i < parts.length; i++) {
+    var pair = parts[i].trim().split("=");
+    if (pair[0] === name) return pair.slice(1).join("=");
+  }
+  return "";
+}
+
+function sessionCookie(token, maxAge) {
+  return "bbg_session=" + token +
+    "; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=" + maxAge;
+}
+
+function clearSessionCookie() {
+  return "bbg_session=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0";
+}
+
+async function readSession(request, db) {
+  var token = getCookie(request, "bbg_session");
+  if (!token) return null;
+
+  var tokenHash = await sha256(token);
+  var result = await db.prepare(
+    "SELECT users.id, users.nickname, users.phone, sessions.expires_at " +
+    "FROM sessions JOIN users ON users.id = sessions.user_id " +
+    "WHERE sessions.id = ? AND sessions.expires_at > ?"
+  ).bind(tokenHash, new Date().toISOString()).first();
+
+  return result || null;
+}
+
+async function handleApi(request, env, url) {
+  if (!env.DB) {
+    return jsonResponse({ error: "Banco D1 não conectado ao Worker." }, 500);
+  }
+
+  if (request.method !== "POST" && url.pathname !== "/api/me") {
+    return jsonResponse({ error: "Método não permitido." }, 405, {
+      "allow": "GET, POST"
+    });
+  }
+
+  var origin = request.headers.get("Origin");
+  if (origin && origin !== url.origin) {
+    return jsonResponse({ error: "Origem não autorizada." }, 403);
+  }
+
+  var db = env.DB;
+
+  if (url.pathname === "/api/register") {
+    if (request.method !== "POST") {
+      return jsonResponse({ error: "Método não permitido." }, 405);
+    }
+
+    var body;
+    try {
+      body = await request.json();
+    } catch (e) {
+      return jsonResponse({ error: "Dados inválidos." }, 400);
+    }
+
+    var nickname = String(body.nickname || "").trim();
+    var phone = String(body.phone || "").replace(/\D/g, "");
+    var password = String(body.password || "");
+
+    if (nickname.length < 3 || nickname.length > 18) {
+      return jsonResponse({ error: "O apelido deve ter entre 3 e 18 caracteres." }, 400);
+    }
+
+    if (!/^[a-zA-Z0-9 _-]+$/.test(nickname)) {
+      return jsonResponse({ error: "Use apenas letras, números, espaços, hífen ou underline no apelido." }, 400);
+    }
+
+    if (!/^(\d{10}|\d{11})$/.test(phone)) {
+      return jsonResponse({ error: "Informe um telefone brasileiro com DDD." }, 400);
+    }
+
+    if (password.length < 10 || password.length > 128) {
+      return jsonResponse({ error: "A senha deve ter entre 10 e 128 caracteres." }, 400);
+    }
+
+    var userId = randomToken(18);
+    var salt = randomToken(16);
+    var hash = await passwordHash(password, salt);
+
+    try {
+      await db.prepare(
+        "INSERT INTO users (id, nickname, phone, password_hash, password_salt) VALUES (?, ?, ?, ?, ?)"
+      ).bind(userId, nickname, phone, hash, salt).run();
+    } catch (e) {
+      return jsonResponse({ error: "Não foi possível criar a conta. Verifique se o telefone já está cadastrado." }, 409);
+    }
+
+    var sessionToken = randomToken(32);
+    var sessionId = await sha256(sessionToken);
+    var expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+
+    await db.prepare(
+      "INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)"
+    ).bind(sessionId, userId, expires).run();
+
+    return jsonResponse({
+      ok: true,
+      user: { id: userId, nickname: nickname, phone: phone }
+    }, 201, {
+      "set-cookie": sessionCookie(sessionToken, 7 * 24 * 60 * 60)
+    });
+  }
+
+  if (url.pathname === "/api/login") {
+    if (request.method !== "POST") {
+      return jsonResponse({ error: "Método não permitido." }, 405);
+    }
+
+    var loginBody;
+    try {
+      loginBody = await request.json();
+    } catch (e) {
+      return jsonResponse({ error: "Dados inválidos." }, 400);
+    }
+
+    var loginPhone = String(loginBody.phone || "").replace(/\D/g, "");
+    var loginPassword = String(loginBody.password || "");
+
+    var account = await db.prepare(
+      "SELECT id, nickname, phone, password_hash, password_salt FROM users WHERE phone = ?"
+    ).bind(loginPhone).first();
+
+    if (!account || loginPassword.length > 128) {
+      return jsonResponse({ error: "Telefone ou senha incorretos." }, 401);
+    }
+
+    var candidateHash = await passwordHash(loginPassword, account.password_salt);
+    if (candidateHash !== account.password_hash) {
+      return jsonResponse({ error: "Telefone ou senha incorretos." }, 401);
+    }
+
+    var loginToken = randomToken(32);
+    var loginSessionId = await sha256(loginToken);
+    var loginExpires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+
+    await db.prepare(
+      "INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)"
+    ).bind(loginSessionId, account.id, loginExpires).run();
+
+    return jsonResponse({
+      ok: true,
+      user: { id: account.id, nickname: account.nickname, phone: account.phone }
+    }, 200, {
+      "set-cookie": sessionCookie(loginToken, 7 * 24 * 60 * 60)
+    });
+  }
+
+  if (url.pathname === "/api/me") {
+    if (request.method !== "GET") {
+      return jsonResponse({ error: "Método não permitido." }, 405);
+    }
+
+    var user = await readSession(request, db);
+    if (!user) {
+      return jsonResponse({ authenticated: false }, 200, {
+        "set-cookie": clearSessionCookie()
+      });
+    }
+
+    return jsonResponse({
+      authenticated: true,
+      user: {
+        id: user.id,
+        nickname: user.nickname,
+        phone: user.phone
+      }
+    });
+  }
+
+  if (url.pathname === "/api/logout") {
+    if (request.method !== "POST") {
+      return jsonResponse({ error: "Método não permitido." }, 405);
+    }
+
+    var logoutToken = getCookie(request, "bbg_session");
+    if (logoutToken) {
+      await db.prepare("DELETE FROM sessions WHERE id = ?")
+        .bind(await sha256(logoutToken)).run();
+    }
+
+    return jsonResponse({ ok: true }, 200, {
+      "set-cookie": clearSessionCookie()
+    });
+  }
+
+  return jsonResponse({ error: "Rota não encontrada." }, 404);
+}
+
+export default {
+  async fetch(request, env) {
+    var url = new URL(request.url);
+
+    if (url.pathname === "/" || url.pathname === "/index.html") {
+      return new Response(HTML, {
+        headers: {
+          "content-type": "text/html;charset=UTF-8",
+          "cache-control": "no-store"
+        }
+      });
+    }
+
+    if (url.pathname === "/api/register" ||
+        url.pathname === "/api/login" ||
+        url.pathname === "/api/logout" ||
+        url.pathname === "/api/me") {
+      try {
+        return await handleApi(request, env, url);
+      } catch (error) {
+        return jsonResponse({ error: "Erro interno. Tente novamente." }, 500);
+      }
+    }
+
+    if (url.pathname === "/api/status") {
+      return Response.json({
+        status: "demo",
+        platform: "BateuBet Green",
+        edition: "premium-lobby-4",
+        realMoney: false,
+        originalGames: true,
+        d1Connected: !!env.DB,
+        authentication: "enabled",
+        pgSoft: {
+          integrationReady: "pending",
+          connected: false,
+          credentialsConfigured: false,
+          authorized: false
+        }
+      });
+    }
+
+    if (url.pathname === "/api/integrations/pgsoft") {
+      return Response.json({
+        provider: "PG Soft",
+        status: "pending",
+        connected: false,
+        message: "Aguardando contrato, autorização do fornecedor e credenciais oficiais."
+      });
+    }
+
+    return new Response("BateuBet Green - Página não encontrada", {
+      status: 404,
+      headers: { "content-type": "text/plain;charset=UTF-8" }
+    });
+  }
 };
