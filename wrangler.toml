@@ -1,3 +1,4 @@
-name = "bateubetgreen"
-main = "worker.js"
-compatibility_date = "2026-12-11"
+[[d1_databases]]
+binding = "DB"
+database_name = "bateubetgreen-db"
+database_id = "adbaf90a-ad3b-4045-8651-97b906962a3f"
