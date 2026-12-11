@@ -96,17 +96,18 @@ const matches=[
  {league:'Champions · Exemplo',home:'Bayern',away:'PSG',odds:['2.00','3.60','3.10']}
 ];
 
-document.getElementById('sportsList').innerHTML=matches.map(m=>`
-<div class="card">
-<div class="tag">${m.league}</div>
-<h3>${m.home} × ${m.away}</h3>
-<p class="muted">Cotações fictícias</p>
-<div class="odds">
-<span>1<br><b>${m.odds[0]}</b></span>
-<span>X<br><b>${m.odds[1]}</b></span>
-<span>2<br><b>${m.odds[2]}</b></span>
-</div>
-</div>`).join('');
+document.getElementById('sportsList').innerHTML = matches.map(m =>
+  '<div class="card">' +
+  '<div class="tag">' + m.league + '</div>' +
+  '<h3>' + m.home + ' × ' + m.away + '</h3>' +
+  '<p class="muted">Cotações fictícias</p>' +
+  '<div class="odds">' +
+  '<span>1<br><b>' + m.odds[0] + '</b></span>' +
+  '<span>X<br><b>' + m.odds[1] + '</b></span>' +
+  '<span>2<br><b>' + m.odds[2] + '</b></span>' +
+  '</div>' +
+  '</div>'
+).join('');
 
 const games=[
 'Fortune Tiger','Fortune Ox','Fortune Rabbit','Fortune Mouse',
