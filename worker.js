@@ -570,7 +570,7 @@ async function passwordHash(password, salt) {
   var bits = await crypto.subtle.deriveBits({
     name: "PBKDF2",
     salt: encoder.encode(salt),
-    iterations: 21e4,
+   iterations: 100000,
     hash: "SHA-256"
   }, key, 256);
   return Array.from(new Uint8Array(bits)).map(function(b) {
