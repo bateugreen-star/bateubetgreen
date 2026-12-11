@@ -125,7 +125,7 @@ document.getElementById('gamesList').innerHTML = games.map(g =>
   '<div class="tag">CATÁLOGO PG SOFT</div>' +
   '<h3>🎮 ' + g + '</h3>' +
   '<p class="muted">Título apresentado para fins demonstrativos.</p>' +
-  '<button class="action" onclick="alert(\'Jogo não integrado. Catálogo demonstrativo.\')">Ver demonstração</button>' +
+  '<button class="action" onclick="alert(&quot;Jogo não integrado. Catálogo demonstrativo.&quot;)">Ver demonstração</button>' +
   '</div>'
 ).join('');
 
