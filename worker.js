@@ -803,10 +803,11 @@ var worker_default = {
       });
     }
     if (url.pathname === "/api/register" || url.pathname === "/api/login" || url.pathname === "/api/logout" || url.pathname === "/api/me" || url.pathname === "/api/wallet" || url.pathname === "/api/wallet/demo-credit") {
-      try {
+       try {
         return await handleApi(request, env, url);
       } catch (error) {
-        return jsonResponse({ error: "Erro interno. Tente novamente." }, 500);
+        console.error("ERRO DETALHADO DA API:", url.pathname, error);
+        return jsonResponse({ error: "Erro interno. Consulte os logs." }, 500);
       }
     }
     if (url.pathname === "/api/status") {
