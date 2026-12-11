@@ -430,7 +430,7 @@ export default {
   });
  }
 };
-   headers:{"content-type":"text/plain;charset=UTF-8"}
-  });
- }
+  headers:{"content-type":"text/plain;charset=UTF-8"}
+ });
+}
 };
