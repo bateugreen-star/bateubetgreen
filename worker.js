@@ -578,7 +578,7 @@ async function passwordHash(password, salt) {
   var bits = await crypto.subtle.deriveBits({
     name: "PBKDF2",
     salt: encoder.encode(salt),
-    iterations: 21e4,
+    iterations: 100000,
     hash: "SHA-256"
   }, key, 256);
   return Array.from(new Uint8Array(bits)).map(function(b) {
@@ -661,19 +661,27 @@ async function handleApi(request, env, url) {
     var userId = randomToken(18);
     var salt = randomToken(16);
     var hash = await passwordHash(password, salt);
-    try {
-      await db.prepare(
-        "INSERT INTO users (id, nickname, phone, password_hash, password_salt) VALUES (?, ?, ?, ?, ?)"
-      ).bind(userId, nickname, phone, hash, salt).run();
-    } catch (e) {
-      return jsonResponse({ error: "N\xE3o foi poss\xEDvel criar a conta. Verifique se o telefone j\xE1 est\xE1 cadastrado." }, 409);
-    }
     var sessionToken = randomToken(32);
     var sessionId = await sha256(sessionToken);
     var expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1e3).toISOString();
-    await db.prepare(
-      "INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)"
-    ).bind(sessionId, userId, expires).run();
+    try {
+      // D1 batch executa as duas inserções em uma única transação.
+      // Assim, não fica usuário criado sem a respectiva sessão.
+      await db.batch([
+        db.prepare(
+          "INSERT INTO users (id, nickname, phone, password_hash, password_salt) VALUES (?, ?, ?, ?, ?)"
+        ).bind(userId, nickname, phone, hash, salt),
+        db.prepare(
+          "INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)"
+        ).bind(sessionId, userId, expires)
+      ]);
+    } catch (e) {
+      var errorMessage = String(e && e.message ? e.message : e).toLowerCase();
+      if (errorMessage.includes("unique constraint") || errorMessage.includes("constraint failed")) {
+        return jsonResponse({ error: "Não foi possível criar a conta. Verifique se o telefone já está cadastrado." }, 409);
+      }
+      throw e;
+    }
     return jsonResponse({
       ok: true,
       user: { id: userId, nickname, phone }
