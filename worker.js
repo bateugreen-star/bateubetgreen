@@ -83,7 +83,77 @@ function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.r
 function launch(name){const g=games.find(x=>x.name===name);if(!g)return;recent=[name,...recent.filter(x=>x!==name)].slice(0,8);$('gameTitle').textContent=name;$('gameScreenTitle').textContent=name;$('gameEmoji').textContent=g.emoji;showPage('game')}
 function openAuth(mode){authMode=mode;$('authModal').classList.add('show');renderAuth()}
 function renderAuth(){const login=authMode==='login';$('authContent').innerHTML=\`<div class="eyebrow">BATEUBET GREEN</div><h2>\${login?'Acesse sua conta':'Crie sua conta'}</h2><p class="muted">\${login?'Entre para acessar seu espaço Green.':'Preencha os dados para criar seu perfil.'}</p><form class="form" id="authForm">\${login?'':\`<label>Apelido</label><input id="authNickname" maxlength="18" autocomplete="nickname" placeholder="Seu apelido" required>\`}<label>Telefone com DDD</label><input id="authPhone" type="tel" inputmode="numeric" maxlength="15" autocomplete="tel" placeholder="35999990000" required><label>Senha numérica</label><input id="authPassword" type="password" inputmode="numeric" maxlength="128" autocomplete="\${login?'current-password':'new-password'}" placeholder="Mínimo de 6 números" required><button class="btn btn-green" id="authSubmit" type="submit">\${login?'ENTRAR':'CRIAR CONTA'}</button><div class="form-msg" id="authMessage"></div></form><button class="btn btn-dark auth-switch" id="authSwitch">\${login?'Ainda não tenho conta':'Já tenho conta'}</button><div class="notice">Ambiente demonstrativo. Utilize apenas dados de teste. Não há dinheiro real, depósitos ou saques.</div>\`;$('authForm').addEventListener('submit',submitAuth);$('authSwitch').onclick=()=>{authMode=login?'register':'login';renderAuth()}}
-async function submitAuth(e){e.preventDefault();const btn=$('authSubmit'),msg=$('authMessage');const phone=$('authPhone').value.replace(/\D/g,'');const password=$('authPassword').value;const body={phone,password};if(authMode==='register'){body.nickname=$('authNickname').value.trim();if(body.nickname.length<3||body.nickname.length>18){msg.textContent='O apelido deve ter entre 3 e 18 caracteres.';return}}if(!/^\d{10,11}$/.test(phone)){msg.textContent='Informe telefone de teste com DDD e 10 ou 11 dígitos.';return}if(!/^\d{6,128}$/.test(password)){msg.textContent='A senha deve conter de 6 a 128 números.';return}btn.disabled=true;btn.textContent='AGUARDE...';msg.textContent='Conectando ao servidor...';try{const r=await fetch(authMode==='login'?'/api/login':'/api/register',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(!r.ok){msg.textContent=data.error||'Não foi possível concluir.';btn.disabled=false;btn.textContent=authMode==='login'?'ENTRAR':'CRIAR CONTA';return}currentUser=data.user||null;$('authModal').classList.remove('show');updateHeader();showPage('account');toast(authMode==='login'?'Login realizado.':'Conta criada com sucesso.')}catch(err){msg.textContent='Falha de conexão. Tente novamente.';btn.disabled=false;btn.textContent=authMode==='login'?'ENTRAR':'CRIAR CONTA'}}
+async function submitAuth(e) {
+  e.preventDefault();
+
+  const btn = $('authSubmit');
+  const msg = $('authMessage');
+
+  let phone = $('authPhone').value.replace(/\D/g, '');
+
+  // Remove o código do Brasil quando informado.
+  if ((phone.length === 12 || phone.length === 13) && phone.startsWith('55')) {
+    phone = phone.slice(2);
+  }
+
+  const password = $('authPassword').value;
+  const body = { phone, password };
+
+  if (authMode === 'register') {
+    body.nickname = $('authNickname').value.trim();
+
+    if (body.nickname.length < 3 || body.nickname.length > 18) {
+      msg.textContent = 'O apelido deve ter entre 3 e 18 caracteres.';
+      return;
+    }
+  }
+
+  if (!/^\d{10,11}$/.test(phone)) {
+    msg.textContent = 'Informe telefone de teste com DDD e 10 ou 11 dígitos.';
+    return;
+  }
+
+  if (!/^\d{6,128}$/.test(password)) {
+    msg.textContent = 'A senha deve conter de 6 a 128 números.';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'AGUARDE...';
+  msg.textContent = 'Conectando ao servidor...';
+
+  try {
+    const r = await fetch(
+      authMode === 'login' ? '/api/login' : '/api/register',
+      {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }
+    );
+
+    const data = await r.json();
+
+    if (!r.ok) {
+      msg.textContent = data.error || 'Não foi possível concluir.';
+      btn.disabled = false;
+      btn.textContent = authMode === 'login' ? 'ENTRAR' : 'CRIAR CONTA';
+      return;
+    }
+
+    currentUser = data.user || null;
+    $('authModal').classList.remove('show');
+    updateHeader();
+    showPage('account');
+    toast(authMode === 'login' ? 'Login realizado.' : 'Conta criada com sucesso.');
+
+  } catch (err) {
+    msg.textContent = 'Falha de conexão. Tente novamente.';
+    btn.disabled = false;
+    btn.textContent = authMode === 'login' ? 'ENTRAR' : 'CRIAR CONTA';
+  }
+}
 function updateHeader(){const on=!!currentUser;$('loginTop').style.display=on?'none':'';$('registerTop').style.display=on?'none':'';$('accountTop').style.display=on?'':'none'}
 async function renderAccount(){const root=$('accountContent');if(!root)return;root.innerHTML='<div class="notice">Carregando sua conta...</div>';try{const r=await fetch('/api/me',{credentials:'same-origin'});const d=await r.json();currentUser=d.authenticated?d.user:null;updateHeader();if(!currentUser){root.innerHTML=\`<div class="auth-wrap account-card"><div class="avatar">♙</div><h2>Seu espaço Green</h2><p class="muted">Entre ou cadastre-se para acessar seu perfil.</p><button class="btn btn-green" id="accountLogin">ENTRAR</button> <button class="btn btn-dark" id="accountRegister">CADASTRAR</button><div class="notice">A autenticação é feita pelo nosso servidor e pelo banco D1.</div></div>\`;$('accountLogin').onclick=()=>openAuth('login');$('accountRegister').onclick=()=>openAuth('register');return}root.innerHTML=\`<div class="account-grid"><div class="account-card"><div class="avatar">♙</div><span class="demo-label">PERFIL ATIVO</span><h2>Olá, \${safe(currentUser.nickname)}</h2><p class="muted">\${safe(currentUser.phone)}</p><div class="account-menu"><button data-account-tab="profile">Meu perfil</button><button data-account-tab="wallet">Carteira demonstrativa</button><button data-account-tab="security">Segurança</button><button id="logoutBtn">Sair da conta</button></div></div><div class="account-card" id="accountPanel"><h2>Resumo da conta</h2><p class="muted">Sua sessão está ativa.</p><div class="stat-grid"><div class="stat"><small>STATUS</small><b style="color:var(--green)">ATIVA</b></div><div class="stat"><small>FAVORITOS</small><b>\${favorites.size}</b></div><div class="stat"><small>RECENTES</small><b>\${recent.length}</b></div></div><div class="notice">Esta é uma conta demonstrativa. Não existe saldo financeiro disponível nesta versão.</div></div></div>\`;document.querySelectorAll('[data-account-tab]').forEach(b=>b.onclick=()=>accountTab(b.dataset.accountTab));$('logoutBtn').onclick=logout}catch(e){root.innerHTML='<div class="notice">Não foi possível carregar sua conta. Atualize a página e tente novamente.</div>'}}
 function accountTab(tab){const p=$('accountPanel');if(tab==='wallet'){p.innerHTML='<h2>Carteira demonstrativa</h2><div class="wallet-banner"><small>Saldo real</small><b>Indisponível</b><span class="muted">A carteira não está conectada a um meio de pagamento.</span></div><div class="notice">Depósitos e saques estão desativados. Nenhuma transação financeira pode ser iniciada nesta demonstração.</div><div class="wallet-row"><span>Moeda de referência</span><b>BRL</b></div><div class="wallet-row"><span>Integração de pagamento</span><b>Pendente</b></div>'}else if(tab==='security'){p.innerHTML='<h2>Segurança</h2><p class="muted">Sua sessão é protegida por cookie HttpOnly e validação no servidor.</p><div class="notice">Não compartilhe sua senha. A plataforma não solicita códigos de terceiros.</div>'}else{p.innerHTML=\`<h2>Meu perfil</h2><div class="wallet-row"><span>Apelido</span><b>\${safe(currentUser.nickname)}</b></div><div class="wallet-row"><span>Telefone</span><b>\${safe(currentUser.phone)}</b></div><div class="wallet-row"><span>Sessão</span><b>Ativa</b></div>\`}}
