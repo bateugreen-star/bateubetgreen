@@ -249,6 +249,11 @@ footer{border-top:1px solid var(--border);padding:28px 18px;text-align:center;co
 <footer><div class="logo">BATEUBET <span>GREEN</span></div><p>Premium Experience \xB7 2026</p><p class="mobile-note">Ambiente demonstrativo sem apostas ou movimenta\xE7\xE3o financeira.</p></footer>
 
 <script>
+function normalizeBrazilPhone(value){
+ var digits=String(value||'').replace(/\D/g,'');
+ if((digits.length===12||digits.length===13)&&digits.indexOf('55')===0)digits=digits.slice(2);
+ return digits;
+}
 function showPage(id){
  document.querySelectorAll('main section').forEach(function(s){s.classList.remove('show')});
  var page=document.getElementById(id);if(page)page.classList.add('show');
@@ -435,7 +440,7 @@ async function renderAccount(mode) {
     '<label for="demoNickname">Apelido fictício</label>' +
     '<input class="form-input" id="demoNickname" maxlength="18" placeholder="Ex.: GreenPlayer">') +
    '<label for="demoPhone">Telefone de teste com DDD</label>' +
-   '<input class="form-input" id="demoPhone" type="tel" maxlength="15" placeholder="Ex.: 35999990000">' +
+   '<input class="form-input" id="demoPhone" type="tel" maxlength="20" placeholder="Ex.: (35) 99999-0000 ou +55 35 99999-0000">' +
    '<label for="demoPassword">Senha de teste</label>' +
    '<input class="form-input" id="demoPassword" type="password" maxlength="128" placeholder="Mínimo de 10 caracteres">' +
    '<button class="primary" id="demoSubmit">' +
@@ -454,7 +459,7 @@ async function renderAccount(mode) {
  document.getElementById('demoSubmit').addEventListener('click', async function () {
   var msg = document.getElementById('accountMessage');
   var button = document.getElementById('demoSubmit');
-  var phone = document.getElementById('demoPhone').value.replace(/\D/g, '');
+  var phone = normalizeBrazilPhone(document.getElementById('demoPhone').value);
   var password = document.getElementById('demoPassword').value;
 
   var body = {
@@ -472,7 +477,7 @@ async function renderAccount(mode) {
   }
 
   if (!/^(\d{10}|\d{11})$/.test(phone)) {
-   msg.textContent = 'Informe um telefone fictício de teste com DDD e 10 ou 11 números.';
+   msg.textContent = 'Informe um telefone de teste brasileiro com DDD e 10 ou 11 dígitos. O código +55 também é aceito.';
    return;
   }
 
@@ -605,6 +610,14 @@ async function readSession(request, db) {
   return result || null;
 }
 __name(readSession, "readSession");
+function normalizeBrazilPhone(value) {
+  var digits = String(value || "").replace(/\D/g, "");
+  if ((digits.length === 12 || digits.length === 13) && digits.indexOf("55") === 0) {
+    digits = digits.slice(2);
+  }
+  return digits;
+}
+__name(normalizeBrazilPhone, "normalizeBrazilPhone");
 async function handleApi(request, env, url) {
   if (!env.DB) {
     return jsonResponse({ error: "Banco D1 n\xE3o conectado ao Worker." }, 500);
@@ -630,7 +643,7 @@ async function handleApi(request, env, url) {
       return jsonResponse({ error: "Dados inv\xE1lidos." }, 400);
     }
     var nickname = String(body.nickname || "").trim();
-    var phone = String(body.phone || "").replace(/\D/g, "");
+    var phone = normalizeBrazilPhone(body.phone);
     var password = String(body.password || "");
     if (nickname.length < 3 || nickname.length > 18) {
       return jsonResponse({ error: "O apelido deve ter entre 3 e 18 caracteres." }, 400);
@@ -639,7 +652,7 @@ async function handleApi(request, env, url) {
       return jsonResponse({ error: "Use apenas letras, n\xFAmeros, espa\xE7os, h\xEDfen ou underline no apelido." }, 400);
     }
     if (!/^(\d{10}|\d{11})$/.test(phone)) {
-      return jsonResponse({ error: "Informe um telefone brasileiro com DDD." }, 400);
+      return jsonResponse({ error: "Informe um telefone de teste brasileiro com DDD e 10 ou 11 dígitos. O código +55 também é aceito." }, 400);
     }
     if (password.length < 10 || password.length > 128) {
       return jsonResponse({ error: "A senha deve ter entre 10 e 128 caracteres." }, 400);
@@ -677,7 +690,7 @@ async function handleApi(request, env, url) {
     } catch (e) {
       return jsonResponse({ error: "Dados inv\xE1lidos." }, 400);
     }
-    var loginPhone = String(loginBody.phone || "").replace(/\D/g, "");
+    var loginPhone = normalizeBrazilPhone(loginBody.phone);
     var loginPassword = String(loginBody.password || "");
     var account = await db.prepare(
       "SELECT id, nickname, phone, password_hash, password_salt FROM users WHERE phone = ?"
