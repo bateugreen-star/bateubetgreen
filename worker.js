@@ -171,23 +171,27 @@ footer{border-top:1px solid var(--border);padding:28px 18px;text-align:center;co
 
 <section id="wallet">
  <div class="eyebrow">Área financeira</div><h1>Carteira <span style="color:#00dc80">Green</span></h1>
- <p class="muted">Central de saldo demonstrativo e histórico da conta.</p>
- <div class="notice">Modo de demonstração: não há pagamentos, depósitos ou saques reais. Os créditos não têm valor monetário e não podem ser convertidos em dinheiro.</div>
+ <p class="muted">Solicitações financeiras em reais (BRL).</p>
+ <div class="notice">País configurado: Brasil · Moeda: BRL (R$). Depósitos e saques ainda não movimentam dinheiro: os pedidos ficam pendentes até a integração e validação da intermediadora.</div>
  <div class="wallet-hero">
-  <div class="tag">SALDO DEMONSTRATIVO</div>
-  <div class="wallet-balance" id="walletBalance">Carregando...</div>
-  <div class="mobile-note">Saldo vinculado à sua conta e armazenado no banco de dados.</div>
-  <div class="wallet-actions">
-   <button class="primary" id="walletAddDemo">ADICIONAR 500 CRÉDITOS DEMO</button>
-   <button class="secondary" id="walletWithdrawInfo">SAQUES DESATIVADOS</button>
-  </div>
-  <p class="mobile-note" id="walletMessage">Entre na sua conta para consultar sua carteira.</p>
+  <div class="tag">CARTEIRA REAL</div>
+  <div class="wallet-balance" id="walletBalance">R$ 0,00</div>
+  <div class="mobile-note">Saldo real indisponível até a integração segura com a intermediadora. Créditos DEMO antigos não são convertidos em reais.</div>
+  <p class="mobile-note" id="walletMessage">Entre na sua conta para registrar uma solicitação.</p>
  </div>
  <div class="grid">
-  <div class="card"><div class="tag">DEPÓSITOS</div><h3>Adicionar saldo</h3><p class="muted">A integração com o intermediador de pagamentos ainda será configurada e validada.</p><button class="secondary" disabled>DEPÓSITOS DESATIVADOS</button></div>
-  <div class="card"><div class="tag">SAQUES</div><h3>Solicitar retirada</h3><p class="muted">Saques reais permanecem desativados até a integração e as validações necessárias.</p><button class="secondary" disabled>SAQUES DESATIVADOS</button></div>
+  <div class="card"><div class="tag">DEPÓSITO · BRL</div><h3>Solicitar depósito</h3>
+   <label for="depositAmount">Valor em reais (mínimo R$ 5,00)</label><input class="form-input" id="depositAmount" type="number" min="5" max="10000" step="0.01" placeholder="Ex.: 50,00">
+   <label for="depositMethod">Método</label><select class="form-input" id="depositMethod"><option value="pix">PIX</option></select>
+   <button class="primary" id="requestDeposit">REGISTRAR SOLICITAÇÃO</button>
+  </div>
+  <div class="card"><div class="tag">SAQUE · BRL</div><h3>Solicitar saque</h3>
+   <label for="withdrawAmount">Valor em reais (mínimo R$ 5,00)</label><input class="form-input" id="withdrawAmount" type="number" min="5" max="10000" step="0.01" placeholder="Ex.: 50,00">
+   <label for="withdrawMethod">Método</label><select class="form-input" id="withdrawMethod"><option value="pix">PIX</option></select>
+   <button class="secondary" id="requestWithdrawal">REGISTRAR SOLICITAÇÃO</button>
+  </div>
  </div>
- <div class="section-head"><h2>Movimentações recentes</h2><span class="tag">HISTÓRICO DA CONTA</span></div>
+ <div class="section-head"><h2>Solicitações recentes</h2><span class="tag">HISTÓRICO BRL</span></div>
  <div class="card" id="walletHistory"><p class="muted">Carregando histórico...</p></div>
 </section>
 
@@ -306,66 +310,63 @@ function spin(){
 }
 
 
-/* CARTEIRA DEMONSTRATIVA: saldo e histórico mantidos no D1 por usuário. */
+/* CARTEIRA BRL: registra pedidos pendentes; não movimenta saldo. */
 async function renderWallet() {
  var balance = document.getElementById('walletBalance');
  var history = document.getElementById('walletHistory');
  var message = document.getElementById('walletMessage');
- var addButton = document.getElementById('walletAddDemo');
  if (!balance || !history) return;
- balance.textContent = 'Carregando...';
- history.innerHTML = '<p class="muted">Carregando histórico...</p>';
- if (addButton) addButton.disabled = true;
+ balance.textContent = 'R$ 0,00';
+ history.innerHTML = '<p class="muted">Carregando solicitações...</p>';
  try {
-  var response = await fetch('/api/wallet', {method:'GET', credentials:'same-origin'});
+  var response = await fetch('/api/payments/requests', {method:'GET', credentials:'same-origin'});
   var data = await response.json();
   if (response.status === 401 || !data.authenticated) {
-   balance.textContent = 'Entre na sua conta';
-   history.innerHTML = '<p class="muted">Faça login para consultar o saldo e o histórico da sua carteira.</p>';
-   if (message) message.textContent = 'A carteira é individual e vinculada ao seu cadastro.';
+   history.innerHTML = '<p class="muted">Faça login para consultar suas solicitações.</p>';
+   if (message) message.textContent = 'Entre na sua conta para continuar.';
    return;
   }
-  if (!response.ok) throw new Error(data.error || 'Falha ao consultar carteira.');
-  balance.textContent = Number(data.balance || 0).toLocaleString('pt-BR') + ' créditos';
-  var items = Array.isArray(data.transactions) ? data.transactions : [];
+  if (!response.ok) throw new Error(data.error || 'Falha ao consultar solicitações.');
+  var items = Array.isArray(data.requests) ? data.requests : [];
   history.innerHTML = items.length ? items.map(function(item) {
-   var amount = Number(item.amount || 0);
-   var sign = item.type === 'withdrawal' ? '-' : '+';
-   return '<div class="wallet-row"><div><strong>' + escapeText(item.label || 'Movimentação demonstrativa') + '</strong><div class="mobile-note">' + escapeText(item.created_at || '') + '</div></div><div class="wallet-status">' + sign + amount.toLocaleString('pt-BR') + ' créditos</div></div>';
-  }).join('') : '<p class="muted">Nenhuma movimentação registrada.</p>';
-  if (message) message.textContent = 'Carteira conectada à sua conta. Créditos exclusivamente demonstrativos.';
+   var value = (Number(item.amount_minor || 0) / 100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+   var label = item.type === 'deposit' ? 'Depósito' : 'Saque';
+   var status = item.status === 'pending' ? 'PENDENTE' : String(item.status || 'PENDENTE').toUpperCase();
+   return '<div class="wallet-row"><div><strong>' + label + ' · ' + value + '</strong><div class="mobile-note">' + escapeText(item.created_at || '') + ' · PIX</div></div><div class="wallet-status">' + escapeText(status) + '</div></div>';
+  }).join('') : '<p class="muted">Nenhuma solicitação registrada.</p>';
+  if (message) message.textContent = 'Solicitações em BRL. Nenhum valor foi debitado ou creditado.';
  } catch(error) {
-  balance.textContent = 'Indisponível';
-  history.innerHTML = '<p class="muted">Não foi possível carregar sua carteira. Atualize a página e tente novamente.</p>';
-  if (message) message.textContent = 'Falha ao consultar o banco de dados.';
- } finally {
-  if (addButton) addButton.disabled = false;
+  history.innerHTML = '<p class="muted">Não foi possível carregar o histórico. Atualize a página e tente novamente.</p>';
+  if (message) message.textContent = error.message || 'Falha de conexão.';
  }
 }
 document.addEventListener('click', async function(e) {
- var addButton = e.target && e.target.closest ? e.target.closest('#walletAddDemo') : null;
- if (addButton) {
-  var message = document.getElementById('walletMessage');
-  addButton.disabled = true;
-  if (message) message.textContent = 'Registrando créditos demonstrativos...';
-  try {
-   var response = await fetch('/api/wallet/demo-credit', {
-    method:'POST', credentials:'same-origin',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({})
-   });
-   var data = await response.json();
-   if (!response.ok) throw new Error(data.error || 'Não foi possível adicionar créditos.');
-   await renderWallet();
-   if (message) message.textContent = '500 créditos demonstrativos adicionados à sua conta.';
-  } catch(error) {
-   if (message) message.textContent = error.message || 'Entre na sua conta para continuar.';
-   addButton.disabled = false;
-  }
+ var button = e.target && e.target.closest ? e.target.closest('#requestDeposit, #requestWithdrawal') : null;
+ if (!button) return;
+ var isDeposit = button.id === 'requestDeposit';
+ var amountInput = document.getElementById(isDeposit ? 'depositAmount' : 'withdrawAmount');
+ var methodInput = document.getElementById(isDeposit ? 'depositMethod' : 'withdrawMethod');
+ var message = document.getElementById('walletMessage');
+ var amount = Number(amountInput && amountInput.value);
+ if (!Number.isFinite(amount) || amount < 5 || amount > 10000) {
+  if (message) message.textContent = 'Informe um valor entre R$ 5,00 e R$ 10.000,00.';
+  return;
  }
- if (e.target && e.target.closest && e.target.closest('#walletWithdrawInfo')) {
-  alert('Depósitos e saques reais ainda não estão habilitados. Os créditos demonstrativos não possuem valor monetário.');
- }
+ button.disabled = true;
+ if (message) message.textContent = 'Registrando solicitação...';
+ try {
+  var response = await fetch(isDeposit ? '/api/payments/deposit' : '/api/payments/withdrawal', {
+   method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({amount_minor:Math.round(amount * 100), payment_method:methodInput ? methodInput.value : 'pix'})
+  });
+  var data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'Não foi possível registrar a solicitação.');
+  amountInput.value = '';
+  if (message) message.textContent = 'Solicitação registrada como PENDENTE. Nenhum pagamento ou transferência foi realizado.';
+  await renderWallet();
+ } catch(error) {
+  if (message) message.textContent = error.message || 'Falha ao registrar solicitação.';
+ } finally { button.disabled = false; }
 });
 
 /* PERFIL LOCAL DE DEMONSTRA\xC7\xC3O: somente apelido fict\xEDcio. */
@@ -438,7 +439,7 @@ async function renderAccount(mode) {
    '<label for="demoPhone">Telefone de teste com DDD</label>' +
    '<input class="form-input" id="demoPhone" type="tel" maxlength="15" placeholder="Ex.: 35999990000">' +
    '<label for="demoPassword">Senha de teste</label>' +
-   '<input class="form-input" id="demoPassword" type="password" inputmode="numeric" maxlength="128" placeholder="Mínimo de 6 números">' +
+   '<input class="form-input" id="demoPassword" type="password" maxlength="128" placeholder="Mínimo de 10 caracteres">' +
    '<button class="primary" id="demoSubmit">' +
     (loginMode ? 'ENTRAR' : 'CRIAR CONTA DEMO') +
    '</button>' +
@@ -455,7 +456,7 @@ async function renderAccount(mode) {
  document.getElementById('demoSubmit').addEventListener('click', async function () {
   var msg = document.getElementById('accountMessage');
   var button = document.getElementById('demoSubmit');
-  var phone = document.getElementById('demoPhone').value.replace(/[^0-9]/g, '');
+  var phone = document.getElementById('demoPhone').value.replace(/\D/g, '');
   var password = document.getElementById('demoPassword').value;
 
   var body = {
@@ -472,13 +473,13 @@ async function renderAccount(mode) {
    }
   }
 
-  if (!/^([0-9]{10}|[0-9]{11})$/.test(phone)) {
+  if (!/^(\d{10}|\d{11})$/.test(phone)) {
    msg.textContent = 'Informe um telefone fictício de teste com DDD e 10 ou 11 números.';
    return;
   }
 
-  if (!/^[0-9]{6,128}$/.test(password)) {
-   msg.textContent = 'A senha deve conter somente números e ter pelo menos 6 dígitos.';
+  if (password.length < 10) {
+   msg.textContent = 'A senha de teste precisa ter pelo menos 10 caracteres.';
    return;
   }
 
@@ -570,7 +571,7 @@ async function passwordHash(password, salt) {
   var bits = await crypto.subtle.deriveBits({
     name: "PBKDF2",
     salt: encoder.encode(salt),
-   iterations: 100000,
+    iterations: 21e4,
     hash: "SHA-256"
   }, key, 256);
   return Array.from(new Uint8Array(bits)).map(function(b) {
@@ -610,7 +611,7 @@ async function handleApi(request, env, url) {
   if (!env.DB) {
     return jsonResponse({ error: "Banco D1 n\xE3o conectado ao Worker." }, 500);
   }
-  if (request.method !== "POST" && url.pathname !== "/api/me" && url.pathname !== "/api/wallet") {
+  if (request.method !== "POST" && url.pathname !== "/api/me" && url.pathname !== "/api/wallet" && url.pathname !== "/api/payments/requests") {
     return jsonResponse({ error: "M\xE9todo n\xE3o permitido." }, 405, {
       "allow": "GET, POST"
     });
@@ -639,11 +640,11 @@ async function handleApi(request, env, url) {
     if (!/^[a-zA-Z0-9 _-]+$/.test(nickname)) {
       return jsonResponse({ error: "Use apenas letras, n\xFAmeros, espa\xE7os, h\xEDfen ou underline no apelido." }, 400);
     }
-    if (!/^([0-9]{10}|[0-9]{11})$/.test(phone)) {
+    if (!/^(\d{10}|\d{11})$/.test(phone)) {
       return jsonResponse({ error: "Informe um telefone brasileiro com DDD." }, 400);
     }
-    if (!/^[0-9]{6,128}$/.test(password)) {
-      return jsonResponse({ error: "A senha deve conter somente números e ter entre 6 e 128 dígitos." }, 400);
+    if (password.length < 10 || password.length > 128) {
+      return jsonResponse({ error: "A senha deve ter entre 10 e 128 caracteres." }, 400);
     }
     var userId = randomToken(18);
     var salt = randomToken(16);
@@ -722,59 +723,32 @@ async function handleApi(request, env, url) {
       }
     });
   }
-  if (url.pathname === "/api/wallet" || url.pathname === "/api/wallet/demo-credit") {
-    var walletUser = await readSession(request, db);
-    if (!walletUser) {
-      return jsonResponse({ authenticated: false, error: "Entre na sua conta para acessar a carteira." }, 401, {
-        "set-cookie": clearSessionCookie()
-      });
+  if (url.pathname === "/api/wallet") {
+    if (request.method !== "GET") return jsonResponse({ error: "Método não permitido." }, 405, { "allow": "GET" });
+    var legacyUser = await readSession(request, db);
+    if (!legacyUser) return jsonResponse({ authenticated: false, error: "Entre na sua conta." }, 401, { "set-cookie": clearSessionCookie() });
+    return jsonResponse({ authenticated: true, currency: "BRL", balance: null, transactions: [], realMoney: false, message: "Saldo indisponível até a integração da intermediadora." });
+  }
+  if (url.pathname === "/api/payments/requests" || url.pathname === "/api/payments/deposit" || url.pathname === "/api/payments/withdrawal") {
+    var paymentUser = await readSession(request, db);
+    if (!paymentUser) return jsonResponse({ authenticated: false, error: "Entre na sua conta para acessar os pagamentos." }, 401, { "set-cookie": clearSessionCookie() });
+    if (url.pathname === "/api/payments/requests") {
+      if (request.method !== "GET") return jsonResponse({ error: "Método não permitido." }, 405, { "allow": "GET" });
+      var requests = await db.prepare("SELECT id, type, amount_minor, currency, status, payment_method, created_at FROM payment_requests WHERE user_id = ? ORDER BY created_at DESC LIMIT 50").bind(paymentUser.id).all();
+      return jsonResponse({ authenticated: true, currency: "BRL", requests: requests.results || [], realMoney: false });
     }
-    await db.prepare(
-      "INSERT OR IGNORE INTO wallet_accounts (user_id, currency, balance_minor) VALUES (?, 'DEMO', 0)"
-    ).bind(walletUser.id).run();
-
-    if (url.pathname === "/api/wallet") {
-      if (request.method !== "GET") {
-        return jsonResponse({ error: "Método não permitido." }, 405, { "allow": "GET" });
-      }
-      var walletAccount = await db.prepare(
-        "SELECT balance_minor FROM wallet_accounts WHERE user_id = ?"
-      ).bind(walletUser.id).first();
-      var walletRows = await db.prepare(
-        "SELECT type, amount_minor, created_at FROM wallet_transactions WHERE user_id = ? ORDER BY created_at DESC LIMIT 20"
-      ).bind(walletUser.id).all();
-      var walletItems = (walletRows.results || []).map(function(row) {
-        return {
-          type: row.type,
-          amount: Number(row.amount_minor || 0) / 100,
-          label: row.type === "adjustment" ? "Créditos demonstrativos" : (row.type === "deposit" ? "Depósito" : "Saque"),
-          created_at: row.created_at
-        };
-      });
-      return jsonResponse({
-        authenticated: true,
-        currency: "DEMO",
-        balance: Number(walletAccount && walletAccount.balance_minor || 0) / 100,
-        transactions: walletItems,
-        realMoney: false
-      });
-    }
-
-    if (request.method !== "POST") {
-      return jsonResponse({ error: "Método não permitido." }, 405, { "allow": "POST" });
-    }
-    var demoTransactionId = randomToken(18);
-    var demoIdempotencyKey = randomToken(24);
-    var demoAmountMinor = 50000;
-    await db.batch([
-      db.prepare(
-        "INSERT INTO wallet_transactions (id, user_id, type, status, amount_minor, currency, idempotency_key, provider, provider_reference) VALUES (?, ?, 'adjustment', 'paid', ?, 'DEMO', ?, 'demo', ?)"
-      ).bind(demoTransactionId, walletUser.id, demoAmountMinor, demoIdempotencyKey, demoTransactionId),
-      db.prepare(
-        "UPDATE wallet_accounts SET balance_minor = balance_minor + ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?"
-      ).bind(demoAmountMinor, walletUser.id)
-    ]);
-    return jsonResponse({ ok: true, added: 500, realMoney: false });
+    if (request.method !== "POST") return jsonResponse({ error: "Método não permitido." }, 405, { "allow": "POST" });
+    var paymentBody;
+    try { paymentBody = await request.json(); } catch (e) { return jsonResponse({ error: "Dados inválidos." }, 400); }
+    var amountMinor = Number(paymentBody.amount_minor);
+    if (!Number.isSafeInteger(amountMinor) || amountMinor < 500 || amountMinor > 1000000) return jsonResponse({ error: "O valor deve ficar entre R$ 5,00 e R$ 10.000,00." }, 400);
+    var method = String(paymentBody.payment_method || "pix").toLowerCase();
+    if (method !== "pix") return jsonResponse({ error: "Método de pagamento não disponível." }, 400);
+    var requestId = randomToken(18);
+    var idemKey = randomToken(24);
+    var requestType = url.pathname.endsWith("/deposit") ? "deposit" : "withdrawal";
+    await db.prepare("INSERT INTO payment_requests (id, user_id, type, amount_minor, currency, status, payment_method, provider, idempotency_key) VALUES (?, ?, ?, ?, 'BRL', 'pending', 'pix', 'pending', ?)").bind(requestId, paymentUser.id, requestType, amountMinor, idemKey).run();
+    return jsonResponse({ ok: true, request_id: requestId, type: requestType, amount_minor: amountMinor, currency: "BRL", status: "pending", realMoney: false, message: "Solicitação registrada. Nenhum pagamento ou transferência foi realizado." }, 201);
   }
   if (url.pathname === "/api/logout") {
     if (request.method !== "POST") {
@@ -802,18 +776,11 @@ var worker_default = {
         }
       });
     }
-    if (url.pathname === "/api/register" || url.pathname === "/api/login" || url.pathname === "/api/logout" || url.pathname === "/api/me" || url.pathname === "/api/wallet" || url.pathname === "/api/wallet/demo-credit") {
-       try {
+    if (url.pathname === "/api/register" || url.pathname === "/api/login" || url.pathname === "/api/logout" || url.pathname === "/api/me" || url.pathname === "/api/wallet" || url.pathname === "/api/payments/requests" || url.pathname === "/api/payments/deposit" || url.pathname === "/api/payments/withdrawal") {
+      try {
         return await handleApi(request, env, url);
       } catch (error) {
-       console.error("ERRO DETALHADO DA API:", url.pathname, "NOME:", error?.name, "MENSAGEM:", error?.message, "PILHA:", error?.stack);
-        return jsonResponse({
-  error: "Erro interno",
-  diagnostico: {
-    nome: error?.name || "Desconhecido",
-    mensagem: error?.message || "Sem mensagem de erro"
-  }
-}, 500);
+        return jsonResponse({ error: "Erro interno. Tente novamente." }, 500);
       }
     }
     if (url.pathname === "/api/status") {
