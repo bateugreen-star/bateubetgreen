@@ -771,6 +771,12 @@ var worker_default = {
       try {
         return await handleApi(request, env, url);
       } catch (error) {
+        // Diagnostico seguro: registra somente rota e mensagem tecnica, nunca corpo, senha ou telefone.
+        console.error("API_HANDLER_ERROR", {
+          path: url.pathname,
+          name: error && error.name ? String(error.name) : "Error",
+          message: error && error.message ? String(error.message) : String(error)
+        });
         return jsonResponse({ error: "Erro interno. Tente novamente." }, 500);
       }
     }
