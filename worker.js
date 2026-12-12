@@ -5,540 +5,94 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
 var HTML = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#06100b">
-<meta name="description" content="BateuBet Green — experiência premium demonstrativa.">
-<title>BateuBet Green | Premium</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07130d">
+<meta name="description" content="BateuBet Green — lobby de jogos demonstrativos."><title>BateuBet Green</title>
 <style>
-:root{--bg:#06100b;--surface:#0c1b12;--panel:#11271a;--panel2:#193724;--green:#00dc80;--green2:#00a960;--gold:#e8c36b;--white:#f4fff7;--muted:#9bb3a3;--border:#254a34}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
-button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
-.topbar{background:#07130df2;border-bottom:1px solid var(--border);padding:13px 4%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:30;backdrop-filter:blur(14px)}
-.logo{font-size:23px;font-weight:1000;letter-spacing:-1px}.logo span{color:var(--green)}.logo small{display:block;font-size:9px;letter-spacing:4px;color:var(--gold);margin-top:3px}
-nav{display:flex;gap:5px;flex-wrap:wrap}nav button{background:transparent;color:#c6d8cc;border:0;padding:11px 13px;border-radius:8px;font-weight:bold}nav button:hover,nav button.active{background:var(--green);color:#06130b}
-.header-actions{display:flex;gap:8px;align-items:center}
-.container{max-width:1400px;margin:auto;padding:24px 18px}
-section{display:none}section.show{display:block}
-h1{font-size:clamp(30px,5vw,54px);margin:12px 0}h2{font-size:25px;margin:10px 0}h3{margin:10px 0}p{line-height:1.5}
-.muted{color:var(--muted)}.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase}
-.primary{background:linear-gradient(120deg,#00e58a,#00a85d);color:#06130b;border:0;padding:13px 20px;border-radius:9px;font-weight:900;box-shadow:0 5px 22px #00d47722}
-.secondary{background:#203b2b;color:white;border:1px solid var(--border);padding:12px 17px;border-radius:9px;font-weight:bold}
-.gold-button{background:linear-gradient(120deg,#f7d98b,#c28c2e);color:#201707;border:0;padding:13px 20px;border-radius:9px;font-weight:900}
-.notice{padding:13px 16px;background:#172d20;border:1px solid var(--border);border-radius:10px;color:#c7ddce;margin:16px 0}
-.hero{min-height:370px;border-radius:22px;padding:38px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 38%,#42834d 0,#1c512f 27%,#0c2616 63%,#08140d 100%);border:1px solid #39744b;margin-bottom:20px}
-.hero:before{content:"\u{1F409}";position:absolute;right:8%;top:50%;transform:translateY(-50%) rotate(-8deg);font-size:clamp(130px,25vw,270px);filter:drop-shadow(0 15px 30px #0009);opacity:.9}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07140bf0 0%,#07140b99 50%,transparent 100%)}
-.hero-content{max-width:660px;position:relative;z-index:2}.hero p{max-width:570px;color:#d2e5d7}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.promo-strip{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin:20px 0}
-.promo{border:1px solid var(--border);border-radius:15px;padding:23px;background:linear-gradient(120deg,#1c5132,#102319);position:relative;overflow:hidden}
-.promo.gold{background:linear-gradient(120deg,#493719,#1d2418)}.promo strong{font-size:21px}.promo .promo-icon{float:right;font-size:52px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:15px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:16px;min-width:0}
-.card:hover{border-color:var(--green)}
-.tag{color:var(--green);font-size:10px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
-.game-card{padding:9px;overflow:hidden;transition:transform .2s,border-color .2s}.game-card:hover{transform:translateY(-4px);border-color:var(--gold)}
-.game-art{height:165px;border-radius:11px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid #41694b;background:radial-gradient(circle at 50% 30%,#548a4e,#173c25 55%,#09150e)}
-.game-art:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff17,transparent 45%,#0005)}
-.game-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#06110cdd)}
-.game-art .emoji{font-size:76px;filter:drop-shadow(0 8px 13px #000a);z-index:1}
-.game-art .art-label{position:absolute;bottom:11px;z-index:2;color:white;font-weight:1000;letter-spacing:2px;text-shadow:0 2px 6px #000}
-.art-egypt{background:radial-gradient(circle,#9a7133,#4a321b 55%,#15130d)}
-.art-fire{background:radial-gradient(circle,#b74c25,#5a211b 55%,#170d0c)}
-.art-ocean{background:radial-gradient(circle,#268a91,#16455b 55%,#081925)}
-.art-gold{background:radial-gradient(circle,#b78c38,#59411e 55%,#17140c)}
-.art-purple{background:radial-gradient(circle,#8153a9,#3a245b 55%,#130d20)}
-.art-ice{background:radial-gradient(circle,#6cb9c9,#28566c 55%,#0c1c2b)}
-.game-info{padding:12px 6px 5px}.game-info h3{font-size:16px}.game-info p{font-size:12px;margin:6px 0;min-height:34px}
-.game-info button{width:100%;margin-top:9px}.game-actions{display:flex;gap:7px}.game-actions button:first-child{flex:1}
-.favorite{background:#203b2b;color:var(--gold);border:1px solid var(--border);border-radius:8px;padding:10px 13px}.favorite.active{background:#493719;border-color:var(--gold)}
-.pg-card{background:linear-gradient(145deg,#17251c,#0d1711);border:1px dashed #806b3c}.pg-card .game-art{background:linear-gradient(135deg,#3d3520,#18251a);border-color:#74613b}
-.search-row{display:flex;gap:10px;flex-wrap:wrap}.search{width:100%;max-width:500px;background:#102319;border:1px solid var(--border);border-radius:9px;color:white;padding:13px}
-.category{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.category button{background:#183324;border:1px solid var(--border);color:white;padding:10px 15px;border-radius:20px}.category button.active{background:var(--green);color:#06130b}
-.empty-state{padding:25px;text-align:center;border:1px dashed var(--border);border-radius:12px;color:var(--muted);grid-column:1/-1}
-.game-stage{background:radial-gradient(circle at 50% 0,#1c4a2d,#08150d 70%);border:1px solid #527b50;border-radius:18px;padding:20px;margin-top:22px}
-.machine{max-width:720px;margin:15px auto;background:linear-gradient(145deg,#17271b,#080f0a);border:3px solid var(--gold);border-radius:20px;padding:20px;text-align:center;box-shadow:0 0 35px #00d47720,inset 0 0 25px #d5a94312}
-.machine-title{color:var(--gold);font-weight:1000;letter-spacing:3px;font-size:21px}.machine-subtitle{font-size:11px;color:var(--muted);letter-spacing:2px}
-.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0;background:#050b07;padding:10px;border:2px solid #9d7939;border-radius:14px}
-.reel{height:clamp(78px,15vw,115px);background:linear-gradient(145deg,#f9fff9,#c8d9cc);border:3px solid #c49b48;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:clamp(38px,8vw,65px);color:#111}
-.reel.win{background:linear-gradient(145deg,#fff4bf,#e9bd4d);animation:pulse .55s infinite alternate}
-@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.04);box-shadow:0 0 20px #f4ca61}}
-.spin-button{width:100%;max-width:320px;font-size:17px;padding:16px}.score-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:17px 0}
-.score-box{background:#142d20;padding:12px 18px;border-radius:10px;min-width:120px;border:1px solid var(--border)}
-.score-box strong{display:block;color:var(--green);font-size:23px;margin-top:4px}.game-message{min-height:35px;color:var(--gold);font-weight:bold;margin:13px}
-.back-button{margin:5px 0}.mobile-note{font-size:12px;color:var(--muted)}
-.match{background:var(--surface);border:1px solid var(--border);padding:18px;border-radius:13px}.teams{font-size:17px;font-weight:bold;margin:13px 0}
-.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.odd{background:#203d2b;padding:11px 5px;text-align:center;border-radius:8px}.odd b{display:block;color:var(--green);margin-top:5px}
-.account-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}.account-box{max-width:600px}
-.account-box input,.form-input{width:100%;padding:13px;margin:7px 0;background:#07130d;border:1px solid var(--border);border-radius:8px;color:white}
-.profile-avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#00d477,#194e31);font-size:35px;margin-bottom:12px}
-.account-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.account-tabs button{background:#203b2b;color:white;border:1px solid var(--border);padding:10px 14px;border-radius:8px}
-.account-tabs button.active{background:var(--green);color:#06130b}
-.status-pill{display:inline-block;padding:6px 10px;border-radius:20px;background:#1b3825;color:var(--green);font-size:11px;font-weight:bold}
-footer{border-top:1px solid var(--border);padding:28px 18px;text-align:center;color:var(--muted);margin-top:35px}
-
-.wallet-hero{background:linear-gradient(125deg,#123b25,#0b1b11 65%,#302512);border:1px solid #547447;border-radius:18px;padding:24px;margin:18px 0}
-.wallet-balance{font-size:clamp(30px,6vw,46px);font-weight:1000;color:var(--green);margin:8px 0}
-.wallet-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.wallet-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--border)}
-.wallet-row:last-child{border-bottom:0}
-.wallet-status{font-size:11px;color:var(--gold);font-weight:900}
-@media(max-width:850px){.topbar{position:relative}.account-layout{grid-template-columns:1fr}}
-@media(max-width:700px){.topbar{padding:14px}.header-actions{width:100%}nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:10px 4px;font-size:12px}.container{padding:18px 12px}.hero{padding:25px 19px;min-height:300px}.hero:before{right:-7%;opacity:.45}.hero:after{background:linear-gradient(90deg,#07140bf5,#07140bb5)}.promo-strip{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:12px}.game-card{padding:8px}.game-art{height:135px}.game-art .emoji{font-size:58px}}
-@media(max-width:390px){.grid{grid-template-columns:1fr}}
-
-/* PREMIUM LOBBY REFRESH — versão demo */
-.demo-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #326b49;border-radius:999px;background:#10291b;color:#b9f5ce;font-size:10px;font-weight:900;letter-spacing:1px;white-space:nowrap}
-.demo-pill i{width:7px;height:7px;border-radius:50%;background:#00dc80;box-shadow:0 0 10px #00dc80;display:inline-block}
-.topbar{box-shadow:0 12px 35px #0005}
-.hero{min-height:405px;box-shadow:inset 0 0 70px #00dc8010,0 18px 45px #0004}
-.hero-content .eyebrow{display:inline-flex;padding:8px 11px;border:1px solid #e8c36b55;border-radius:999px;background:#08180dbb}
-.hero h1{max-width:650px;line-height:1.02;letter-spacing:-1.8px;text-shadow:0 5px 25px #0008}
-.promo,.card,.match{box-shadow:0 12px 30px #0002}
-.promo{min-height:160px}
-.game-card{border-radius:17px;background:linear-gradient(160deg,#11271a,#09140d);}
-.game-art{height:180px;box-shadow:inset 0 -35px 40px #0005}
-.game-info h3{letter-spacing:-.2px}
-.game-info .tag{font-size:9px}
-.status-pill{letter-spacing:.5px}
-.wallet-hero{box-shadow:0 18px 42px #0004}
-.wallet-balance small{font-size:15px;color:#c4e7ce;letter-spacing:2px}
-.wallet-stats h3{font-size:30px;color:var(--green);margin:12px 0 4px}
-.finance-disabled{border-style:dashed;background:#0b1710}
-.mobile-dock{display:none}
-@media(max-width:700px){
- body{padding-bottom:76px}
- .topbar{position:sticky;top:0;padding:10px 12px;gap:9px}
- .logo{font-size:19px}.logo small{font-size:8px;letter-spacing:3px}
- .topbar nav{display:none}
- .header-actions{width:auto;margin-left:auto;gap:6px}
- .demo-pill{font-size:8px;padding:7px 8px}
- .header-actions .gold-button{padding:10px 11px;font-size:10px}
- .hero{min-height:335px;padding:24px 18px;border-radius:17px}
- .hero h1{font-size:38px;max-width:340px}
- .hero:before{font-size:145px;right:-10%;top:60%;opacity:.35}
- .hero:after{background:linear-gradient(90deg,#07140bf7,#07140bc9 65%,#07140b55)}
- .game-art{height:145px}
- .mobile-dock{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);left:10px;right:10px;bottom:9px;z-index:100;background:#0b1c12f2;border:1px solid #315a3d;border-radius:17px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));box-shadow:0 12px 35px #000a;backdrop-filter:blur(18px)}
- .mobile-dock button{border:0;background:transparent;color:#a8c2b0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:11px;padding:5px 2px}
- .mobile-dock button span{font-size:20px;line-height:22px}
- .mobile-dock button small{font-size:9px;font-weight:800}
- .mobile-dock button.active{background:#00dc8020;color:#00e58a}
- .wallet-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
- .wallet-stats .card{padding:10px 8px}
- .wallet-stats h3{font-size:23px}
- .wallet-stats p{font-size:10px}
-}
-@media(max-width:380px){.demo-pill{display:none}.wallet-stats{grid-template-columns:1fr 1fr}.hero h1{font-size:34px}}
-
-</style>
-</head>
+:root{--bg:#07110c;--panel:#0e1d14;--panel2:#14281b;--panel3:#1b3524;--line:#294735;--green:#21e58c;--green2:#0cb96b;--gold:#e8c46f;--text:#f4fff7;--muted:#91aa99;--red:#ff7777;--shadow:0 14px 40px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#173d27 0,transparent 40%),var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}a{color:inherit;text-decoration:none}
+.top{height:72px;position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;padding:0 max(18px,calc((100vw - 1440px)/2));background:#08140ff2;border-bottom:1px solid #294735;backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:10px;min-width:205px;font-weight:1000;font-size:22px;letter-spacing:-1px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#37f5a0,#087c4b);display:grid;place-items:center;color:#052012;font-size:23px;box-shadow:0 6px 20px #14df8433}.brand em{font-style:normal;color:var(--green)}.brand small{display:block;font-size:8px;letter-spacing:3px;color:var(--gold);margin-top:-3px}.topnav{display:flex;align-items:center;gap:4px;flex:1}.topnav button,.iconbtn{border:0;background:transparent;color:#b7cbbd;padding:11px 13px;border-radius:10px;font-weight:750}.topnav button:hover,.topnav button.active{background:#183c29;color:var(--green)}.top-actions{display:flex;gap:8px;align-items:center}.btn{border:1px solid transparent;border-radius:10px;padding:11px 16px;font-weight:850}.btn-green{background:linear-gradient(135deg,#31efa0,#0ebd70);color:#052012;box-shadow:0 7px 20px #16d77b25}.btn-dark{background:#1a3022;border-color:#34553d;color:#eaffef}.btn-gold{background:linear-gradient(135deg,#f3d98d,#c7953d);color:#241a08}.mobile-menu{display:none}
+.shell{max-width:1440px;margin:auto;padding:22px 22px 90px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px}.sidebar{position:sticky;top:92px;align-self:start;background:#0b1911;border:1px solid var(--line);border-radius:16px;padding:13px;height:calc(100vh - 112px);overflow:auto}.side-title{padding:10px 10px 7px;color:#779482;font-size:10px;letter-spacing:1.7px;font-weight:900;text-transform:uppercase}.side-link{width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:#c4d6c9;padding:11px 12px;text-align:left;border-radius:10px;font-weight:700}.side-link span:first-child{width:22px;text-align:center;font-size:17px}.side-link:hover,.side-link.active{background:#183b28;color:var(--green)}.side-foot{border-top:1px solid var(--line);margin-top:14px;padding:14px 10px;color:var(--muted);font-size:11px}
+main{min-width:0}.welcome{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2px 0 16px}.welcome h1{font-size:25px;margin:0}.welcome p{color:var(--muted);margin:3px 0}.demo-label{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #52633d;border-radius:30px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:1px;background:#292715}
+.hero{min-height:265px;border:1px solid #3c7951;border-radius:20px;overflow:hidden;position:relative;padding:30px;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 50%,#3c9a60 0,#1c5838 24%,#10301e 57%,#0a1b11 100%);box-shadow:var(--shadow)}.hero:before{content:'♛';position:absolute;right:8%;top:50%;transform:translateY(-52%) rotate(-8deg);font-size:clamp(150px,22vw,250px);line-height:1;color:#b5f2c85c;text-shadow:0 14px 35px #0008}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#08160df2 0%,#08160d9c 48%,transparent 100%)}.hero-copy{position:relative;z-index:2;max-width:570px}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:950}.hero h2{font-size:clamp(29px,4vw,46px);line-height:1.04;margin:9px 0}.hero p{color:#c5dfce;max-width:480px;margin:0}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:19px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 24px}.quick{background:linear-gradient(135deg,#142c1d,#0c1a11);border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;gap:11px;align-items:center;cursor:pointer}.quick:hover{border-color:#36b879;transform:translateY(-2px)}.quick-icon{width:40px;height:40px;border-radius:12px;background:#21452e;display:grid;place-items:center;font-size:20px}.quick b{display:block;font-size:12px}.quick small{color:var(--muted);font-size:10px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 13px}.section-head h2{margin:0;font-size:20px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:11px}.see-all{background:none;border:0;color:var(--green);font-weight:800}.game-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.game-card{min-width:0;background:linear-gradient(160deg,#12271a,#0b1710);border:1px solid var(--line);border-radius:14px;padding:8px;transition:.18s;cursor:pointer}.game-card:hover{transform:translateY(-3px);border-color:#36d58c;box-shadow:0 12px 25px #0004}.game-art{height:128px;border-radius:10px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 25%,#6c9c59,#25452d 57%,#0b1b11)}.game-art:before{content:'';position:absolute;inset:0;background:linear-gradient(140deg,#ffffff1e,transparent 45%,#0008)}.game-art .emoji{font-size:57px;filter:drop-shadow(0 9px 10px #0009);z-index:1}.game-art .game-tag{position:absolute;top:8px;left:8px;z-index:2;background:#06150dcc;border:1px solid #ffffff24;border-radius:6px;padding:4px 6px;font-size:8px;font-weight:950;color:var(--gold)}.game-art .fav{position:absolute;right:7px;top:6px;z-index:3;background:#07140dba;border:0;border-radius:50%;width:27px;height:27px;color:#f6d77d;font-size:15px}.game-art .art-name{position:absolute;bottom:8px;left:8px;right:8px;text-align:center;z-index:2;font-weight:950;font-size:11px;letter-spacing:1px;text-shadow:0 2px 6px #000}.art-fire{background:radial-gradient(circle,#c15c31,#54251c 58%,#170e0c)}.art-sea{background:radial-gradient(circle,#3ca5ad,#164a5a 58%,#081a22)}.art-gold{background:radial-gradient(circle,#c79a42,#5b421f 58%,#17140c)}.art-purple{background:radial-gradient(circle,#9664bc,#45275c 58%,#130d20)}.art-blue{background:radial-gradient(circle,#548fc1,#24476c 58%,#0c1528)}.art-rose{background:radial-gradient(circle,#b95c80,#57273e 58%,#1b0e18)}.game-meta{padding:9px 3px 3px}.game-meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.game-meta small{color:var(--muted);font-size:10px}.game-meta button{width:100%;margin-top:8px;padding:8px;border-radius:8px;background:#1a3826;color:#baf6d1;border:1px solid #31583d;font-size:10px;font-weight:900}
+.categorybar{display:flex;gap:7px;overflow:auto;padding:2px 0 9px;scrollbar-width:none}.categorybar button{white-space:nowrap;border:1px solid var(--line);background:#112319;color:#b9cdbf;border-radius:30px;padding:9px 14px;font-size:11px;font-weight:800}.categorybar button.active{background:var(--green);border-color:var(--green);color:#06170d}.searchbox{display:flex;gap:8px;margin:12px 0}.searchbox input{width:100%;max-width:460px;background:#0c1b12;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:white;outline:none}.searchbox input:focus{border-color:var(--green)}.empty{grid-column:1/-1;text-align:center;padding:35px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.panel{background:#0d1c13;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px}.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.promo{border-radius:14px;padding:19px;background:linear-gradient(120deg,#1d5635,#11251a);border:1px solid #396a47;position:relative;overflow:hidden}.promo.gold{background:linear-gradient(120deg,#55421d,#211e12);border-color:#756037}.promo strong{font-size:17px}.promo p{color:#bfd3c5;font-size:11px;margin:6px 0}.promo .promo-icon{float:right;font-size:42px;opacity:.85}
+.page{display:none}.page.show{display:block}.account-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px}.account-card{background:#0d1c13;border:1px solid var(--line);border-radius:15px;padding:18px}.avatar{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#36e99a,#11653e);display:grid;place-items:center;color:#052012;font-size:27px;margin-bottom:12px}.muted{color:var(--muted)}.account-menu{display:grid;gap:7px;margin-top:14px}.account-menu button{background:#14291b;border:1px solid var(--line);color:#d7e8dc;text-align:left;padding:11px;border-radius:9px}.account-menu button:hover{border-color:var(--green)}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#14291b;border:1px solid var(--line);border-radius:11px;padding:13px}.stat small{color:var(--muted);font-size:9px;letter-spacing:1px}.stat b{display:block;font-size:18px;margin-top:4px}.account-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.account-tabs button{background:#172d1e;border:1px solid var(--line);color:#d7e8dc;border-radius:8px;padding:9px 12px}.account-tabs button.active{background:#1d4a30;color:var(--green);border-color:#398b5c}.form label{display:block;color:#b9cdbf;font-size:11px;font-weight:800;margin:11px 0 5px}.form input{width:100%;padding:12px;background:#07140d;border:1px solid var(--line);border-radius:9px;color:white}.form input:focus{outline:1px solid var(--green)}.form .btn{width:100%;margin-top:13px}.form-msg{min-height:20px;color:var(--gold);font-size:11px;margin-top:10px}.auth-wrap{max-width:480px;margin:30px auto}.auth-switch{width:100%;margin-top:9px}.notice{padding:12px 14px;border-radius:10px;background:#17291c;border:1px solid #38553b;color:#c4d9ca;font-size:11px;margin:12px 0}.wallet-banner{background:linear-gradient(120deg,#143e27,#102318);border:1px solid #426d4b;border-radius:14px;padding:18px;margin-bottom:13px}.wallet-banner b{display:block;font-size:23px;color:var(--green)}.wallet-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.wallet-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.wallet-row:last-child{border:0}
+.game-screen{background:radial-gradient(circle at 50% 0,#1d5534,#08140c 70%);border:1px solid #416c49;border-radius:16px;padding:22px;text-align:center;min-height:260px}.game-screen .big-emoji{font-size:80px}.game-screen h2{margin:8px}.game-screen p{color:#bfd2c4}.footer{border-top:1px solid var(--line);padding:25px 15px;text-align:center;color:#789180;font-size:10px;margin-top:35px}.bottom-nav{display:none}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#000b;z-index:80;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(100%,470px);background:#0d1c13;border:1px solid #416b4a;border-radius:17px;padding:20px;box-shadow:var(--shadow);position:relative}.modal-close{position:absolute;right:14px;top:12px;background:#1a3322;border:0;color:white;border-radius:8px;padding:7px 10px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#173d28;border:1px solid #3a8c5b;color:#dffff0;padding:11px 17px;border-radius:10px;z-index:100;display:none}.toast.show{display:block}
+@media(max-width:1100px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.topnav{display:none}.mobile-menu{display:block}.brand{min-width:0}.shell{grid-template-columns:190px 1fr}}
+@media(max-width:760px){.top{height:62px;padding:0 13px;gap:10px}.brand{font-size:19px}.brand-mark{width:34px;height:34px}.top-actions .btn{padding:9px 11px;font-size:11px}.shell{display:block;padding:14px 12px 95px}.sidebar{display:none}.welcome h1{font-size:21px}.hero{min-height:250px;padding:22px}.hero:before{right:-2%;opacity:.7}.hero:after{background:linear-gradient(90deg,#08160df5 0%,#08160d9e 70%,transparent)}.quick-grid{grid-template-columns:repeat(2,1fr);gap:8px}.quick{padding:10px}.quick-icon{width:34px;height:34px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game-art{height:125px}.promo-grid{grid-template-columns:1fr}.account-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(3,1fr)}.bottom-nav{position:fixed;display:flex;bottom:0;left:0;right:0;height:66px;background:#08140ff5;border-top:1px solid var(--line);z-index:40;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}.bottom-nav button{border:0;background:transparent;color:#91aa99;font-size:9px;font-weight:800;display:grid;gap:3px;justify-items:center}.bottom-nav button span{font-size:19px}.bottom-nav button.active{color:var(--green)}.footer{margin-bottom:55px}.searchbox input{max-width:none}}
+</style></head>
 <body>
-<header class="topbar">
- <div class="logo">BATEUBET <span>GREEN</span><small>PREMIUM EXPERIENCE</small></div>
- <nav>
-  <button class="active" data-page="home">In\xEDcio</button>
-  <button data-page="sports">Esportes</button>
-  <button data-page="live">Ao vivo</button>
-  <button data-page="casino">Cassino</button>
-  <button data-page="account">Minha conta</button>
-  <button data-page="wallet">Carteira</button>
- </nav>
- <div class="header-actions"><span class="demo-pill"><i></i> AMBIENTE DEMO</span><button class="gold-button" data-page="account">MINHA \xC1REA</button></div>
-</header>
-
-<main class="container">
-<section id="home" class="show">
- <div class="hero">
-  <div class="hero-content">
-   <div class="eyebrow">BateuBet Green \xB7 Experi\xEAncia Premium</div>
-   <h1>O seu universo <span style="color:#00dc80">Green.</span></h1>
-   <p>Entre em uma experi\xEAncia visual exclusiva, explore jogos originais gratuitos e descubra um lobby feito para impressionar.</p>
-   <div class="hero-actions">
-    <button class="primary" data-page="casino">EXPLORAR JOGOS</button>
-    <button class="secondary" data-page="account">ACESSAR MINHA \xC1REA</button>
-   </div>
-  </div>
- </div>
- <div class="notice">DEMO GRATUITA \u2014 sem apostas, dep\xF3sitos, saques, pr\xEAmios ou movimenta\xE7\xE3o financeira.</div>
-
- <div class="section-head"><h2>Escolha sua experi\xEAncia</h2><span class="tag">BATEUBET GREEN</span></div>
- <div class="promo-strip">
-  <div class="promo"><span class="promo-icon">\u{1F42F}</span><div class="eyebrow">Destaque da casa</div><strong>Green Tiger</strong><p class="muted">Uma aventura original da BateuBet Green.</p><button class="primary" data-open="tiger">JOGAR GR\xC1TIS</button></div>
-  <div class="promo gold"><span class="promo-icon">\u{1F451}</span><div class="eyebrow">Cole\xE7\xE3o especial</div><strong>Fortuna Dourada</strong><p class="muted">Explore nossa cole\xE7\xE3o de jogos demonstrativos.</p><button class="gold-button" data-open="gold">EXPLORAR</button></div>
- </div>
-
- <div class="section-head"><h2>Jogos em destaque</h2><button class="secondary" data-page="casino">VER TODOS \u2192</button></div>
- <div class="grid" id="homeFeatured"></div>
-
- <div class="section-head"><h2>Explore por categoria</h2></div>
- <div class="grid">
-  <div class="card"><div class="eyebrow">01 \xB7 Originals</div><h3>Jogos exclusivos</h3><p class="muted">Experi\xEAncias originais e gratuitas.</p><button class="secondary" data-category="original">EXPLORAR \u2192</button></div>
-  <div class="card"><div class="eyebrow">02 \xB7 Provedores</div><h3>Universo PG Soft</h3><p class="muted">Cat\xE1logo ilustrativo aguardando integra\xE7\xE3o autorizada.</p><button class="secondary" data-category="pg">CONHECER \u2192</button></div>
-  <div class="card"><div class="eyebrow">03 \xB7 Esportes</div><h3>Central esportiva</h3><p class="muted">Partidas e cota\xE7\xF5es fict\xEDcias.</p><button class="secondary" data-page="sports">ACESSAR \u2192</button></div>
- </div>
-</section>
-
-<section id="casino">
- <div class="eyebrow">BateuBet Green Casino</div><h1>Lobby <span style="color:#00dc80">Premium</span></h1>
- <p class="muted">Uma cole\xE7\xE3o de jogos originais demonstrativos.</p>
- <div class="notice">Todos os jogos s\xE3o gratuitos. Os pontos s\xE3o fict\xEDcios e n\xE3o possuem valor financeiro.</div>
- <div class="section-head"><h2>Em destaque</h2><span class="tag">SELE\xC7\xC3O GREEN</span></div>
- <div class="grid" id="featuredGames"></div>
- <div class="section-head"><h2>Continue explorando</h2><span class="tag">RECENTES</span></div>
- <div class="grid" id="recentGames"></div>
- <div class="section-head"><h2>Seus favoritos</h2><span class="tag">MINHA LISTA</span></div>
- <div class="grid" id="favoriteGames"></div>
- <div class="section-head"><div><h2>Todos os jogos</h2><p class="muted">Encontre sua pr\xF3xima experi\xEAncia.</p></div></div>
- <div class="search-row"><input class="search" id="gameSearch" placeholder="Pesquisar jogos por nome..."></div>
- <div class="category">
-  <button class="active" data-filter="all">Todos</button><button data-filter="original">Originais</button><button data-filter="pg">PG Soft</button>
- </div>
- <div id="gamesList" class="grid"></div>
- <div id="gameStage" class="game-stage" hidden></div>
- <div class="section-head"><h2>Integra\xE7\xE3o PG Soft</h2></div>
- <div class="card pg-card"><div class="tag">\xC1REA DE FORNECEDOR</div><h3>Cat\xE1logo PG Soft</h3><p class="muted">Espa\xE7o reservado para integra\xE7\xE3o de fornecedor ou agregador autorizado, mediante contrato, credenciais e aprova\xE7\xF5es aplic\xE1veis.</p><span class="status-pill">INTEGRA\xC7\xC3O PENDENTE</span><p class="mobile-note">Nenhum jogo oficial est\xE1 conectado nesta demonstra\xE7\xE3o.</p></div>
-</section>
-
-<section id="sports">
- <div class="eyebrow">BateuBet Green Sports</div><h1>Central de esportes</h1>
- <p class="muted">Partidas e cota\xE7\xF5es fict\xEDcias para demonstra\xE7\xE3o visual.</p>
- <div class="notice">As cota\xE7\xF5es abaixo n\xE3o s\xE3o reais e n\xE3o permitem realizar apostas.</div>
- <div id="sportsList" class="grid"></div>
-</section>
-
-<section id="live">
- <div class="eyebrow">Acompanhamento</div><h1>Central ao vivo</h1>
- <div class="card"><span class="status-pill">MODO DEMONSTRATIVO</span><h2>Experi\xEAncia ao vivo</h2><p class="muted">A conex\xE3o com fornecedores de dados esportivos ainda n\xE3o foi contratada ou configurada.</p></div>
-</section>
-
-
-<section id="wallet">
- <div class="eyebrow">Área do usuário</div><h1>Carteira <span style="color:#00dc80">Demo</span></h1>
- <p class="muted">Painel de pontos fictícios da experiência BateuBet Green.</p>
- <div class="notice">MODO DEMONSTRATIVO — esta carteira não representa saldo em reais. Não há depósitos, saques, pagamentos, prêmios ou conversão de pontos em dinheiro nesta versão.</div>
- <div class="wallet-hero">
-  <div class="tag">SEUS PONTOS DEMONSTRATIVOS</div>
-  <div class="wallet-balance"><span id="demoWalletPoints">0</span> <small>PTS</small></div>
-  <div class="mobile-note">Pontos de entretenimento sem valor financeiro e sem possibilidade de resgate.</div>
-  <div class="wallet-actions"><button class="primary" data-page="casino">EXPLORAR JOGOS</button><button class="secondary" data-page="account">MINHA CONTA</button></div>
- </div>
- <div class="grid wallet-stats">
-  <div class="card"><div class="tag">ATIVIDADE</div><h3 id="walletSpins">0</h3><p class="muted">Giros gratuitos realizados</p></div>
-  <div class="card"><div class="tag">RECORDE</div><h3 id="walletBest">0</h3><p class="muted">Maior pontuação demonstrativa</p></div>
-  <div class="card"><div class="tag">FAVORITOS</div><h3 id="walletFavorites">0</h3><p class="muted">Jogos salvos na sua lista</p></div>
- </div>
- <div class="section-head"><h2>Recursos financeiros</h2><span class="status-pill">DESATIVADOS NA DEMO</span></div>
- <div class="card finance-disabled"><h3>Depósitos e saques</h3><p class="muted">As funções financeiras permanecem desativadas. Esta versão não coleta dados bancários, não cria cobranças e não inicia transferências.</p></div>
-</section>
-<section id="account">
- <div class="eyebrow">\xC1rea do usu\xE1rio</div><h1>Minha <span style="color:#00dc80">conta</span></h1>
- <div class="notice">Perfil demonstrativo salvo somente neste navegador. N\xE3o informe dados pessoais, senhas ou documentos reais.</div>
- <div id="accountContent"></div>
-</section>
-</main>
-<nav class="mobile-dock" aria-label="Navegação rápida">
- <button class="active" data-page="home"><span>⌂</span><small>Início</small></button>
- <button data-page="casino"><span>✦</span><small>Jogos</small></button>
- <button data-page="sports"><span>⚽</span><small>Esportes</small></button>
- <button data-page="wallet"><span>◈</span><small>Pontos</small></button>
- <button data-page="account"><span>●</span><small>Conta</small></button>
-</nav>
-<footer><div class="logo">BATEUBET <span>GREEN</span></div><p>Premium Experience \xB7 2026</p><p class="mobile-note">Ambiente demonstrativo sem apostas ou movimenta\xE7\xE3o financeira.</p></footer>
-
+<header class="top"><button class="iconbtn mobile-menu" id="menuToggle" aria-label="Abrir menu">☰</button><a class="brand" href="#inicio" data-page="home"><span class="brand-mark">♣</span><span>BATEU<em>BET</em><small>GREEN EXPERIENCE</small></span></a>
+<nav class="topnav"><button class="active" data-page="home">Início</button><button data-filter="slots">Slots</button><button data-filter="live">Ao vivo</button><button data-filter="sports">Esportes</button><button data-page="promos">Promoções</button></nav>
+<div class="top-actions"><button class="btn btn-dark" id="loginTop">Entrar</button><button class="btn btn-green" id="registerTop">Cadastrar</button><button class="btn btn-dark" id="accountTop" style="display:none">Minha conta</button></div></header>
+<div class="shell"><aside class="sidebar" id="sidebar"><div class="side-title">Menu principal</div><button class="side-link active" data-page="home"><span>⌂</span> Início</button><button class="side-link" data-filter="all"><span>✦</span> Todos os jogos</button><button class="side-link" data-filter="slots"><span>🎰</span> Slots</button><button class="side-link" data-filter="live"><span>♠</span> Cassino ao vivo</button><button class="side-link" data-filter="sports"><span>⚽</span> Esportes</button><button class="side-link" data-filter="crash"><span>🚀</span> Crash</button><button class="side-link" data-filter="table"><span>🎲</span> Jogos de mesa</button><button class="side-link" data-filter="bingo"><span>🔢</span> Bingo</button><button class="side-link" data-filter="poker"><span>🂡</span> Poker</button><div class="side-title">Sua biblioteca</div><button class="side-link" data-filter="favorites"><span>♡</span> Favoritos</button><button class="side-link" data-filter="recent"><span>◷</span> Recentes</button><div class="side-title">Conta</div><button class="side-link" data-page="account"><span>♙</span> Minha conta</button><button class="side-link" data-page="promos"><span>🎁</span> Promoções</button><div class="side-foot">Ambiente demonstrativo.<br>Jogos e carteira sem valor financeiro.</div></aside>
+<main>
+<section class="page show" id="page-home"><div class="welcome"><div><h1>Bem-vindo à BateuBet Green</h1><p>Explore o lobby e descubra seus jogos favoritos.</p></div><span class="demo-label">● MODO DEMONSTRAÇÃO</span></div>
+<div class="hero"><div class="hero-copy"><div class="eyebrow">SUA EXPERIÊNCIA GREEN</div><h2>Entre no jogo.<br><span style="color:var(--green)">Viva a emoção.</span></h2><p>Um lobby renovado, com categorias organizadas, novidades e uma experiência simples em qualquer tela.</p><div class="hero-actions"><button class="btn btn-green" data-filter="all">Explorar jogos</button><button class="btn btn-dark" data-page="promos">Ver novidades</button></div></div></div>
+<div class="quick-grid"><div class="quick" data-filter="slots"><span class="quick-icon">🎰</span><div><b>Slots</b><small>Máquinas e novidades</small></div></div><div class="quick" data-filter="live"><span class="quick-icon">♠</span><div><b>Cassino ao vivo</b><small>Mesas demonstrativas</small></div></div><div class="quick" data-filter="sports"><span class="quick-icon">⚽</span><div><b>Esportes</b><small>Eventos e partidas</small></div></div><div class="quick" data-filter="crash"><span class="quick-icon">🚀</span><div><b>Crash</b><small>Jogos instantâneos</small></div></div></div>
+<div class="promo-grid"><div class="promo"><span class="promo-icon">✨</span><div class="eyebrow">NOVIDADES</div><strong>Lobby renovado</strong><p>Encontre categorias, favoritos e jogos em um só lugar.</p></div><div class="promo gold"><span class="promo-icon">🏆</span><div class="eyebrow">EXPERIÊNCIA GREEN</div><strong>Seu espaço, suas escolhas</strong><p>Organize seus jogos e acompanhe os lançamentos demonstrativos.</p></div></div>
+<div class="section-head"><div><h2>Jogos em destaque</h2><p>Seleção de demonstração para compor o lobby.</p></div><button class="see-all" data-filter="all">Ver todos →</button></div><div class="game-grid" id="featuredGames"></div>
+<div class="section-head"><div><h2>Todos os jogos</h2><p>Pesquise ou escolha uma categoria.</p></div></div><div class="categorybar" id="categoryBar"><button class="active" data-filter="all">Todos</button><button data-filter="slots">Slots</button><button data-filter="live">Ao vivo</button><button data-filter="sports">Esportes</button><button data-filter="crash">Crash</button><button data-filter="table">Mesa</button><button data-filter="bingo">Bingo</button><button data-filter="poker">Poker</button></div><div class="searchbox"><input id="gameSearch" type="search" placeholder="Buscar jogo pelo nome..."></div><div class="game-grid" id="gamesGrid"></div></section>
+<section class="page" id="page-games"><div class="section-head"><div><h2 id="catalogTitle">Todos os jogos</h2><p id="catalogSubtitle">Escolha um jogo para ver os detalhes.</p></div></div><div class="categorybar" id="catalogCategories"><button class="active" data-filter="all">Todos</button><button data-filter="slots">Slots</button><button data-filter="live">Ao vivo</button><button data-filter="sports">Esportes</button><button data-filter="crash">Crash</button><button data-filter="table">Mesa</button><button data-filter="bingo">Bingo</button><button data-filter="poker">Poker</button><button data-filter="favorites">Favoritos</button><button data-filter="recent">Recentes</button></div><div class="searchbox"><input id="catalogSearch" type="search" placeholder="Buscar jogo..."></div><div class="game-grid" id="catalogGrid"></div></section>
+<section class="page" id="page-promos"><div class="section-head"><div><h2>Novidades e promoções</h2><p>Área visual demonstrativa — nenhuma oferta financeira ativa.</p></div></div><div class="promo-grid"><div class="promo"><span class="promo-icon">🎁</span><div class="eyebrow">DESTAQUE</div><strong>Central de novidades</strong><p>Espaço reservado para campanhas e comunicados oficiais.</p></div><div class="promo gold"><span class="promo-icon">🌟</span><div class="eyebrow">EM BREVE</div><strong>Benefícios Green</strong><p>Componentes visuais preparados para futuras integrações autorizadas.</p></div></div><div class="notice">Esta versão é demonstrativa. Não há bônus resgatáveis, depósitos ou saques disponíveis.</div></section>
+<section class="page" id="page-account"><div class="section-head"><div><h2>Minha conta</h2><p>Perfil, segurança e preferências.</p></div></div><div id="accountContent"></div></section>
+<section class="page" id="page-game"><div class="section-head"><div><h2 id="gameTitle">Jogo demonstrativo</h2><p>Prévia visual — integração de jogo ainda não conectada.</p></div><button class="btn btn-dark" data-page="home">← Voltar ao lobby</button></div><div class="game-screen"><div class="big-emoji" id="gameEmoji">🎮</div><div class="eyebrow">BATEUBET GREEN</div><h2 id="gameScreenTitle">Jogo demonstrativo</h2><p>Este espaço já está preparado para receber a integração oficial do fornecedor. Nenhuma aposta ou movimentação financeira é realizada nesta prévia.</p><button class="btn btn-green" id="gamePreviewBtn">Entendi</button></div></section>
+<footer class="footer">BATEUBET GREEN · INTERFACE DEMONSTRATIVA<br>Jogos ilustrativos, sem apostas, depósitos, saques ou prêmios em dinheiro.</footer>
+</main></div>
+<nav class="bottom-nav"><button class="active" data-page="home"><span>⌂</span>Início</button><button data-filter="all"><span>🎮</span>Jogos</button><button data-page="promos"><span>🎁</span>Novidades</button><button data-page="account"><span>♙</span>Conta</button></nav>
+<div class="modal-backdrop" id="authModal"><div class="modal"><button class="modal-close" id="authClose">✕</button><div id="authContent"></div></div></div><div class="toast" id="toast"></div>
 <script>
-function normalizeBrazilPhone(value){
- var digits=String(value||'').replace(/[^0-9]/g,'');
- if((digits.length===12||digits.length===13)&&digits.indexOf('55')===0)digits=digits.slice(2);
- return digits;
-}
-function showPage(id){
- document.querySelectorAll('main section').forEach(function(s){s.classList.remove('show')});
- var page=document.getElementById(id);if(page)page.classList.add('show');
- document.querySelectorAll('nav button[data-page]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-page')===id)});
- if(id==='account')renderAccount();
- if(id==='wallet')renderWallet();
- window.scrollTo(0,0);
-}
-document.addEventListener('click',function(e){
- var p=e.target.closest('[data-page]');if(p)showPage(p.getAttribute('data-page'));
- var o=e.target.closest('[data-open]');if(o){showPage('casino');openGame(o.getAttribute('data-open'))}
- var c=e.target.closest('[data-category]');if(c){showPage('casino');setFilter(c.getAttribute('data-category'))}
-});
-
-var matches=[
- {league:'Brasileir\xE3o \xB7 Exemplo',home:'Santos',away:'Palmeiras',odds:['2.40','3.20','2.70']},
- {league:'Premier League \xB7 Exemplo',home:'Arsenal',away:'Liverpool',odds:['2.10','3.40','3.00']},
- {league:'La Liga \xB7 Exemplo',home:'Real Madrid',away:'Barcelona',odds:['2.20','3.50','2.80']},
- {league:'Champions \xB7 Exemplo',home:'Bayern',away:'PSG',odds:['2.00','3.60','3.10']}
+const games=[
+{name:'Fortune Tiger',emoji:'🐯',cat:'slots',desc:'Slot demonstrativo',style:'art-gold',tag:'POPULAR'},
+{name:'Fortune Rabbit',emoji:'🐰',cat:'slots',desc:'Slot demonstrativo',style:'art-rose',tag:'NOVO'},
+{name:'Fortune Dragon',emoji:'🐉',cat:'slots',desc:'Slot demonstrativo',style:'art-fire',tag:'DESTAQUE'},
+{name:'Fortune Ox',emoji:'🐂',cat:'slots',desc:'Slot demonstrativo',style:'art-gold',tag:'SLOTS'},
+{name:'Fortune Mouse',emoji:'🐭',cat:'slots',desc:'Slot demonstrativo',style:'art-purple',tag:'SLOTS'},
+{name:'Dragon Treasure',emoji:'🐲',cat:'slots',desc:'Aventura temática',style:'art-fire',tag:'SLOTS'},
+{name:'Golden Empire',emoji:'👑',cat:'slots',desc:'Tesouros e impérios',style:'art-gold',tag:'SLOTS'},
+{name:'Jungle Quest',emoji:'🌴',cat:'slots',desc:'Aventura na selva',style:'art-sea',tag:'SLOTS'},
+{name:'Ocean King',emoji:'🐳',cat:'slots',desc:'Aventura submarina',style:'art-blue',tag:'SLOTS'},
+{name:'Candy Bonanza',emoji:'🍬',cat:'slots',desc:'Mundo de doces',style:'art-rose',tag:'SLOTS'},
+{name:'Roleta Green',emoji:'🎡',cat:'live',desc:'Mesa de roleta demonstrativa',style:'art-purple',tag:'AO VIVO'},
+{name:'Blackjack Gold',emoji:'🂡',cat:'live',desc:'Mesa de cartas demonstrativa',style:'art-gold',tag:'AO VIVO'},
+{name:'Baccarat Club',emoji:'♠️',cat:'live',desc:'Mesa de bacará demonstrativa',style:'art-blue',tag:'AO VIVO'},
+{name:'Poker Table',emoji:'🃏',cat:'poker',desc:'Mesa de poker demonstrativa',style:'art-purple',tag:'POKER'},
+{name:'Texas Hold’em',emoji:'♥️',cat:'poker',desc:'Cartas e estratégia',style:'art-rose',tag:'POKER'},
+{name:'Aviator Green',emoji:'✈️',cat:'crash',desc:'Prévia de jogo crash',style:'art-fire',tag:'CRASH'},
+{name:'Rocket X',emoji:'🚀',cat:'crash',desc:'Prévia de jogo instantâneo',style:'art-blue',tag:'CRASH'},
+{name:'Mines',emoji:'💣',cat:'crash',desc:'Campo minado demonstrativo',style:'art-purple',tag:'CRASH'},
+{name:'Penalty Shootout',emoji:'⚽',cat:'sports',desc:'Desafio esportivo visual',style:'art-sea',tag:'ESPORTES'},
+{name:'Basketball Stars',emoji:'🏀',cat:'sports',desc:'Desafio de basquete visual',style:'art-fire',tag:'ESPORTES'},
+{name:'Bingo Green',emoji:'🔢',cat:'bingo',desc:'Sala de bingo demonstrativa',style:'art-blue',tag:'BINGO'},
+{name:'Keno Club',emoji:'🎯',cat:'bingo',desc:'Jogo de números demonstrativo',style:'art-gold',tag:'BINGO'},
+{name:'Sic Bo',emoji:'🎲',cat:'table',desc:'Jogo de dados demonstrativo',style:'art-rose',tag:'MESA'},
+{name:'Andar Bahar',emoji:'🪄',cat:'table',desc:'Jogo de mesa demonstrativo',style:'art-purple',tag:'MESA'}
 ];
-document.getElementById('sportsList').innerHTML=matches.map(function(m){
- return '<article class="match"><div class="tag">'+m.league+'</div><div class="teams">'+m.home+' \xD7 '+m.away+'</div><p class="muted">Cota\xE7\xE3o ilustrativa</p><div class="odds"><div class="odd">1<b>'+m.odds[0]+'</b></div><div class="odd">X<b>'+m.odds[1]+'</b></div><div class="odd">2<b>'+m.odds[2]+'</b></div></div></article>';
-}).join('');
-
-var games=[
- {id:'tiger',name:'Green Tiger',category:'original',emoji:'\u{1F42F}',label:'GREEN TIGER',art:'',description:'Aventura original com s\xEDmbolos da floresta.',symbols:['\u{1F42F}','\u{1F340}','\u{1F48E}','\u{1F33F}','\u{1F451}','\u2B50']},
- {id:'egypt',name:'Tesouros do Egito',category:'original',emoji:'\u{13080}',label:'EGYPT TREASURE',art:'art-egypt',description:'Uma jornada por s\xEDmbolos e tesouros antigos.',symbols:['\u{1F3FA}','\u{13080}','\u{1F48E}','\u{1F408}','\u2600\uFE0F','\u{1F451}']},
- {id:'oriental',name:'Fortuna Oriental',category:'original',emoji:'\u{1F409}',label:'ORIENTAL FORTUNE',art:'art-fire',description:'Drag\xF5es, lanternas e s\xEDmbolos especiais.',symbols:['\u{1F409}','\u{1F3EE}','\u{1F9E7}','\u{1F48E}','\u{1F338}','\u{1F451}']},
- {id:'gold',name:'Fortuna Dourada',category:'original',emoji:'\u{1F451}',label:'GOLDEN FORTUNE',art:'art-gold',description:'Uma cole\xE7\xE3o de s\xEDmbolos dourados.',symbols:['\u{1F451}','\u{1F4B0}','\u{1F48E}','\u{1F514}','\u2B50','\u{1F340}']},
- {id:'ocean',name:'Mist\xE9rio do Oceano',category:'original',emoji:'\u{1F42C}',label:'OCEAN MYSTERY',art:'art-ocean',description:'Descubra os s\xEDmbolos das profundezas.',symbols:['\u{1F42C}','\u{1F41A}','\u{1F9DC}','\u{1F48E}','\u{1F420}','\u2B50']},
- {id:'phoenix',name:'F\xEAnix de Fogo',category:'original',emoji:'\u{1F525}',label:'FIRE PHOENIX',art:'art-fire',description:'Uma aventura de fogo e renascimento.',symbols:['\u{1F525}','\u{1F985}','\u2600\uFE0F','\u{1F48E}','\u{1F451}','\u2B50']},
- {id:'crystal',name:'Cristais M\xE1gicos',category:'original',emoji:'\u{1F52E}',label:'MAGIC CRYSTALS',art:'art-purple',description:'Um universo de cristais e magia.',symbols:['\u{1F52E}','\u{1F48E}','\u{1F319}','\u2728','\u{1F984}','\u2B50']},
- {id:'ice',name:'Reino de Gelo',category:'original',emoji:'\u2744\uFE0F',label:'ICE KINGDOM',art:'art-ice',description:'Uma jornada pelo reino congelado.',symbols:['\u2744\uFE0F','\u26C4','\u{1F48E}','\u{1F43A}','\u{1F451}','\u2B50']},
- {id:'lucky',name:'Lucky Clover',category:'original',emoji:'\u{1F340}',label:'LUCKY CLOVER',art:'',description:'Uma experi\xEAncia de sorte e s\xEDmbolos.',symbols:['\u{1F340}','\u{1F308}','\u{1F4B0}','\u{1F48E}','\u2B50','\u{1F451}']},
- {id:'pg1',name:'Cat\xE1logo PG Soft',category:'pg',emoji:'\u{1F3AE}',label:'PG SOFT',art:'',description:'Espa\xE7o reservado para cat\xE1logo autorizado.'},
- {id:'pg2',name:'Integra\xE7\xE3o de provedor',category:'pg',emoji:'\u{1F50C}',label:'PROVIDER API',art:'',description:'Aguardando contrato e credenciais oficiais.'},
- {id:'pg3',name:'Jogos do fornecedor',category:'pg',emoji:'\u{1F3B0}',label:'GAME CATALOG',art:'',description:'Cat\xE1logo ilustrativo sem jogos conectados.'}
-];
-
-var activeFilter='all',currentGame=null,demoScore=0,totalSpins=0,bestScore=0,spinning=false,favorites=[],recent=[];
-try{
- demoScore=Number(localStorage.getItem('bbg_demo_score')||0);
- totalSpins=Number(localStorage.getItem('bbg_demo_spins')||0);
- bestScore=Number(localStorage.getItem('bbg_demo_best')||0);
- favorites=JSON.parse(localStorage.getItem('bbg_favorites')||'[]');
- recent=JSON.parse(localStorage.getItem('bbg_recent')||'[]');
- if(!Array.isArray(favorites))favorites=[];if(!Array.isArray(recent))recent=[];
-}catch(e){favorites=[];recent=[]}
-
-function saveLists(){try{localStorage.setItem('bbg_favorites',JSON.stringify(favorites));localStorage.setItem('bbg_recent',JSON.stringify(recent))}catch(e){}}
-function gameCard(g){
- var original=g.category==='original',favorite=favorites.indexOf(g.id)!==-1;
- return '<article class="card game-card '+(original?'':'pg-card')+'"><div class="game-art '+g.art+'"><span class="emoji">'+g.emoji+'</span><span class="art-label">'+g.label+'</span></div><div class="game-info"><div class="tag">'+(original?'BATEUBET ORIGINAL':'INTEGRA\xC7\xC3O PG SOFT')+'</div><h3>'+g.name+'</h3><p class="muted">'+g.description+'</p>'+(original?'<div class="game-actions"><button class="primary" data-play="'+g.id+'">JOGAR GR\xC1TIS</button><button class="favorite '+(favorite?'active':'')+'" data-favorite="'+g.id+'" aria-label="Favoritar">'+(favorite?'\u2605':'\u2606')+'</button></div>':'<button class="secondary" disabled>INTEGRA\xC7\xC3O PENDENTE</button>')+'</div></article>';
-}
-function renderGames(){
- var search=document.getElementById('gameSearch').value.toLowerCase().trim();
- var filtered=games.filter(function(g){return(activeFilter==='all'||g.category===activeFilter)&&(g.name.toLowerCase().includes(search)||g.description.toLowerCase().includes(search))});
- document.getElementById('gamesList').innerHTML=filtered.length?filtered.map(gameCard).join(''):'<div class="empty-state">Nenhum jogo encontrado.</div>';
- var originals=games.filter(function(g){return g.category==='original'});
- document.getElementById('featuredGames').innerHTML=originals.slice(0,4).map(gameCard).join('');
- document.getElementById('homeFeatured').innerHTML=originals.slice(0,4).map(gameCard).join('');
- var fav=games.filter(function(g){return favorites.indexOf(g.id)!==-1});
- document.getElementById('favoriteGames').innerHTML=fav.length?fav.map(gameCard).join(''):'<div class="empty-state">Toque na estrela de um jogo para adicion\xE1-lo aos favoritos.</div>';
- var rec=recent.map(function(id){return games.find(function(g){return g.id===id})}).filter(function(g){return g&&g.category==='original'});
- document.getElementById('recentGames').innerHTML=rec.length?rec.map(gameCard).join(''):'<div class="empty-state">Seus jogos recentes aparecer\xE3o aqui.</div>';
-}
-document.getElementById('gameSearch').addEventListener('input',renderGames);
-function setFilter(filter){
- activeFilter=filter;document.querySelectorAll('[data-filter]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-filter')===filter)});
- renderGames();
-}
-document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){setFilter(b.getAttribute('data-filter'))})});
-document.addEventListener('click',function(e){
- var play=e.target.closest('[data-play]');if(play)openGame(play.getAttribute('data-play'));
- var favorite=e.target.closest('[data-favorite]');
- if(favorite){var id=favorite.getAttribute('data-favorite'),index=favorites.indexOf(id);if(index===-1)favorites.push(id);else favorites.splice(index,1);saveLists();renderGames()}
-});
-
-function openGame(id){
- var game=games.find(function(g){return g.id===id&&g.category==='original'});if(!game)return;
- currentGame=game;recent=[id].concat(recent.filter(function(x){return x!==id})).slice(0,5);saveLists();renderGames();
- var stage=document.getElementById('gameStage');stage.hidden=false;
- stage.innerHTML='<button class="secondary back-button" id="backToGames">\u2190 VOLTAR AO LOBBY</button><div class="machine"><div class="machine-title">BATEUBET GREEN</div><div class="machine-subtitle">ORIGINAL DEMO GAME</div><h2>'+game.name+'</h2><p class="muted">'+game.description+'</p><div class="reels"><div class="reel" id="reel0">'+game.emoji+'</div><div class="reel" id="reel1">\u{1F340}</div><div class="reel" id="reel2">\u{1F48E}</div></div><div class="game-message" id="gameMessage">Pronto para jogar? Cada giro \xE9 gratuito.</div><button class="primary spin-button" id="spinButton">GIRAR GR\xC1TIS</button><div class="score-row"><div class="score-box">PONTOS<strong id="scoreValue">'+demoScore+'</strong></div><div class="score-box">GIROS<strong id="spinValue">'+totalSpins+'</strong></div><div class="score-box">RECORDE<strong id="bestValue">'+bestScore+'</strong></div></div><p class="mobile-note">Pontua\xE7\xE3o fict\xEDcia, sem valor financeiro ou pr\xEAmio resgat\xE1vel.</p></div>';
- document.getElementById('backToGames').addEventListener('click',function(){stage.hidden=true;stage.innerHTML='';stage.scrollIntoView({behavior:'smooth',block:'start'})});
- document.getElementById('spinButton').addEventListener('click',spin);stage.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function spin(){
- if(!currentGame||spinning)return;spinning=true;
- var button=document.getElementById('spinButton'),message=document.getElementById('gameMessage'),symbols=currentGame.symbols;
- button.disabled=true;button.textContent='GIRANDO...';message.textContent='Os s\xEDmbolos est\xE3o girando...';
- for(var n=0;n<3;n++)document.getElementById('reel'+n).classList.remove('win');
- var result=[];for(var i=0;i<3;i++)result.push(symbols[Math.floor(Math.random()*symbols.length)]);
- var count=0,timer=setInterval(function(){
-  for(var j=0;j<3;j++)document.getElementById('reel'+j).textContent=symbols[Math.floor(Math.random()*symbols.length)];
-  count++;if(count>=12){clearInterval(timer);for(var k=0;k<3;k++)document.getElementById('reel'+k).textContent=result[k];
-   var points=0;if(result[0]===result[1]&&result[1]===result[2]){points=100;message.textContent='TRINCA! +100 pontos demonstrativos!'}else if(result[0]===result[1]||result[1]===result[2]||result[0]===result[2]){points=20;message.textContent='COMBINA\xC7\xC3O! +20 pontos demonstrativos.'}else{message.textContent='Este giro foi gratuito. Tente novamente!'}
-   if(points>0)for(var x=0;x<3;x++)document.getElementById('reel'+x).classList.add('win');
-   demoScore+=points;totalSpins++;if(demoScore>bestScore)bestScore=demoScore;
-   try{localStorage.setItem('bbg_demo_score',String(demoScore));localStorage.setItem('bbg_demo_spins',String(totalSpins));localStorage.setItem('bbg_demo_best',String(bestScore))}catch(e){}
-   document.getElementById('scoreValue').textContent=demoScore;document.getElementById('spinValue').textContent=totalSpins;document.getElementById('bestValue').textContent=bestScore;
-   button.disabled=false;button.textContent='GIRAR GR\xC1TIS';spinning=false;
-  }
- },100);
-}
-
-
-/* CARTEIRA BRL: apenas registro de solicitações pendentes; sem movimentação financeira. */
-function renderWallet() {
- var points = document.getElementById('demoWalletPoints');
- var spins = document.getElementById('walletSpins');
- var best = document.getElementById('walletBest');
- var fav = document.getElementById('walletFavorites');
- if (points) points.textContent = Number(demoScore || 0).toLocaleString('pt-BR');
- if (spins) spins.textContent = Number(totalSpins || 0).toLocaleString('pt-BR');
- if (best) best.textContent = Number(bestScore || 0).toLocaleString('pt-BR');
- if (fav) fav.textContent = Number(favorites.length || 0).toLocaleString('pt-BR');
-}
-
-/* PERFIL LOCAL DE DEMONSTRA\xC7\xC3O: somente apelido fict\xEDcio. */
-async function renderAccount(mode) {
- var root = document.getElementById('accountContent');
- if (!root) return;
-
- root.innerHTML = '<div class="card account-box"><p>Carregando sua área...</p></div>';
-
- try {
-  var response = await fetch('/api/me', {
-   method: 'GET',
-   credentials: 'same-origin'
-  });
-  var data = await response.json();
-
-  if (data.authenticated && data.user) {
-   var user = data.user;
-
-   root.innerHTML =
-    '<div class="account-layout">' +
-     '<div class="card">' +
-      '<div class="profile-avatar">\u{1F464}</div>' +
-      '<span class="status-pill">PERFIL DEMONSTRATIVO</span>' +
-      '<h2>Olá, ' + escapeText(user.nickname) + '</h2>' +
-      '<p class="muted">Sua conta demonstrativa está ativa.</p>' +
-      '<button class="secondary" id="demoLogout">SAIR DA CONTA</button>' +
-     '</div>' +
-     '<div class="card">' +
-      '<div class="eyebrow">Resumo demonstrativo</div>' +
-      '<h2>Seu espaço Green</h2>' +
-      '<div class="score-row">' +
-       '<div class="score-box">PONTOS<strong>' + demoScore + '</strong></div>' +
-       '<div class="score-box">GIROS<strong>' + totalSpins + '</strong></div>' +
-       '<div class="score-box">FAVORITOS<strong>' + favorites.length + '</strong></div>' +
-      '</div>' +
-      '<p class="mobile-note">Pontos fictícios, sem valor financeiro ou possibilidade de saque.</p>' +
-     '</div>' +
-    '</div>';
-
-   document.getElementById('demoLogout').addEventListener('click', async function () {
-    try {
-     await fetch('/api/logout', {
-      method: 'POST',
-      credentials: 'same-origin'
-     });
-     renderAccount('login');
-    } catch (e) {
-     alert('Não foi possível sair. Tente novamente.');
-    }
-   });
-
-   return;
-  }
- } catch (e) {
-  root.innerHTML = '<div class="card account-box"><p>Não foi possível conectar ao servidor. Atualize a página e tente novamente.</p></div>';
-  return;
- }
-
- var loginMode = mode === 'login';
-
- root.innerHTML =
-  '<div class="card account-box">' +
-   '<div class="profile-avatar">\u{1F464}</div>' +
-   '<h2>' + (loginMode ? 'Entrar na sua conta' : 'Criar conta demonstrativa') + '</h2>' +
-   '<p class="muted">Acesse sua experiência BateuBet Green Demo.</p>' +
-   (loginMode ? '' :
-    '<label for="demoNickname">Apelido fictício</label>' +
-    '<input class="form-input" id="demoNickname" maxlength="18" placeholder="Ex.: GreenPlayer">') +
-   '<label for="demoPhone">Telefone de teste com DDD</label>' +
-   '<input class="form-input" id="demoPhone" type="tel" maxlength="20" placeholder="Ex.: (35) 99999-0000 ou +55 35 99999-0000">' +
-   '<label for="demoPassword">Senha de teste</label>' +
-   '<input class="form-input" id="demoPassword" type="password" maxlength="128" inputmode="numeric" pattern="[0-9]*" placeholder="Mínimo de 6 números">' +
-   '<button class="primary" id="demoSubmit">' +
-    (loginMode ? 'ENTRAR' : 'CRIAR CONTA DEMO') +
-   '</button>' +
-   '<button class="secondary" id="demoSwitch">' +
-    (loginMode ? 'AINDA NÃO TENHO CONTA' : 'JÁ TENHO CONTA') +
-   '</button>' +
-   '<p class="mobile-note" id="accountMessage">Use somente dados fictícios. Esta plataforma é uma demonstração, sem dinheiro real, depósitos ou saques.</p>' +
-  '</div>';
-
- document.getElementById('demoSwitch').addEventListener('click', function () {
-  renderAccount(loginMode ? 'register' : 'login');
- });
-
- document.getElementById('demoSubmit').addEventListener('click', async function () {
-  var msg = document.getElementById('accountMessage');
-  var button = document.getElementById('demoSubmit');
-  var phone = normalizeBrazilPhone(document.getElementById('demoPhone').value);
-  var password = document.getElementById('demoPassword').value;
-
-  var body = {
-   phone: phone,
-   password: password
-  };
-
-  if (!loginMode) {
-   body.nickname = document.getElementById('demoNickname').value.trim();
-
-   if (body.nickname.length < 3 || body.nickname.length > 18) {
-    msg.textContent = 'O apelido deve ter entre 3 e 18 caracteres.';
-    return;
-   }
-   if (/[\\u0000-\\u001F\\u007F]/.test(body.nickname)) {
-    msg.textContent = 'Remova caracteres de controle do apelido.';
-    return;
-   }
-  }
-
-  if (! /^[0-9]{10,11}$/.test(phone)) {
-   msg.textContent = 'Informe um telefone de teste brasileiro com DDD e 10 ou 11 dígitos. O código +55 também é aceito.';
-   return;
-  }
-
-  if (!/^[0-9]{6,128}$/.test(password)) {
-   msg.textContent = 'A senha de teste precisa ter pelo menos 6 números.';
-   return;
-  }
-
-  button.disabled = true;
-  button.textContent = 'AGUARDE...';
-  msg.textContent = 'Conectando ao servidor...';
-
-  try {
-   var result = await fetch(loginMode ? '/api/login' : '/api/register', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: {
-     'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(body)
-   });
-
-   var responseData = await result.json();
-
-   if (!result.ok) {
-    msg.textContent = responseData.error || 'Não foi possível concluir. Tente novamente.';
-    button.disabled = false;
-    button.textContent = loginMode ? 'ENTRAR' : 'CRIAR CONTA DEMO';
-    return;
-   }
-
-   renderAccount();
-  } catch (e) {
-   msg.textContent = 'Falha de conexão. Verifique sua internet e tente novamente.';
-   button.disabled = false;
-   button.textContent = loginMode ? 'ENTRAR' : 'CRIAR CONTA DEMO';
-  }
- });
-}
-
-function escapeText(value) {
- return String(value).replace(/[&<>"']/g, function (c) {
-  return {
-   '&': '&amp;',
-   '<': '&lt;',
-   '>': '&gt;',
-   '"': '&quot;',
-   "'": '&#39;'
-  }[c];
- });
-}
-
-renderGames();
-renderAccount();
-<\/script>
-</body>
-</html>`;
+let activeFilter='all',favorites=new Set(),recent=[],currentUser=null,authMode='login';
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(g){const fav=favorites.has(g.name);return \`<article class="game-card" data-game="\${safe(g.name)}"><div class="game-art \${g.style}"><span class="game-tag">\${g.tag}</span><button class="fav" data-fav="\${safe(g.name)}" aria-label="Favoritar">\${fav?'♥':'♡'}</button><span class="emoji">\${g.emoji}</span><span class="art-name">\${safe(g.name.toUpperCase())}</span></div><div class="game-meta"><b>\${safe(g.name)}</b><small>\${safe(g.desc)}</small><button data-launch="\${safe(g.name)}">VER JOGO</button></div></article>\`}
+function filtered(){const q=(($('gameSearch')?.value||$('catalogSearch')?.value)||'').toLowerCase().trim();return games.filter(g=>(activeFilter==='all'||g.cat===activeFilter||(activeFilter==='favorites'&&favorites.has(g.name))||(activeFilter==='recent'&&recent.includes(g.name)))&&(g.name.toLowerCase().includes(q)||g.desc.toLowerCase().includes(q)))}
+function renderGrids(){const featured=games.slice(0,5);$('featuredGames').innerHTML=featured.map(card).join('');$('gamesGrid').innerHTML=games.slice(0,12).map(card).join('');$('catalogGrid').innerHTML=filtered().map(card).join('')||'<div class="empty">Nenhum jogo nesta categoria ainda.</div>'}
+function setFilter(f){activeFilter=f;showPage('games');$('catalogTitle').textContent=({all:'Todos os jogos',slots:'Slots',live:'Cassino ao vivo',sports:'Esportes',crash:'Crash',table:'Jogos de mesa',bingo:'Bingo',poker:'Poker',favorites:'Favoritos',recent:'Jogos recentes'})[f]||'Jogos';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));renderGrids()}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));const el=$('page-'+p);if(el)el.classList.add('show');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='account')renderAccount();window.scrollTo({top:0,behavior:'smooth'})}
+function launch(name){const g=games.find(x=>x.name===name);if(!g)return;recent=[name,...recent.filter(x=>x!==name)].slice(0,8);$('gameTitle').textContent=name;$('gameScreenTitle').textContent=name;$('gameEmoji').textContent=g.emoji;showPage('game')}
+function openAuth(mode){authMode=mode;$('authModal').classList.add('show');renderAuth()}
+function renderAuth(){const login=authMode==='login';$('authContent').innerHTML=\`<div class="eyebrow">BATEUBET GREEN</div><h2>\${login?'Acesse sua conta':'Crie sua conta'}</h2><p class="muted">\${login?'Entre para acessar seu espaço Green.':'Preencha os dados para criar seu perfil.'}</p><form class="form" id="authForm">\${login?'':\`<label>Apelido</label><input id="authNickname" maxlength="18" autocomplete="nickname" placeholder="Seu apelido" required>\`}<label>Telefone com DDD</label><input id="authPhone" type="tel" inputmode="numeric" maxlength="15" autocomplete="tel" placeholder="35999990000" required><label>Senha numérica</label><input id="authPassword" type="password" inputmode="numeric" maxlength="128" autocomplete="\${login?'current-password':'new-password'}" placeholder="Mínimo de 6 números" required><button class="btn btn-green" id="authSubmit" type="submit">\${login?'ENTRAR':'CRIAR CONTA'}</button><div class="form-msg" id="authMessage"></div></form><button class="btn btn-dark auth-switch" id="authSwitch">\${login?'Ainda não tenho conta':'Já tenho conta'}</button><div class="notice">Ambiente demonstrativo. Utilize apenas dados de teste. Não há dinheiro real, depósitos ou saques.</div>\`;$('authForm').addEventListener('submit',submitAuth);$('authSwitch').onclick=()=>{authMode=login?'register':'login';renderAuth()}}
+async function submitAuth(e){e.preventDefault();const btn=$('authSubmit'),msg=$('authMessage');const phone=$('authPhone').value.replace(/\D/g,'');const password=$('authPassword').value;const body={phone,password};if(authMode==='register'){body.nickname=$('authNickname').value.trim();if(body.nickname.length<3||body.nickname.length>18){msg.textContent='O apelido deve ter entre 3 e 18 caracteres.';return}}if(!/^\d{10,11}$/.test(phone)){msg.textContent='Informe telefone de teste com DDD e 10 ou 11 dígitos.';return}if(!/^\d{6,128}$/.test(password)){msg.textContent='A senha deve conter de 6 a 128 números.';return}btn.disabled=true;btn.textContent='AGUARDE...';msg.textContent='Conectando ao servidor...';try{const r=await fetch(authMode==='login'?'/api/login':'/api/register',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(!r.ok){msg.textContent=data.error||'Não foi possível concluir.';btn.disabled=false;btn.textContent=authMode==='login'?'ENTRAR':'CRIAR CONTA';return}currentUser=data.user||null;$('authModal').classList.remove('show');updateHeader();showPage('account');toast(authMode==='login'?'Login realizado.':'Conta criada com sucesso.')}catch(err){msg.textContent='Falha de conexão. Tente novamente.';btn.disabled=false;btn.textContent=authMode==='login'?'ENTRAR':'CRIAR CONTA'}}
+function updateHeader(){const on=!!currentUser;$('loginTop').style.display=on?'none':'';$('registerTop').style.display=on?'none':'';$('accountTop').style.display=on?'':'none'}
+async function renderAccount(){const root=$('accountContent');if(!root)return;root.innerHTML='<div class="notice">Carregando sua conta...</div>';try{const r=await fetch('/api/me',{credentials:'same-origin'});const d=await r.json();currentUser=d.authenticated?d.user:null;updateHeader();if(!currentUser){root.innerHTML=\`<div class="auth-wrap account-card"><div class="avatar">♙</div><h2>Seu espaço Green</h2><p class="muted">Entre ou cadastre-se para acessar seu perfil.</p><button class="btn btn-green" id="accountLogin">ENTRAR</button> <button class="btn btn-dark" id="accountRegister">CADASTRAR</button><div class="notice">A autenticação é feita pelo nosso servidor e pelo banco D1.</div></div>\`;$('accountLogin').onclick=()=>openAuth('login');$('accountRegister').onclick=()=>openAuth('register');return}root.innerHTML=\`<div class="account-grid"><div class="account-card"><div class="avatar">♙</div><span class="demo-label">PERFIL ATIVO</span><h2>Olá, \${safe(currentUser.nickname)}</h2><p class="muted">\${safe(currentUser.phone)}</p><div class="account-menu"><button data-account-tab="profile">Meu perfil</button><button data-account-tab="wallet">Carteira demonstrativa</button><button data-account-tab="security">Segurança</button><button id="logoutBtn">Sair da conta</button></div></div><div class="account-card" id="accountPanel"><h2>Resumo da conta</h2><p class="muted">Sua sessão está ativa.</p><div class="stat-grid"><div class="stat"><small>STATUS</small><b style="color:var(--green)">ATIVA</b></div><div class="stat"><small>FAVORITOS</small><b>\${favorites.size}</b></div><div class="stat"><small>RECENTES</small><b>\${recent.length}</b></div></div><div class="notice">Esta é uma conta demonstrativa. Não existe saldo financeiro disponível nesta versão.</div></div></div>\`;document.querySelectorAll('[data-account-tab]').forEach(b=>b.onclick=()=>accountTab(b.dataset.accountTab));$('logoutBtn').onclick=logout}catch(e){root.innerHTML='<div class="notice">Não foi possível carregar sua conta. Atualize a página e tente novamente.</div>'}}
+function accountTab(tab){const p=$('accountPanel');if(tab==='wallet'){p.innerHTML='<h2>Carteira demonstrativa</h2><div class="wallet-banner"><small>Saldo real</small><b>Indisponível</b><span class="muted">A carteira não está conectada a um meio de pagamento.</span></div><div class="notice">Depósitos e saques estão desativados. Nenhuma transação financeira pode ser iniciada nesta demonstração.</div><div class="wallet-row"><span>Moeda de referência</span><b>BRL</b></div><div class="wallet-row"><span>Integração de pagamento</span><b>Pendente</b></div>'}else if(tab==='security'){p.innerHTML='<h2>Segurança</h2><p class="muted">Sua sessão é protegida por cookie HttpOnly e validação no servidor.</p><div class="notice">Não compartilhe sua senha. A plataforma não solicita códigos de terceiros.</div>'}else{p.innerHTML=\`<h2>Meu perfil</h2><div class="wallet-row"><span>Apelido</span><b>\${safe(currentUser.nickname)}</b></div><div class="wallet-row"><span>Telefone</span><b>\${safe(currentUser.phone)}</b></div><div class="wallet-row"><span>Sessão</span><b>Ativa</b></div>\`}}
+async function logout(){try{await fetch('/api/logout',{method:'POST',credentials:'same-origin'});currentUser=null;updateHeader();renderAccount();toast('Você saiu da conta.')}catch(e){toast('Não foi possível sair. Tente novamente.')}}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-filter]');if(f){setFilter(f.dataset.filter);return}const p=e.target.closest('[data-page]');if(p){showPage(p.dataset.page);return}const fav=e.target.closest('[data-fav]');if(fav){const n=fav.dataset.fav;favorites.has(n)?favorites.delete(n):favorites.add(n);renderGrids();return}const launchBtn=e.target.closest('[data-launch]');const game=e.target.closest('[data-game]');if(launchBtn){launch(launchBtn.dataset.launch);return}if(game){launch(game.dataset.game);return}});
+$('loginTop').onclick=()=>openAuth('login');$('registerTop').onclick=()=>openAuth('register');$('accountTop').onclick=()=>showPage('account');$('authClose').onclick=()=>$('authModal').classList.remove('show');$('authModal').addEventListener('click',e=>{if(e.target===$('authModal'))$('authModal').classList.remove('show')});$('gamePreviewBtn').onclick=()=>showPage('home');$('gameSearch').addEventListener('input',()=>{$('gamesGrid').innerHTML=games.filter(g=>(activeFilter==='all'||g.cat===activeFilter)&&g.name.toLowerCase().includes($('gameSearch').value.toLowerCase())).map(card).join('')||'<div class="empty">Nenhum jogo encontrado.</div>'});$('catalogSearch').addEventListener('input',renderGrids);$('menuToggle').onclick=()=>toast('Use as categorias do menu para navegar.');
+async function checkSession(){try{const r=await fetch('/api/me',{credentials:'same-origin'});const d=await r.json();currentUser=d.authenticated?d.user:null;updateHeader()}catch(e){currentUser=null;updateHeader()}}
+renderGrids();checkSession();
+</script></body></html>\`;`;
 function jsonResponse(data, status, extraHeaders) {
   return new Response(JSON.stringify(data), {
     status: status || 200,
@@ -578,7 +132,7 @@ async function passwordHash(password, salt) {
   var bits = await crypto.subtle.deriveBits({
     name: "PBKDF2",
     salt: encoder.encode(salt),
-    iterations: 100000,
+    iterations: 21e4,
     hash: "SHA-256"
   }, key, 256);
   return Array.from(new Uint8Array(bits)).map(function(b) {
@@ -661,27 +215,19 @@ async function handleApi(request, env, url) {
     var userId = randomToken(18);
     var salt = randomToken(16);
     var hash = await passwordHash(password, salt);
+    try {
+      await db.prepare(
+        "INSERT INTO users (id, nickname, phone, password_hash, password_salt) VALUES (?, ?, ?, ?, ?)"
+      ).bind(userId, nickname, phone, hash, salt).run();
+    } catch (e) {
+      return jsonResponse({ error: "N\xE3o foi poss\xEDvel criar a conta. Verifique se o telefone j\xE1 est\xE1 cadastrado." }, 409);
+    }
     var sessionToken = randomToken(32);
     var sessionId = await sha256(sessionToken);
     var expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1e3).toISOString();
-    try {
-      // D1 batch executa as duas inserções em uma única transação.
-      // Assim, não fica usuário criado sem a respectiva sessão.
-      await db.batch([
-        db.prepare(
-          "INSERT INTO users (id, nickname, phone, password_hash, password_salt) VALUES (?, ?, ?, ?, ?)"
-        ).bind(userId, nickname, phone, hash, salt),
-        db.prepare(
-          "INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)"
-        ).bind(sessionId, userId, expires)
-      ]);
-    } catch (e) {
-      var errorMessage = String(e && e.message ? e.message : e).toLowerCase();
-      if (errorMessage.includes("unique constraint") || errorMessage.includes("constraint failed")) {
-        return jsonResponse({ error: "Não foi possível criar a conta. Verifique se o telefone já está cadastrado." }, 409);
-      }
-      throw e;
-    }
+    await db.prepare(
+      "INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)"
+    ).bind(sessionId, userId, expires).run();
     return jsonResponse({
       ok: true,
       user: { id: userId, nickname, phone }
