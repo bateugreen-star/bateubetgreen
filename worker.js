@@ -474,6 +474,10 @@ async function renderAccount(mode) {
     msg.textContent = 'O apelido deve ter entre 3 e 18 caracteres.';
     return;
    }
+   if (/[\u0000-\u001F\u007F]/.test(body.nickname)) {
+    msg.textContent = 'Remova caracteres de controle do apelido.';
+    return;
+   }
   }
 
   if (! /^[0-9]{10,11}$/.test(phone)) {
@@ -648,9 +652,6 @@ async function handleApi(request, env, url) {
     if (nickname.length < 3 || nickname.length > 18) {
       return jsonResponse({ error: "O apelido deve ter entre 3 e 18 caracteres." }, 400);
     }
-    if (!/^[a-zA-Z0-9 _-]+$/.test(nickname)) {
-      return jsonResponse({ error: "Use apenas letras, n\xFAmeros, espa\xE7os, h\xEDfen ou underline no apelido." }, 400);
-    }
     if (! /^[0-9]{10,11}$/.test(phone)) {
       return jsonResponse({ error: "Informe um telefone de teste brasileiro com DDD e 10 ou 11 dígitos. O código +55 também é aceito." }, 400);
     }
@@ -777,7 +778,7 @@ var worker_default = {
       return Response.json({
         status: "demo",
         platform: "BateuBet Green",
-        edition: "premium-lobby-5-demo",
+        edition: "premium-lobby-5-3-demo",
         realMoney: false,
         originalGames: true,
         d1Connected: !!env.DB,
