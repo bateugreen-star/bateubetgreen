@@ -250,6 +250,7 @@ footer{border-top:1px solid var(--border);padding:28px 18px;text-align:center;co
 
 <script>
 function normalizeBrazilPhone(value){
+ var digits=String(value||'').replace(/[^0-9]/g,'');
  var digits=String(value||'').replace(/\D/g,'');
  if((digits.length===12||digits.length===13)&&digits.indexOf('55')===0)digits=digits.slice(2);
  return digits;
@@ -459,7 +460,11 @@ async function renderAccount(mode) {
  document.getElementById('demoSubmit').addEventListener('click', async function () {
   var msg = document.getElementById('accountMessage');
   var button = document.getElementById('demoSubmit');
-  var phone = normalizeBrazilPhone(document.getElementById('demoPhone').value);
+  var phone = document.getElementById('demoPhone').value.replace(/[^0-9]/g, '');
+
+if ((phone.length === 12 || phone.length === 13) && phone.indexOf('55') === 0) {
+  phone = phone.slice(2);
+}
   var password = document.getElementById('demoPassword').value;
 
   var body = {
@@ -476,7 +481,7 @@ async function renderAccount(mode) {
    }
   }
 
-  if (!/^(\d{10}|\d{11})$/.test(phone)) {
+  if (!/^([0-9]{10}|[0-9]{11})$/.test(phone)) {
    msg.textContent = 'Informe um telefone de teste brasileiro com DDD e 10 ou 11 dígitos. O código +55 também é aceito.';
    return;
   }
