@@ -89,7 +89,7 @@ async function submitAuth(e) {
   const btn = $('authSubmit');
   const msg = $('authMessage');
 
-  let phone = $('authPhone').value.replace(/\D/g, '');
+  let phone = $('authPhone').value.replace(/\\D/g, '');
 
   // Remove o código do Brasil quando informado.
   if ((phone.length === 12 || phone.length === 13) && phone.startsWith('55')) {
@@ -108,12 +108,12 @@ async function submitAuth(e) {
     }
   }
 
-  if (!/^\d{10,11}$/.test(phone)) {
+  if (!/^\\d{10,11}$/.test(phone)) {
     msg.textContent = 'Informe telefone de teste com DDD e 10 ou 11 dígitos.';
     return;
   }
 
-  if (!/^\d{6,128}$/.test(password)) {
+  if (!/^\\d{6,128}$/.test(password)) {
     msg.textContent = 'A senha deve conter de 6 a 128 números.';
     return;
   }
