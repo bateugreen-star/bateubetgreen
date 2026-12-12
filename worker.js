@@ -8,6 +8,7 @@ var HTML = `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#06100b">
+<meta name="description" content="BateuBet Green — experiência premium demonstrativa.">
 <title>BateuBet Green | Premium</title>
 <style>
 :root{--bg:#06100b;--surface:#0c1b12;--panel:#11271a;--panel2:#193724;--green:#00dc80;--green2:#00a960;--gold:#e8c36b;--white:#f4fff7;--muted:#9bb3a3;--border:#254a34}
@@ -85,33 +86,53 @@ footer{border-top:1px solid var(--border);padding:28px 18px;text-align:center;co
 .wallet-row:last-child{border-bottom:0}
 .wallet-status{font-size:11px;color:var(--gold);font-weight:900}
 @media(max-width:850px){.topbar{position:relative}.account-layout{grid-template-columns:1fr}}
-.mobile-nav{display:none}
+@media(max-width:700px){.topbar{padding:14px}.header-actions{width:100%}nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:10px 4px;font-size:12px}.container{padding:18px 12px}.hero{padding:25px 19px;min-height:300px}.hero:before{right:-7%;opacity:.45}.hero:after{background:linear-gradient(90deg,#07140bf5,#07140bb5)}.promo-strip{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:12px}.game-card{padding:8px}.game-art{height:135px}.game-art .emoji{font-size:58px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}
+
+/* PREMIUM LOBBY REFRESH — versão demo */
+.demo-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #326b49;border-radius:999px;background:#10291b;color:#b9f5ce;font-size:10px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.demo-pill i{width:7px;height:7px;border-radius:50%;background:#00dc80;box-shadow:0 0 10px #00dc80;display:inline-block}
+.topbar{box-shadow:0 12px 35px #0005}
+.hero{min-height:405px;box-shadow:inset 0 0 70px #00dc8010,0 18px 45px #0004}
+.hero-content .eyebrow{display:inline-flex;padding:8px 11px;border:1px solid #e8c36b55;border-radius:999px;background:#08180dbb}
+.hero h1{max-width:650px;line-height:1.02;letter-spacing:-1.8px;text-shadow:0 5px 25px #0008}
+.promo,.card,.match{box-shadow:0 12px 30px #0002}
+.promo{min-height:160px}
+.game-card{border-radius:17px;background:linear-gradient(160deg,#11271a,#09140d);}
+.game-art{height:180px;box-shadow:inset 0 -35px 40px #0005}
+.game-info h3{letter-spacing:-.2px}
+.game-info .tag{font-size:9px}
+.status-pill{letter-spacing:.5px}
+.wallet-hero{box-shadow:0 18px 42px #0004}
+.wallet-balance small{font-size:15px;color:#c4e7ce;letter-spacing:2px}
+.wallet-stats h3{font-size:30px;color:var(--green);margin:12px 0 4px}
+.finance-disabled{border-style:dashed;background:#0b1710}
+.mobile-dock{display:none}
 @media(max-width:700px){
- body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
- .topbar{position:sticky;top:0;padding:10px 14px;min-height:62px;flex-wrap:nowrap;z-index:40}
+ body{padding-bottom:76px}
+ .topbar{position:sticky;top:0;padding:10px 12px;gap:9px}
  .logo{font-size:19px}.logo small{font-size:8px;letter-spacing:3px}
- .header-actions{width:auto;margin-left:auto}.header-actions .gold-button{padding:10px 12px;font-size:10px}
- header.topbar nav{display:none}
- .container{padding:15px 11px}
- .hero{padding:23px 17px;min-height:275px;border-radius:16px}.hero h1{font-size:34px;max-width:290px}.hero p{font-size:14px;max-width:300px}.hero:before{right:-12%;opacity:.35;font-size:150px}.hero:after{background:linear-gradient(90deg,#07140bf7,#07140bc9 68%,#07140b55)}
- .hero-actions{display:grid;grid-template-columns:1fr;gap:9px}.hero-actions button{width:100%;min-height:46px}
- .promo-strip{grid-template-columns:1fr;gap:10px}.promo{padding:17px;border-radius:13px}.promo strong{font-size:19px}.promo .promo-icon{font-size:42px}
- .section-head{margin:22px 0 12px;align-items:center}.section-head h2{font-size:19px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .card{padding:11px;border-radius:12px}.game-card{padding:7px}.game-art{height:clamp(105px,31vw,145px);border-radius:9px}.game-art .emoji{font-size:52px}.game-info{padding:9px 4px 4px}.game-info h3{font-size:14px}.game-info p{font-size:11px;min-height:30px}.game-actions{gap:5px}.game-actions button{font-size:10px;padding:9px 5px;min-height:40px}
- button,.primary,.secondary,.gold-button{min-height:44px;touch-action:manipulation}
- .category{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.category::-webkit-scrollbar{display:none}.category button{white-space:nowrap;flex:0 0 auto;padding:10px 14px}
- .search{max-width:none;min-height:46px}
- .account-layout{grid-template-columns:1fr}.account-box{max-width:none;width:100%}
- .wallet-hero{padding:17px;border-radius:14px}.wallet-actions{display:grid;grid-template-columns:1fr}.wallet-actions button{width:100%}.wallet-row{align-items:flex-start;flex-direction:column;gap:5px}
- .odds{gap:5px}.odd{padding:10px 3px;font-size:12px}.match{padding:12px}.teams{font-size:14px}
- .game-stage{padding:12px;border-radius:14px}.machine{padding:12px}.reels{gap:5px;padding:6px}.reel{height:78px}
- .mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:100;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#07130df5;border-top:1px solid var(--border);backdrop-filter:blur(16px);box-shadow:0 -8px 24px #0006}
- .mobile-nav button{background:transparent;border:0;color:#a9c0b0;border-radius:9px;min-width:0;min-height:50px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:800}
- .mobile-nav button span{font-size:18px;line-height:20px}.mobile-nav button.active{color:var(--green);background:#123522}
- footer{padding:20px 14px;margin-top:25px}
+ .topbar nav{display:none}
+ .header-actions{width:auto;margin-left:auto;gap:6px}
+ .demo-pill{font-size:8px;padding:7px 8px}
+ .header-actions .gold-button{padding:10px 11px;font-size:10px}
+ .hero{min-height:335px;padding:24px 18px;border-radius:17px}
+ .hero h1{font-size:38px;max-width:340px}
+ .hero:before{font-size:145px;right:-10%;top:60%;opacity:.35}
+ .hero:after{background:linear-gradient(90deg,#07140bf7,#07140bc9 65%,#07140b55)}
+ .game-art{height:145px}
+ .mobile-dock{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);left:10px;right:10px;bottom:9px;z-index:100;background:#0b1c12f2;border:1px solid #315a3d;border-radius:17px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));box-shadow:0 12px 35px #000a;backdrop-filter:blur(18px)}
+ .mobile-dock button{border:0;background:transparent;color:#a8c2b0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:11px;padding:5px 2px}
+ .mobile-dock button span{font-size:20px;line-height:22px}
+ .mobile-dock button small{font-size:9px;font-weight:800}
+ .mobile-dock button.active{background:#00dc8020;color:#00e58a}
+ .wallet-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .wallet-stats .card{padding:10px 8px}
+ .wallet-stats h3{font-size:23px}
+ .wallet-stats p{font-size:10px}
 }
-@media(max-width:360px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.game-art{height:100px}.game-info h3{font-size:12px}.game-info button{font-size:9px;padding:8px 3px}}
+@media(max-width:380px){.demo-pill{display:none}.wallet-stats{grid-template-columns:1fr 1fr}.hero h1{font-size:34px}}
+
 </style>
 </head>
 <body>
@@ -125,16 +146,8 @@ footer{border-top:1px solid var(--border);padding:28px 18px;text-align:center;co
   <button data-page="account">Minha conta</button>
   <button data-page="wallet">Carteira</button>
  </nav>
- <div class="header-actions"><button class="gold-button" data-page="account">MINHA \xC1REA</button></div>
+ <div class="header-actions"><span class="demo-pill"><i></i> AMBIENTE DEMO</span><button class="gold-button" data-page="account">MINHA \xC1REA</button></div>
 </header>
-
-<nav class="mobile-nav" aria-label="Navegação principal para celular">
- <button class="active" data-page="home"><span>⌂</span>Início</button>
- <button data-page="casino"><span>🎮</span>Jogos</button>
- <button data-page="sports"><span>⚽</span>Esportes</button>
- <button data-page="wallet"><span>▣</span>Carteira</button>
- <button data-page="account"><span>♙</span>Perfil</button>
-</nav>
 
 <main class="container">
 <section id="home" class="show">
@@ -203,37 +216,43 @@ footer{border-top:1px solid var(--border);padding:28px 18px;text-align:center;co
 
 
 <section id="wallet">
- <div class="eyebrow">Área financeira</div><h1>Carteira <span style="color:#00dc80">Green</span></h1>
- <p class="muted">Central de solicitações financeiras em reais (BRL).</p>
- <div class="notice">País: Brasil · Moeda: BRL (R$). Esta etapa apenas registra solicitações pendentes. Nenhum pagamento, depósito, saque ou crédito é processado automaticamente. O saldo real permanece indisponível até a integração e validação da intermediadora.</div>
+ <div class="eyebrow">Área do usuário</div><h1>Carteira <span style="color:#00dc80">Demo</span></h1>
+ <p class="muted">Painel de pontos fictícios da experiência BateuBet Green.</p>
+ <div class="notice">MODO DEMONSTRATIVO — esta carteira não representa saldo em reais. Não há depósitos, saques, pagamentos, prêmios ou conversão de pontos em dinheiro nesta versão.</div>
  <div class="wallet-hero">
-  <div class="tag">CARTEIRA REAL</div>
-  <div class="wallet-balance">R$ —</div>
-  <div class="mobile-note">Saldo real indisponível nesta etapa. Créditos demonstrativos antigos não são convertidos em reais.</div>
-  <p class="mobile-note" id="walletMessage">Entre na sua conta para solicitar uma operação.</p>
+  <div class="tag">SEUS PONTOS DEMONSTRATIVOS</div>
+  <div class="wallet-balance"><span id="demoWalletPoints">0</span> <small>PTS</small></div>
+  <div class="mobile-note">Pontos de entretenimento sem valor financeiro e sem possibilidade de resgate.</div>
+  <div class="wallet-actions"><button class="primary" data-page="casino">EXPLORAR JOGOS</button><button class="secondary" data-page="account">MINHA CONTA</button></div>
  </div>
- <div class="grid">
-  <div class="card"><div class="tag">DEPÓSITO · BRL</div><h3>Solicitar depósito</h3><label for="depositAmount">Valor em reais (R$)</label><input class="form-input" id="depositAmount" type="number" min="1" max="5000" step="0.01" placeholder="Ex.: 50,00"><label for="depositMethod">Método pretendido</label><select class="form-input" id="depositMethod"><option value="pix">PIX</option></select><button class="primary" id="requestDeposit">REGISTRAR SOLICITAÇÃO</button></div>
-  <div class="card"><div class="tag">SAQUE · BRL</div><h3>Solicitar saque</h3><label for="withdrawAmount">Valor em reais (R$)</label><input class="form-input" id="withdrawAmount" type="number" min="1" max="5000" step="0.01" placeholder="Ex.: 50,00"><label for="withdrawMethod">Método pretendido</label><select class="form-input" id="withdrawMethod"><option value="pix">PIX</option></select><button class="secondary" id="requestWithdrawal">REGISTRAR SOLICITAÇÃO</button></div>
+ <div class="grid wallet-stats">
+  <div class="card"><div class="tag">ATIVIDADE</div><h3 id="walletSpins">0</h3><p class="muted">Giros gratuitos realizados</p></div>
+  <div class="card"><div class="tag">RECORDE</div><h3 id="walletBest">0</h3><p class="muted">Maior pontuação demonstrativa</p></div>
+  <div class="card"><div class="tag">FAVORITOS</div><h3 id="walletFavorites">0</h3><p class="muted">Jogos salvos na sua lista</p></div>
  </div>
- <p class="mobile-note">O registro não confirma pagamento, não gera QR Code PIX e não inicia transferência. Não informe chave PIX ou dados bancários nesta versão.</p>
- <div class="section-head"><h2>Solicitações recentes</h2><span class="tag">HISTÓRICO BRL</span></div>
- <div class="card" id="walletHistory"><p class="muted">Entre na conta para consultar o histórico.</p></div>
+ <div class="section-head"><h2>Recursos financeiros</h2><span class="status-pill">DESATIVADOS NA DEMO</span></div>
+ <div class="card finance-disabled"><h3>Depósitos e saques</h3><p class="muted">As funções financeiras permanecem desativadas. Esta versão não coleta dados bancários, não cria cobranças e não inicia transferências.</p></div>
 </section>
-
 <section id="account">
  <div class="eyebrow">\xC1rea do usu\xE1rio</div><h1>Minha <span style="color:#00dc80">conta</span></h1>
  <div class="notice">Perfil demonstrativo salvo somente neste navegador. N\xE3o informe dados pessoais, senhas ou documentos reais.</div>
  <div id="accountContent"></div>
 </section>
 </main>
+<nav class="mobile-dock" aria-label="Navegação rápida">
+ <button class="active" data-page="home"><span>⌂</span><small>Início</small></button>
+ <button data-page="casino"><span>✦</span><small>Jogos</small></button>
+ <button data-page="sports"><span>⚽</span><small>Esportes</small></button>
+ <button data-page="wallet"><span>◈</span><small>Pontos</small></button>
+ <button data-page="account"><span>●</span><small>Conta</small></button>
+</nav>
 <footer><div class="logo">BATEUBET <span>GREEN</span></div><p>Premium Experience \xB7 2026</p><p class="mobile-note">Ambiente demonstrativo sem apostas ou movimenta\xE7\xE3o financeira.</p></footer>
 
 <script>
 function showPage(id){
  document.querySelectorAll('main section').forEach(function(s){s.classList.remove('show')});
  var page=document.getElementById(id);if(page)page.classList.add('show');
- document.querySelectorAll('nav button, .mobile-nav button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-page')===id)});
+ document.querySelectorAll('nav button[data-page]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-page')===id)});
  if(id==='account')renderAccount();
  if(id==='wallet')renderWallet();
  window.scrollTo(0,0);
@@ -337,59 +356,16 @@ function spin(){
 
 
 /* CARTEIRA BRL: apenas registro de solicitações pendentes; sem movimentação financeira. */
-async function renderWallet() {
- var history = document.getElementById('walletHistory');
- var message = document.getElementById('walletMessage');
- if (!history) return;
- history.innerHTML = '<p class="muted">Carregando solicitações...</p>';
- try {
-  var response = await fetch('/api/payments/requests', {method:'GET', credentials:'same-origin'});
-  var data = await response.json();
-  if (response.status === 401 || !data.authenticated) {
-   history.innerHTML = '<p class="muted">Faça login para consultar suas solicitações.</p>';
-   if (message) message.textContent = 'Entre na sua conta para continuar.';
-   return;
-  }
-  if (!response.ok) throw new Error(data.error || 'Falha ao consultar histórico.');
-  var items = Array.isArray(data.requests) ? data.requests : [];
-  history.innerHTML = items.length ? items.map(function(item) {
-   var amount = (Number(item.amount_minor || 0) / 100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-   var label = item.type === 'deposit' ? 'Depósito solicitado' : 'Saque solicitado';
-   return '<div class="wallet-row"><div><strong>' + label + '</strong><div class="mobile-note">' + escapeText(item.created_at || '') + ' · ' + escapeText(item.payment_method || 'Não informado') + '</div></div><div class="wallet-status">' + amount + '<br><span class="mobile-note">' + escapeText(item.status || 'pending') + '</span></div></div>';
-  }).join('') : '<p class="muted">Nenhuma solicitação registrada.</p>';
-  if (message) message.textContent = 'Solicitações em BRL. Todas permanecem pendentes até a integração com a intermediadora.';
- } catch(error) {
-  history.innerHTML = '<p class="muted">Não foi possível carregar o histórico. Atualize a página e tente novamente.</p>';
-  if (message) message.textContent = 'Falha ao consultar o banco de dados.';
- }
+function renderWallet() {
+ var points = document.getElementById('demoWalletPoints');
+ var spins = document.getElementById('walletSpins');
+ var best = document.getElementById('walletBest');
+ var fav = document.getElementById('walletFavorites');
+ if (points) points.textContent = Number(demoScore || 0).toLocaleString('pt-BR');
+ if (spins) spins.textContent = Number(totalSpins || 0).toLocaleString('pt-BR');
+ if (best) best.textContent = Number(bestScore || 0).toLocaleString('pt-BR');
+ if (fav) fav.textContent = Number(favorites.length || 0).toLocaleString('pt-BR');
 }
-async function submitPaymentRequest(type) {
- var field = document.getElementById(type === 'deposit' ? 'depositAmount' : 'withdrawAmount');
- var method = document.getElementById(type === 'deposit' ? 'depositMethod' : 'withdrawMethod');
- var message = document.getElementById('walletMessage');
- var button = document.getElementById(type === 'deposit' ? 'requestDeposit' : 'requestWithdrawal');
- var amount = Number(field && field.value);
- if (!Number.isFinite(amount) || amount < 1 || amount > 5000) {
-  if (message) message.textContent = 'Informe um valor entre R$ 1,00 e R$ 5.000,00.';
-  return;
- }
- button.disabled = true;
- if (message) message.textContent = 'Registrando solicitação...';
- try {
-  var response = await fetch('/api/payments/' + type, {method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount_minor:Math.round(amount * 100),payment_method:method.value})});
-  var data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'Não foi possível registrar.');
-  field.value = '';
-  if (message) message.textContent = 'Solicitação registrada como pendente. Nenhum dinheiro foi movimentado ou confirmado.';
-  await renderWallet();
- } catch(error) {
-  if (message) message.textContent = error.message || 'Entre na sua conta para continuar.';
- } finally { button.disabled = false; }
-}
-document.addEventListener('click', function(e) {
- if (e.target && e.target.closest && e.target.closest('#requestDeposit')) submitPaymentRequest('deposit');
- if (e.target && e.target.closest && e.target.closest('#requestWithdrawal')) submitPaymentRequest('withdrawal');
-});
 
 /* PERFIL LOCAL DE DEMONSTRA\xC7\xC3O: somente apelido fict\xEDcio. */
 async function renderAccount(mode) {
@@ -633,7 +609,7 @@ async function handleApi(request, env, url) {
   if (!env.DB) {
     return jsonResponse({ error: "Banco D1 n\xE3o conectado ao Worker." }, 500);
   }
-  if (request.method !== "POST" && url.pathname !== "/api/me" && url.pathname !== "/api/wallet" && url.pathname !== "/api/payments/requests") {
+  if (request.method !== "POST" && url.pathname !== "/api/me" && url.pathname !== "/api/wallet") {
     return jsonResponse({ error: "M\xE9todo n\xE3o permitido." }, 405, {
       "allow": "GET, POST"
     });
@@ -751,27 +727,6 @@ async function handleApi(request, env, url) {
     if (!walletUser) return jsonResponse({ authenticated: false, error: "Entre na sua conta." }, 401, { "set-cookie": clearSessionCookie() });
     return jsonResponse({ authenticated: true, currency: "BRL", balanceAvailable: false, realMoney: false, message: "Saldo real indisponível até a integração com a intermediadora." });
   }
-  if (url.pathname === "/api/payments/requests" || url.pathname === "/api/payments/deposit" || url.pathname === "/api/payments/withdrawal") {
-    var paymentUser = await readSession(request, db);
-    if (!paymentUser) return jsonResponse({ authenticated: false, error: "Entre na sua conta para acessar as solicitações." }, 401, { "set-cookie": clearSessionCookie() });
-    if (url.pathname === "/api/payments/requests") {
-      if (request.method !== "GET") return jsonResponse({ error: "Método não permitido." }, 405, { "allow": "GET" });
-      var requestRows = await db.prepare("SELECT id, type, amount_minor, currency, status, payment_method, created_at FROM payment_requests WHERE user_id = ? ORDER BY created_at DESC LIMIT 50").bind(paymentUser.id).all();
-      return jsonResponse({ authenticated: true, currency: "BRL", requests: requestRows.results || [], realMoney: false });
-    }
-    if (request.method !== "POST") return jsonResponse({ error: "Método não permitido." }, 405, { "allow": "POST" });
-    var paymentBody;
-    try { paymentBody = await request.json(); } catch (e) { return jsonResponse({ error: "Dados inválidos." }, 400); }
-    var amountMinor = Number(paymentBody.amount_minor);
-    var paymentMethod = String(paymentBody.payment_method || "").toLowerCase();
-    if (!Number.isSafeInteger(amountMinor) || amountMinor < 100 || amountMinor > 500000) return jsonResponse({ error: "O valor deve estar entre R$ 1,00 e R$ 5.000,00." }, 400);
-    if (paymentMethod !== "pix") return jsonResponse({ error: "Método de pagamento não disponível." }, 400);
-    var paymentType = url.pathname.endsWith("/deposit") ? "deposit" : "withdrawal";
-    var paymentId = randomToken(18);
-    var idempotencyKey = randomToken(24);
-    await db.prepare("INSERT INTO payment_requests (id, user_id, type, amount_minor, currency, status, payment_method, provider, idempotency_key) VALUES (?, ?, ?, ?, 'BRL', 'pending', ?, 'pending', ?)").bind(paymentId, paymentUser.id, paymentType, amountMinor, paymentMethod, idempotencyKey).run();
-    return jsonResponse({ ok: true, id: paymentId, type: paymentType, amount_minor: amountMinor, currency: "BRL", status: "pending", realMoney: false, message: "Solicitação registrada. Nenhum pagamento ou transferência foi processado." }, 201);
-  }
   if (url.pathname === "/api/logout") {
     if (request.method !== "POST") {
       return jsonResponse({ error: "M\xE9todo n\xE3o permitido." }, 405);
@@ -798,7 +753,7 @@ var worker_default = {
         }
       });
     }
-    if (["/api/register", "/api/login", "/api/logout", "/api/me", "/api/wallet", "/api/payments/requests", "/api/payments/deposit", "/api/payments/withdrawal"].includes(url.pathname)) {
+    if (["/api/register", "/api/login", "/api/logout", "/api/me", "/api/wallet"].includes(url.pathname)) {
       try {
         return await handleApi(request, env, url);
       } catch (error) {
@@ -809,7 +764,7 @@ var worker_default = {
       return Response.json({
         status: "demo",
         platform: "BateuBet Green",
-        edition: "premium-lobby-4",
+        edition: "premium-lobby-5-demo",
         realMoney: false,
         originalGames: true,
         d1Connected: !!env.DB,
