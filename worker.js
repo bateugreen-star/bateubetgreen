@@ -251,7 +251,6 @@ footer{border-top:1px solid var(--border);padding:28px 18px;text-align:center;co
 <script>
 function normalizeBrazilPhone(value){
  var digits=String(value||'').replace(/[^0-9]/g,'');
- var digits=String(value||'').replace(/\D/g,'');
  if((digits.length===12||digits.length===13)&&digits.indexOf('55')===0)digits=digits.slice(2);
  return digits;
 }
@@ -443,7 +442,7 @@ async function renderAccount(mode) {
    '<label for="demoPhone">Telefone de teste com DDD</label>' +
    '<input class="form-input" id="demoPhone" type="tel" maxlength="20" placeholder="Ex.: (35) 99999-0000 ou +55 35 99999-0000">' +
    '<label for="demoPassword">Senha de teste</label>' +
-   '<input class="form-input" id="demoPassword" type="password" maxlength="128" placeholder="Mínimo de 10 caracteres">' +
+   '<input class="form-input" id="demoPassword" type="password" maxlength="128" inputmode="numeric" pattern="[0-9]*" placeholder="Mínimo de 6 números">' +
    '<button class="primary" id="demoSubmit">' +
     (loginMode ? 'ENTRAR' : 'CRIAR CONTA DEMO') +
    '</button>' +
@@ -460,11 +459,7 @@ async function renderAccount(mode) {
  document.getElementById('demoSubmit').addEventListener('click', async function () {
   var msg = document.getElementById('accountMessage');
   var button = document.getElementById('demoSubmit');
-  var phone = document.getElementById('demoPhone').value.replace(/[^0-9]/g, '');
-
-if ((phone.length === 12 || phone.length === 13) && phone.indexOf('55') === 0) {
-  phone = phone.slice(2);
-}
+  var phone = normalizeBrazilPhone(document.getElementById('demoPhone').value);
   var password = document.getElementById('demoPassword').value;
 
   var body = {
@@ -481,13 +476,13 @@ if ((phone.length === 12 || phone.length === 13) && phone.indexOf('55') === 0) {
    }
   }
 
-  if (!/^([0-9]{10}|[0-9]{11})$/.test(phone)) {
+  if (! /^[0-9]{10,11}$/.test(phone)) {
    msg.textContent = 'Informe um telefone de teste brasileiro com DDD e 10 ou 11 dígitos. O código +55 também é aceito.';
    return;
   }
 
-  if (password.length < 10) {
-   msg.textContent = 'A senha de teste precisa ter pelo menos 10 caracteres.';
+  if (!/^[0-9]{6,128}$/.test(password)) {
+   msg.textContent = 'A senha de teste precisa ter pelo menos 6 números.';
    return;
   }
 
@@ -656,11 +651,11 @@ async function handleApi(request, env, url) {
     if (!/^[a-zA-Z0-9 _-]+$/.test(nickname)) {
       return jsonResponse({ error: "Use apenas letras, n\xFAmeros, espa\xE7os, h\xEDfen ou underline no apelido." }, 400);
     }
-    if (!/^(\d{10}|\d{11})$/.test(phone)) {
+    if (! /^[0-9]{10,11}$/.test(phone)) {
       return jsonResponse({ error: "Informe um telefone de teste brasileiro com DDD e 10 ou 11 dígitos. O código +55 também é aceito." }, 400);
     }
-    if (password.length < 10 || password.length > 128) {
-      return jsonResponse({ error: "A senha deve ter entre 10 e 128 caracteres." }, 400);
+    if (!/^[0-9]{6,128}$/.test(password)) {
+      return jsonResponse({ error: "A senha deve ter pelo menos 6 números e no máximo 128 dígitos." }, 400);
     }
     var userId = randomToken(18);
     var salt = randomToken(16);
