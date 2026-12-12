@@ -474,7 +474,7 @@ async function renderAccount(mode) {
     msg.textContent = 'O apelido deve ter entre 3 e 18 caracteres.';
     return;
    }
-   if (/[\u0000-\u001F\u007F]/.test(body.nickname)) {
+   if (/[\\u0000-\\u001F\\u007F]/.test(body.nickname)) {
     msg.textContent = 'Remova caracteres de controle do apelido.';
     return;
    }
