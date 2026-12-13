@@ -22,7 +22,46 @@ main{min-width:0}.welcome{display:flex;align-items:center;justify-content:space-
 .game-screen{background:radial-gradient(circle at 50% 0,#1d5534,#08140c 70%);border:1px solid #416c49;border-radius:16px;padding:22px;text-align:center;min-height:260px}.game-screen .big-emoji{font-size:80px}.game-screen h2{margin:8px}.game-screen p{color:#bfd2c4}.footer{border-top:1px solid var(--line);padding:25px 15px;text-align:center;color:#789180;font-size:10px;margin-top:35px}.bottom-nav{display:none}
 .modal-backdrop{display:none;position:fixed;inset:0;background:#000b;z-index:80;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(100%,470px);background:#0d1c13;border:1px solid #416b4a;border-radius:17px;padding:20px;box-shadow:var(--shadow);position:relative}.modal-close{position:absolute;right:14px;top:12px;background:#1a3322;border:0;color:white;border-radius:8px;padding:7px 10px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#173d28;border:1px solid #3a8c5b;color:#dffff0;padding:11px 17px;border-radius:10px;z-index:100;display:none}.toast.show{display:block}
 @media(max-width:1100px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.topnav{display:none}.mobile-menu{display:block}.brand{min-width:0}.shell{grid-template-columns:190px 1fr}}
-@media(max-width:760px){.top{height:62px;padding:0 13px;gap:10px}.brand{font-size:19px}.brand-mark{width:34px;height:34px}.top-actions .btn{padding:9px 11px;font-size:11px}.shell{display:block;padding:14px 12px 95px}.sidebar{display:none}.welcome h1{font-size:21px}.hero{min-height:250px;padding:22px}.hero:before{right:-2%;opacity:.7}.hero:after{background:linear-gradient(90deg,#08160df5 0%,#08160d9e 70%,transparent)}.quick-grid{grid-template-columns:repeat(2,1fr);gap:8px}.quick{padding:10px}.quick-icon{width:34px;height:34px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game-art{height:125px}.promo-grid{grid-template-columns:1fr}.account-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(3,1fr)}.bottom-nav{position:fixed;display:flex;bottom:0;left:0;right:0;height:66px;background:#08140ff5;border-top:1px solid var(--line);z-index:40;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}.bottom-nav button{border:0;background:transparent;color:#91aa99;font-size:9px;font-weight:800;display:grid;gap:3px;justify-items:center}.bottom-nav button span{font-size:19px}.bottom-nav button.active{color:var(--green)}.footer{margin-bottom:55px}.searchbox input{max-width:none}}
+.bottom-nav{
+  position:fixed;
+  display:flex;
+  bottom:0;
+  left:0;
+  right:0;
+  height:66px;
+  background:#08140ff5;
+  border-top:1px solid var(--line);
+  z-index:40;
+  justify-content:space-around;
+  align-items:center;
+  padding:0 4px env(safe-area-inset-bottom);
+}
+
+.bottom-nav button{
+  flex:1;
+  min-width:0;
+  height:100%;
+  border:0;
+  background:transparent;
+  color:#91aa99;
+  font-size:9px;
+  font-weight:800;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+}
+
+.bottom-nav button span{
+  font-size:19px;
+  line-height:1;
+}
+
+.bottom-nav button.active{
+  color:var(--green);
+}.footer{margin-bottom:55px}.searchbox input{max-width:none}}
 </style></head>
 <body>
 <header class="top"><button class="iconbtn mobile-menu" id="menuToggle" aria-label="Abrir menu">☰</button><a class="brand" href="#inicio" data-page="home"><span class="brand-mark">♣</span><span>BATEU<em>BET</em><small>GREEN EXPERIENCE</small></span></a>
@@ -37,12 +76,64 @@ main{min-width:0}.welcome{display:flex;align-items:center;justify-content:space-
 <div class="section-head"><div><h2>Jogos em destaque</h2><p>Seleção de demonstração para compor o lobby.</p></div><button class="see-all" data-filter="all">Ver todos →</button></div><div class="game-grid" id="featuredGames"></div>
 <div class="section-head"><div><h2>Todos os jogos</h2><p>Pesquise ou escolha uma categoria.</p></div></div><div class="categorybar" id="categoryBar"><button class="active" data-filter="all">Todos</button><button data-filter="slots">Slots</button><button data-filter="live">Ao vivo</button><button data-filter="sports">Esportes</button><button data-filter="crash">Crash</button><button data-filter="table">Mesa</button><button data-filter="bingo">Bingo</button><button data-filter="poker">Poker</button></div><div class="searchbox"><input id="gameSearch" type="search" placeholder="Buscar jogo pelo nome..."></div><div class="game-grid" id="gamesGrid"></div></section>
 <section class="page" id="page-games"><div class="section-head"><div><h2 id="catalogTitle">Todos os jogos</h2><p id="catalogSubtitle">Escolha um jogo para ver os detalhes.</p></div></div><div class="categorybar" id="catalogCategories"><button class="active" data-filter="all">Todos</button><button data-filter="slots">Slots</button><button data-filter="live">Ao vivo</button><button data-filter="sports">Esportes</button><button data-filter="crash">Crash</button><button data-filter="table">Mesa</button><button data-filter="bingo">Bingo</button><button data-filter="poker">Poker</button><button data-filter="favorites">Favoritos</button><button data-filter="recent">Recentes</button></div><div class="searchbox"><input id="catalogSearch" type="search" placeholder="Buscar jogo..."></div><div class="game-grid" id="catalogGrid"></div></section>
-<section class="page" id="page-promos"><div class="section-head"><div><h2>Novidades e promoções</h2><p>Área visual demonstrativa — nenhuma oferta financeira ativa.</p></div></div><div class="promo-grid"><div class="promo"><span class="promo-icon">🎁</span><div class="eyebrow">DESTAQUE</div><strong>Central de novidades</strong><p>Espaço reservado para campanhas e comunicados oficiais.</p></div><div class="promo gold"><span class="promo-icon">🌟</span><div class="eyebrow">EM BREVE</div><strong>Benefícios Green</strong><p>Componentes visuais preparados para futuras integrações autorizadas.</p></div></div><div class="notice">Esta versão é demonstrativa. Não há bônus resgatáveis, depósitos ou saques disponíveis.</div></section>
+<section class="page" id="page-deposit">
+  <div class="account-card">
+    <h2>Depósito</h2>
+    <span class="demo-label">MODO DEMONSTRATIVO</span>
+    <p class="muted">Área de demonstração de depósitos do BateuBet Green.</p>
+    <div class="notice">
+      Depósitos estão desativados nesta versão. Nenhum pagamento ou transferência será realizado.
+    </div>
+    <div class="wallet-row">
+      <span>Status</span>
+      <b>Indisponível</b>
+    </div>
+    <div class="wallet-row">
+      <span>Meio de pagamento</span>
+      <b>Não conectado</b>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-withdraw">
+  <div class="account-card">
+    <h2>Saque</h2>
+    <span class="demo-label">MODO DEMONSTRATIVO</span>
+    <p class="muted">Área de demonstração de saques do BateuBet Green.</p>
+    <div class="notice">
+      Saques estão desativados nesta versão. Não existe saldo financeiro disponível para retirada.
+    </div>
+    <div class="wallet-row">
+      <span>Status</span>
+      <b>Indisponível</b>
+    </div>
+    <div class="wallet-row">
+      <span>Integração financeira</span>
+      <b>Pendente</b>
+    </div>
+  </div>
+</section>
 <section class="page" id="page-account"><div class="section-head"><div><h2>Minha conta</h2><p>Perfil, segurança e preferências.</p></div></div><div id="accountContent"></div></section>
 <section class="page" id="page-game"><div class="section-head"><div><h2 id="gameTitle">Jogo demonstrativo</h2><p>Prévia visual — integração de jogo ainda não conectada.</p></div><button class="btn btn-dark" data-page="home">← Voltar ao lobby</button></div><div class="game-screen"><div class="big-emoji" id="gameEmoji">🎮</div><div class="eyebrow">BATEUBET GREEN</div><h2 id="gameScreenTitle">Jogo demonstrativo</h2><p>Este espaço já está preparado para receber a integração oficial do fornecedor. Nenhuma aposta ou movimentação financeira é realizada nesta prévia.</p><button class="btn btn-green" id="gamePreviewBtn">Entendi</button></div></section>
 <footer class="footer">BATEUBET GREEN · INTERFACE DEMONSTRATIVA<br>Jogos ilustrativos, sem apostas, depósitos, saques ou prêmios em dinheiro.</footer>
 </main></div>
-<nav class="bottom-nav"><button class="active" data-page="home"><span>⌂</span>Início</button><button data-filter="all"><span>🎮</span>Jogos</button><button data-page="promos"><span>🎁</span>Novidades</button><button data-page="account"><span>♙</span>Conta</button></nav>
+<nav class="bottom-nav" id="bottomNav">
+  <button class="active" data-page="home">
+    <span>⌂</span>Início
+  </button>
+  <button data-page="promos">
+    <span>🎁</span>Promoção
+  </button>
+  <button data-page="deposit">
+    <span>＋</span>Depósito
+  </button>
+  <button data-page="withdraw">
+    <span>↗</span>Saque
+  </button>
+  <button data-page="account">
+    <span>♙</span>Perfil
+  </button>
+</nav>
 <div class="modal-backdrop" id="authModal"><div class="modal"><button class="modal-close" id="authClose">✕</button><div id="authContent"></div></div></div><div class="toast" id="toast"></div>
 <script>
 const games=[
