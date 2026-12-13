@@ -19,6 +19,13 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;curso
 .logo{font-size:23px;font-weight:1000;letter-spacing:-1px}.logo span{color:var(--green)}.logo small{display:block;font-size:9px;letter-spacing:4px;color:var(--gold);margin-top:3px}
 nav{display:flex;gap:5px;flex-wrap:wrap}nav button{background:transparent;color:#c6d8cc;border:0;padding:11px 13px;border-radius:8px;font-weight:bold}nav button:hover,nav button.active{background:var(--green);color:#06130b}
 .header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.guest-shortcuts{display:flex;align-items:center;gap:7px}
+.guest-shortcuts[hidden]{display:none}
+.guest-shortcut{border:1px solid #39764e;background:#123522;color:#e5f5e9;padding:11px 13px;border-radius:9px;font-size:11px;font-weight:900;letter-spacing:.3px;white-space:nowrap}
+.guest-shortcut.register{background:linear-gradient(120deg,#00e58a,#00a85d);border:0;color:#06130b}
+.header-balance{display:none;align-items:center;gap:6px;padding:9px 11px;border:1px solid #39764e;background:#10291b;border-radius:9px;color:#dfffea;font-size:11px;font-weight:900;white-space:nowrap}
+.header-balance.visible{display:flex}
+.header-balance strong{color:var(--green);font-size:14px}
 .finance-shortcuts{display:none;align-items:center;gap:7px}
 .finance-shortcuts.visible{display:flex}
 .finance-shortcut{border:1px solid #39764e;background:#123522;color:#dfffea;padding:11px 13px;border-radius:9px;font-size:11px;font-weight:900;letter-spacing:.4px;white-space:nowrap}
@@ -138,7 +145,7 @@ footer{border-top:1px solid var(--border);padding:28px 18px;text-align:center;co
  .wallet-stats h3{font-size:23px}
  .wallet-stats p{font-size:10px}
 }
-@media(max-width:380px){.demo-pill{display:none}.wallet-stats{grid-template-columns:1fr 1fr}.hero h1{font-size:34px}}
+@media(max-width:380px){.demo-pill{display:none}.header-actions{width:100%;justify-content:flex-end}.guest-shortcuts,.finance-shortcuts{flex-wrap:wrap;justify-content:flex-end}.header-balance{padding:8px}.wallet-stats{grid-template-columns:1fr 1fr}.hero h1{font-size:34px}}
 
 /* AJUSTES DE NAVEGAÇÃO E RESPONSIVIDADE */
 button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
@@ -189,12 +196,16 @@ main section,.grid>*{min-width:0}
   <button data-page="wallet">Carteira</button>
  </nav>
  <div class="header-actions">
+  <div class="guest-shortcuts" id="guestShortcuts" aria-label="Acesso à conta">
+   <button class="guest-shortcut register" type="button" data-header-auth="register">Registre-se</button>
+   <button class="guest-shortcut" type="button" data-header-auth="login">Login</button>
+  </div>
   <div class="finance-shortcuts" id="financeShortcuts" aria-label="Atalhos da carteira" hidden>
+   <div class="header-balance" id="headerBalance" aria-live="polite"><span>SALDO BRL</span><strong id="headerBalanceText">R$ 0,00</strong></div>
    <button class="finance-shortcut deposit" type="button" data-finance-action="deposit">DEPOSITAR</button>
    <button class="finance-shortcut" type="button" data-finance-action="withdraw">SACAR</button>
   </div>
   <span class="demo-pill"><i></i> AMBIENTE DEMO</span>
-  <button class="gold-button" data-page="account">MINHA \xC1REA</button>
  </div>
 </header>
 
@@ -267,10 +278,11 @@ main section,.grid>*{min-width:0}
 <section id="wallet">
  <div class="eyebrow">Área do usuário</div><h1>Carteira <span style="color:#00dc80">Demo</span></h1>
  <p class="muted">Painel de pontos fictícios da experiência BateuBet Green.</p>
- <div class="notice">MODO DEMONSTRATIVO — esta carteira não representa saldo em reais. Não há depósitos, saques, pagamentos, prêmios ou conversão de pontos em dinheiro nesta versão.</div>
+ <div class="notice">MODO DEMONSTRATIVO — o saldo BRL mostrado no cabeçalho é um registro interno armazenado no D1, sem lastro em dinheiro, depósito confirmado ou possibilidade de saque. Nenhuma movimentação financeira real ocorre nesta versão.</div>
  <div class="wallet-hero">
   <div class="tag">SEUS PONTOS DEMONSTRATIVOS</div>
   <div class="wallet-balance"><span id="demoWalletPoints">0</span> <small>PTS</small></div>
+  <p class="mobile-note">Saldo interno em BRL: <strong id="walletBalanceBRL">R$ 0,00</strong> · valor demonstrativo armazenado no D1.</p>
   <div class="mobile-note">Pontos de entretenimento sem valor financeiro e sem possibilidade de resgate.</div>
   <div class="wallet-actions"><button class="primary" data-page="casino">EXPLORAR JOGOS</button><button class="secondary" data-page="account">MINHA CONTA</button></div>
  </div>
@@ -287,7 +299,7 @@ main section,.grid>*{min-width:0}
    <strong>Área financeira em modo de demonstração</strong>
    Os atalhos DEPOSITAR e SACAR apenas apresentam esta central. Não informe dados bancários, não há cobrança PIX e nenhum valor é recebido ou transferido.
   </div>
-  <p class="mobile-note">Status: integração de pagamentos não configurada. Depósitos, saques e saldo em reais permanecem indisponíveis.</p>
+  <p class="mobile-note">Status: integração de pagamentos não configurada. O saldo interno é apenas um registro demonstrativo; depósitos e saques reais ainda não estão disponíveis.</p>
  </div>
 </section>
 <section id="account">
@@ -311,7 +323,7 @@ function normalizeBrazilPhone(value){
  if((digits.length===12||digits.length===13)&&digits.indexOf('55')===0)digits=digits.slice(2);
  return digits;
 }
-function showPage(id){
+function showPage(id, accountMode){
  var page=document.getElementById(id);
  if(!page || !page.matches('main section'))return;
  document.querySelectorAll('main section').forEach(function(s){s.classList.remove('show')});
@@ -322,13 +334,19 @@ function showPage(id){
   if(b.hasAttribute('aria-current'))b.removeAttribute('aria-current');
   if(active)b.setAttribute('aria-current','page');
  });
- if(id==='account')renderAccount();
+ if(id==='account')renderAccount(accountMode);
  if(id==='wallet')renderWallet();
  window.scrollTo({top:0,behavior:'auto'});
 }
 document.addEventListener('click',function(e){
  var target=e.target;
  if(!target || !target.closest)return;
+ var headerAuth=target.closest('[data-header-auth]');
+ if(headerAuth){
+  var authMode=headerAuth.getAttribute('data-header-auth');
+  showPage('account',authMode);
+  return;
+ }
  var financeAction=target.closest('[data-finance-action]');
  if(financeAction){
   var action=financeAction.getAttribute('data-finance-action');
@@ -337,7 +355,7 @@ document.addEventListener('click',function(e){
   if(message){
    message.innerHTML=action==='deposit'
     ? '<strong>Depósitos indisponíveis nesta demonstração</strong>O botão é apenas um atalho visual. Não existe cobrança PIX, recebimento de valores ou confirmação de depósito nesta versão.'
-    : '<strong>Saques indisponíveis nesta demonstração</strong>O botão é apenas um atalho visual. Não existe saldo em reais, solicitação de saque ou transferência nesta versão.';
+    : '<strong>Saques indisponíveis nesta demonstração</strong>O saldo exibido é um registro interno de demonstração no D1. Não há solicitação de saque, transferência ou dinheiro disponível nesta versão.';
   }
   return;
  }
@@ -441,24 +459,62 @@ function spin(){
 }
 
 
-/* CARTEIRA BRL: apenas registro de solicitações pendentes; sem movimentação financeira. */
-function renderWallet() {
+/* Carteira: saldo BRL interno de demonstração consultado no D1. */
+async function renderWallet() {
  var points = document.getElementById('demoWalletPoints');
  var spins = document.getElementById('walletSpins');
  var best = document.getElementById('walletBest');
  var fav = document.getElementById('walletFavorites');
+ var balanceNode = document.getElementById('walletBalanceBRL');
  if (points) points.textContent = Number(demoScore || 0).toLocaleString('pt-BR');
  if (spins) spins.textContent = Number(totalSpins || 0).toLocaleString('pt-BR');
  if (best) best.textContent = Number(bestScore || 0).toLocaleString('pt-BR');
  if (fav) fav.textContent = Number(favorites.length || 0).toLocaleString('pt-BR');
+ try {
+  var response = await fetch('/api/wallet', {method:'GET',credentials:'same-origin'});
+  if (!response.ok) throw new Error('Saldo indisponível');
+  var data = await response.json();
+  if (!data.authenticated) throw new Error('Entre na sua conta');
+  if (balanceNode) balanceNode.textContent = formatBRLFromCents(data.balanceCents);
+  setHeaderAuthState(true, Number(data.balanceCents));
+ } catch (e) {
+  if (balanceNode) balanceNode.textContent = 'Indisponível';
+ }
 }
 
-/* Atalhos financeiros aparecem somente quando a sessão demo está autenticada. */
-function setHeaderAuthState(authenticated) {
+/* Visitantes veem cadastro/login; contas autenticadas veem carteira e saldo D1. */
+function setHeaderAuthState(authenticated, balanceCents) {
  var shortcuts = document.getElementById('financeShortcuts');
- if (!shortcuts) return;
- shortcuts.hidden = !authenticated;
- shortcuts.classList.toggle('visible', Boolean(authenticated));
+ var guests = document.getElementById('guestShortcuts');
+ var balance = document.getElementById('headerBalance');
+ if (shortcuts) {
+  shortcuts.hidden = !authenticated;
+  shortcuts.classList.toggle('visible', Boolean(authenticated));
+ }
+ if (guests) guests.hidden = Boolean(authenticated);
+ if (balance) balance.classList.toggle('visible', Boolean(authenticated));
+ if (authenticated && Number.isInteger(Number(balanceCents))) {
+  var balanceText = document.getElementById('headerBalanceText');
+  if (balanceText) balanceText.textContent = formatBRLFromCents(balanceCents);
+ }
+}
+function formatBRLFromCents(cents) {
+ return (Number(cents || 0) / 100).toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
+}
+async function refreshHeaderBalance() {
+ try {
+  var response = await fetch('/api/wallet', {method:'GET',credentials:'same-origin'});
+  if (!response.ok) throw new Error('Saldo indisponível');
+  var data = await response.json();
+  if (data.authenticated && Number.isInteger(Number(data.balanceCents))) {
+   setHeaderAuthState(true, Number(data.balanceCents));
+  } else {
+   setHeaderAuthState(false);
+  }
+ } catch (e) {
+  var balanceText = document.getElementById('headerBalanceText');
+  if (balanceText) balanceText.textContent = 'Indisponível';
+ }
 }
 
 /* PERFIL LOCAL DE DEMONSTRA\xC7\xC3O: somente apelido fict\xEDcio. */
@@ -477,6 +533,7 @@ async function renderAccount(mode) {
   setHeaderAuthState(Boolean(data.authenticated && data.user));
 
   if (data.authenticated && data.user) {
+   await refreshHeaderBalance();
    var user = data.user;
 
    root.innerHTML =
@@ -846,7 +903,26 @@ async function handleApi(request, env, url) {
     if (request.method !== "GET") return jsonResponse({ error: "Método não permitido." }, 405, { "allow": "GET" });
     var walletUser = await readSession(request, db);
     if (!walletUser) return jsonResponse({ authenticated: false, error: "Entre na sua conta." }, 401, { "set-cookie": clearSessionCookie() });
-    return jsonResponse({ authenticated: true, currency: "BRL", balanceAvailable: false, realMoney: false, message: "Saldo real indisponível até a integração com a intermediadora." });
+    await db.prepare(
+      "CREATE TABLE IF NOT EXISTS wallet_balances (user_id TEXT PRIMARY KEY, balance_cents INTEGER NOT NULL DEFAULT 0 CHECK (balance_cents >= 0), updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE)"
+    ).run();
+    await db.prepare(
+      "INSERT OR IGNORE INTO wallet_balances (user_id, balance_cents) VALUES (?, 0)"
+    ).bind(walletUser.id).run();
+    var walletBalance = await db.prepare(
+      "SELECT balance_cents, updated_at FROM wallet_balances WHERE user_id = ?"
+    ).bind(walletUser.id).first();
+    return jsonResponse({
+      authenticated: true,
+      currency: "BRL",
+      balanceCents: Number(walletBalance && walletBalance.balance_cents || 0),
+      updatedAt: walletBalance && walletBalance.updated_at || null,
+      ledgerType: "demo_internal",
+      realMoney: false,
+      depositsEnabled: false,
+      withdrawalsEnabled: false,
+      message: "Saldo interno demonstrativo armazenado no D1; não representa dinheiro depositado ou disponível para saque."
+    });
   }
   if (url.pathname === "/api/logout") {
     if (request.method !== "POST") {
