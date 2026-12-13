@@ -245,6 +245,45 @@ footer{border-top:1px solid #294d36;padding:28px 14px 110px;text-align:center;co
  footer{padding-bottom:120px}
 }
 @media(max-width:380px){.topbar .logo{font-size:16px}.guest-shortcut{padding:8px 8px;font-size:9px}.finance-shortcut{padding:8px 7px;font-size:8px}.header-balance{display:none!important}.hero h1{font-size:33px}.hero-actions{grid-template-columns:1fr}.hero{min-height:350px}}
+
+/* V5 — identidade mais vibrante e saldo sempre visível */
+:root{--bg:#07110b;--surface:#102018;--panel:#162d20;--panel2:#21452e;--green:#b6ff35;--green2:#54d62b;--gold:#ffd447;--white:#f7fff1;--muted:#b4c9b5;--border:#416b36}
+body{background:radial-gradient(ellipse at 12% 0%,#183d1d 0%,transparent 35%),#07110b}
+.topbar{background:rgba(5,18,9,.97);border-bottom:1px solid #75bd35;box-shadow:0 10px 34px #0008}
+.logo span{color:#b6ff35}
+.logo small{color:#ffd447}
+.primary,.guest-shortcut.register,.finance-shortcut.deposit{background:linear-gradient(120deg,#d5ff4f 0%,#7df02d 48%,#20c66a 100%);color:#10200a;box-shadow:0 6px 22px #8ce52d38}
+.secondary{background:linear-gradient(135deg,#203f2a,#142b1d);border-color:#527b3b}
+.gold-button{background:linear-gradient(120deg,#fff07a,#ffc52e);color:#302000}
+.hero{background:radial-gradient(ellipse at 78% 35%,#a2e83d 0%,#4b9d36 20%,#1c6338 43%,#0d2c1a 72%,#09170e 100%);border:1px solid #8bdc3b;box-shadow:inset 0 0 85px #c4ff5420,0 20px 48px #0007}
+.hero:after{background:linear-gradient(90deg,#07150df2 0%,#0b2115d9 52%,#0b211544 100%)}
+.hero h1 span{color:#b6ff35!important}
+.hero-content .eyebrow{border-color:#d5ff4f88;background:#10250dcc;color:#e5ff9b}
+.promo,.card,.form-card,.panel-glow,.level-card{border-color:#355d37}
+.promo{background:linear-gradient(145deg,#173b25,#102419);box-shadow:0 12px 30px #0004}
+.promo.gold{background:linear-gradient(145deg,#51401b,#241f12);border-color:#a98732}
+.tag,.eyebrow{color:#d1ff65}
+.header-balance{display:flex!important;align-items:center;background:linear-gradient(135deg,#173d23,#102b19);border:1px solid #9be34c;color:#efffe1;box-shadow:0 0 18px #9be34c20}
+.header-balance.visible{display:flex!important}
+.header-balance strong{color:#c6ff54;font-size:15px}
+.finance-shortcuts.visible{display:flex!important}
+@media(max-width:700px){
+ .topbar{min-height:unset;flex-wrap:wrap;gap:8px}
+ .topbar>.logo{flex:1 0 auto}
+ .header-actions{width:100%;margin:0;justify-content:flex-end;flex-wrap:nowrap}
+ .finance-shortcuts.visible{display:flex!important;flex:1 1 auto;justify-content:flex-end;min-width:0;gap:5px}
+ .header-balance{display:flex!important;padding:8px 9px;font-size:9px;gap:4px}
+ .header-balance strong{font-size:12px}
+ .finance-shortcut{padding:9px 10px;font-size:9px}
+ .hero{background:radial-gradient(ellipse at 80% 25%,#8bdc38 0%,#397f34 28%,#174b2c 56%,#08180e 100%)}
+}
+@media(max-width:380px){
+ .header-balance{display:flex!important;padding:7px 6px;font-size:8px;gap:3px}
+ .header-balance strong{font-size:11px}
+ .finance-shortcut{padding:8px 7px;font-size:8px}
+ .finance-shortcuts.visible{gap:4px}
+}
+
 </style>
 </head>
 <body>
@@ -277,8 +316,8 @@ footer{border-top:1px solid #294d36;padding:28px 14px 110px;text-align:center;co
  <div class="hero">
   <div class="hero-content">
    <div class="eyebrow">BateuBet Green \xB7 Experi\xEAncia Premium</div>
-   <h1>O seu universo <span style="color:#00dc80">Green.</span></h1>
-   <p>Entre em uma experi\xEAncia visual exclusiva, explore jogos originais gratuitos e descubra um lobby feito para impressionar.</p>
+   <h1>A diversão ganha uma nova <span style="color:#b6ff35">energia.</span></h1>
+   <p>Explore jogos gratuitos, descubra experiências originais e aproveite um ambiente vibrante feito para você curtir cada momento.</p>
    <div class="hero-actions">
     <button class="primary" data-page="casino">EXPLORAR JOGOS</button>
     <button class="secondary" data-page="account">ACESSAR MINHA \xC1REA</button>
