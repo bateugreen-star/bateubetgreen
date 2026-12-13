@@ -182,6 +182,30 @@ main section,.grid>*{min-width:0}
 }
 @media(max-width:340px){.grid{grid-template-columns:1fr}.mobile-dock{padding-left:2px;padding-right:2px}.mobile-dock button small{font-size:7px}}
 
+
+/* EXPERIÊNCIA MOBILE — perfil, promoções e carteira demo */
+:root{--mint:#8af5bd;--deep:#07140d}
+.mobile-page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:8px 0 20px}
+.mobile-page-head h1{font-size:clamp(27px,6vw,40px);margin:5px 0;letter-spacing:-1px}
+.page-kicker{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:900;text-transform:uppercase}
+.panel-glow{background:radial-gradient(circle at 90% 0,#1b623b 0,#102c1b 42%,#0c1b12 100%);border:1px solid #39764e;border-radius:20px;padding:20px;box-shadow:0 15px 40px #0004}
+.balance-label{color:#c1ddca;font-size:12px;font-weight:700}.balance-number{font-size:clamp(32px,8vw,46px);font-weight:1000;color:var(--mint);letter-spacing:-1px;margin:7px 0}
+.quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px}
+.quick-actions button{min-height:48px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.info-tile{background:#102319;border:1px solid var(--border);border-radius:14px;padding:14px;min-width:0}
+.info-tile strong{display:block;color:var(--mint);font-size:21px;margin-top:7px}
+.progress-track{height:9px;border-radius:20px;background:#263b2d;overflow:hidden;margin:12px 0 7px}.progress-track span{display:block;height:100%;width:25%;background:linear-gradient(90deg,#00a960,#8af5bd);border-radius:20px}
+.feature-row{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--border)}.feature-row:last-child{border:0}.feature-icon{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:#1a3d28;display:grid;place-items:center;font-size:21px}
+.feature-row>div:nth-child(2){flex:1;min-width:0}.feature-row p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:17px;margin:14px 0}.form-card label{display:block;font-size:12px;font-weight:800;margin:13px 0 6px;color:#d8e9dd}.form-card input,.form-card select{width:100%;padding:14px;background:#07130d;color:#fff;border:1px solid #31583d;border-radius:10px;min-height:48px}.amount-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.amount-chip{background:#183324;color:#e7f5eb;border:1px solid #31583d;border-radius:10px;padding:12px 4px;font-weight:900}.amount-chip.active{background:var(--green);color:#06130b;border-color:var(--green)}
+.action-wide{width:100%;min-height:49px;margin-top:14px}.helper-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}.warning-note{border:1px solid #806b3c;background:#2b2415;color:#f0dca9;border-radius:12px;padding:13px;font-size:12px;line-height:1.5;margin:13px 0}
+.promo-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:16px 0}.promo-tabs button{background:#13291b;border:1px solid var(--border);color:#cfe2d4;border-radius:10px;padding:12px 3px;font-size:11px;font-weight:900}.promo-tabs button.active{background:var(--green);color:#06130b}
+.level-card{background:linear-gradient(140deg,#3a321d,#17251a);border:1px solid #8a713d;border-radius:16px;padding:17px}.level-badge{display:inline-flex;padding:7px 11px;border-radius:20px;background:#584521;color:#ffe3a1;font-size:11px;font-weight:900}
+.dock-spacer{height:12px}
+@media(max-width:700px){.container{padding-top:16px}.mobile-page-head{margin-top:4px}.panel-glow{padding:17px}.promo-tabs{gap:5px}.promo-tabs button{font-size:10px;padding:11px 1px}.amount-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.form-card{padding:14px}}
+@media(max-width:360px){.amount-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-actions{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -189,11 +213,11 @@ main section,.grid>*{min-width:0}
  <div class="logo">BATEUBET <span>GREEN</span><small>PREMIUM EXPERIENCE</small></div>
  <nav>
   <button class="active" data-page="home">In\xEDcio</button>
-  <button data-page="sports">Esportes</button>
-  <button data-page="live">Ao vivo</button>
-  <button data-page="casino">Cassino</button>
-  <button data-page="account">Minha conta</button>
-  <button data-page="wallet">Carteira</button>
+  <button data-page="casino">Jogos</button>
+  <button data-page="promotions">Promoções</button>
+  <button data-page="deposit">Depósito</button>
+  <button data-page="withdraw">Saque</button>
+  <button data-page="account">Perfil</button>
  </nav>
  <div class="header-actions">
   <div class="guest-shortcuts" id="guestShortcuts" aria-label="Acesso à conta">
@@ -202,8 +226,8 @@ main section,.grid>*{min-width:0}
   </div>
   <div class="finance-shortcuts" id="financeShortcuts" aria-label="Atalhos da carteira" hidden>
    <div class="header-balance" id="headerBalance" aria-live="polite"><span>SALDO BRL</span><strong id="headerBalanceText">R$ 0,00</strong></div>
-   <button class="finance-shortcut deposit" type="button" data-finance-action="deposit">DEPOSITAR</button>
-   <button class="finance-shortcut" type="button" data-finance-action="withdraw">SACAR</button>
+   <button class="finance-shortcut deposit" type="button" data-page="deposit">DEPOSITAR</button>
+   <button class="finance-shortcut" type="button" data-page="withdraw">SACAR</button>
   </div>
   <span class="demo-pill"><i></i> AMBIENTE DEMO</span>
  </div>
@@ -307,15 +331,60 @@ main section,.grid>*{min-width:0}
  <div class="notice">Perfil demonstrativo salvo somente neste navegador. N\xE3o informe dados pessoais, senhas ou documentos reais.</div>
  <div id="accountContent"></div>
 </section>
+
+<section id="deposit">
+ <div class="mobile-page-head"><div><div class="page-kicker">Carteira Green · demonstração</div><h1>Depositar</h1><p class="muted">Conheça o fluxo visual de depósito por PIX.</p></div><span class="status-pill">DEMO</span></div>
+ <div class="panel-glow"><div class="balance-label">SALDO DEMONSTRATIVO</div><div class="balance-number" id="depositDemoBalance">R$ 0,00</div><div class="helper-note">Este valor é apenas um registro interno de demonstração, sem lastro financeiro.</div></div>
+ <div class="form-card"><h2>Adicionar saldo (teste visual)</h2><p class="muted">Selecione um valor ilustrativo:</p>
+  <div class="amount-grid"><button class="amount-chip" data-demo-amount="20">R$ 20</button><button class="amount-chip" data-demo-amount="50">R$ 50</button><button class="amount-chip" data-demo-amount="100">R$ 100</button><button class="amount-chip" data-demo-amount="200">R$ 200</button></div>
+  <label for="demoDepositAmount">Outro valor (apenas visual)</label><input id="demoDepositAmount" type="number" min="1" max="10000" step="1" placeholder="Digite um valor de teste">
+  <button class="primary action-wide" id="demoDepositSubmit">SIMULAR TELA DE DEPÓSITO</button><p class="helper-note" id="demoDepositMessage" aria-live="polite">Nenhum PIX será gerado. Nenhum pagamento será solicitado ou confirmado.</p>
+ </div>
+ <div class="warning-note">Atenção: esta versão não gera QR Code, copia e cola PIX, cobrança ou comprovante. Não informe chave PIX, dados bancários ou dados pessoais reais.</div>
+ <div class="form-card"><h3>Histórico demonstrativo</h3><div class="empty-state">Nenhuma operação de depósito foi registrada. O botão acima apenas demonstra a interface.</div></div>
+</section>
+<section id="withdraw">
+ <div class="mobile-page-head"><div><div class="page-kicker">Carteira Green · demonstração</div><h1>Solicitar saque</h1><p class="muted">Visualização do fluxo de retirada.</p></div><span class="status-pill">DEMO</span></div>
+ <div class="panel-glow"><div class="balance-label">SALDO DEMONSTRATIVO</div><div class="balance-number" id="withdrawDemoBalance">R$ 0,00</div><div class="helper-note">Não representa dinheiro disponível nem valor sacável.</div></div>
+ <div class="form-card"><h2>Dados ilustrativos</h2>
+  <label for="demoPixType">Tipo de chave PIX</label><select id="demoPixType"><option value="cpf">CPF (exemplo)</option><option value="phone">Telefone (exemplo)</option><option value="email">E-mail (exemplo)</option><option value="random">Chave aleatória (exemplo)</option></select>
+  <label for="demoPixKey">Chave fictícia para visualização</label><input id="demoPixKey" type="text" maxlength="40" placeholder="Use somente: chave-teste">
+  <label for="demoWithdrawAmount">Valor de teste (R$)</label><input id="demoWithdrawAmount" type="number" min="1" max="10000" step="1" placeholder="Ex.: 50">
+  <button class="primary action-wide" id="demoWithdrawSubmit">VISUALIZAR SOLICITAÇÃO</button><p class="helper-note" id="demoWithdrawMessage" aria-live="polite">Os campos não são enviados ao servidor nem usados para transferência.</p>
+ </div>
+ <div class="warning-note">Não digite seu CPF, telefone, e-mail ou chave PIX verdadeira. Nenhum saque, transferência ou solicitação financeira será criada nesta demonstração.</div>
+ <div class="form-card"><h3>Histórico de saques</h3><div class="empty-state">Nenhuma solicitação demonstrativa registrada.</div></div>
+</section>
+<section id="promotions">
+ <div class="mobile-page-head"><div><div class="page-kicker">Vantagens Green</div><h1>Promoções</h1><p class="muted">Área de benefícios demonstrativos.</p></div><span class="status-pill">EM TESTE</span></div>
+ <div class="promo-tabs"><button class="active" data-promo-tab="rebate">Rebate</button><button data-promo-tab="vip">VIP</button><button data-promo-tab="history">Histórico</button><button data-promo-tab="events">Eventos</button></div>
+ <div id="promoPanel">
+  <div class="panel-glow"><div class="page-kicker">Cashback demonstrativo</div><h2>Rebate</h2><p>Espaço visual para apresentar cashback conforme regras futuras e elegibilidade verificável.</p><div class="info-grid"><div class="info-tile"><span class="muted">Disponível</span><strong>R$ 0,00</strong></div><div class="info-tile"><span class="muted">Status</span><strong style="font-size:15px">Não ativo</strong></div></div><p class="helper-note">Não há cálculo de perdas, crédito de bônus ou resgate nesta versão.</p></div>
+ </div>
+</section>
+<section id="referral">
+ <div class="mobile-page-head"><div><div class="page-kicker">Eventos · comunidade</div><h1>Indicação</h1><p class="muted">Compartilhe o endereço da experiência demonstrativa.</p></div></div>
+ <div class="form-card"><div class="feature-icon">↗</div><h2>Convide seus amigos</h2><p class="muted">O compartilhamento abaixo não possui rastreamento de indicação nem gera bônus.</p><label for="referralUrl">Endereço desta página</label><input id="referralUrl" readonly><button class="primary action-wide" id="copyReferral">COPIAR LINK</button><button class="secondary action-wide" id="shareReferral">COMPARTILHAR</button><p class="helper-note" id="referralMessage" aria-live="polite">Programa de indicação ainda não ativado.</p></div>
+</section>
+<section id="agents">
+ <div class="mobile-page-head"><div><div class="page-kicker">Eventos · parceiros</div><h1>Programa de agente</h1><p class="muted">Estrutura visual dos níveis de indicação.</p></div></div>
+ <div class="grid"><div class="level-card"><span class="level-badge">AGENTE 1</span><h2>Primeiro nível</h2><p class="muted">Requisitos e recompensas a configurar.</p><div class="progress-track"><span style="width:0%"></span></div><strong>Critérios: a definir</strong></div><div class="level-card"><span class="level-badge">AGENTE 2</span><h2>Segundo nível</h2><p class="muted">Requisitos e recompensas a configurar.</p><div class="progress-track"><span style="width:0%"></span></div><strong>Critérios: a definir</strong></div><div class="level-card"><span class="level-badge">AGENTE 3</span><h2>Terceiro nível</h2><p class="muted">Requisitos e recompensas a configurar.</p><div class="progress-track"><span style="width:0%"></span></div><strong>Critérios: a definir</strong></div></div>
+ <div class="warning-note">As metas, quantidades de indicações e valores de recompensa não foram informados e, por isso, não foram inventados. Nenhum bônus de agente está ativo.</div>
+</section>
+<section id="support">
+ <div class="mobile-page-head"><div><div class="page-kicker">Central de ajuda</div><h1>Suporte</h1><p class="muted">Informações de atendimento.</p></div></div>
+ <div class="form-card"><div class="feature-icon">?</div><h2>Como podemos ajudar?</h2><p class="muted">O canal oficial de atendimento ainda não foi configurado.</p><div class="warning-note">Não há WhatsApp, e-mail ou chat de suporte cadastrado nesta versão. Não compartilhe senhas, documentos ou dados financeiros.</div></div>
+</section>
+
 </main>
 <nav class="mobile-dock" aria-label="Navegação rápida">
  <button class="active" data-page="home"><span>⌂</span><small>Início</small></button>
- <button data-page="casino"><span>✦</span><small>Jogos</small></button>
- <button data-page="sports"><span>⚽</span><small>Esportes</small></button>
- <button data-page="wallet"><span>◈</span><small>Pontos</small></button>
- <button data-page="account"><span>●</span><small>Conta</small></button>
+ <button data-page="promotions"><span>✦</span><small>Promoções</small></button>
+ <button data-page="deposit"><span>＋</span><small>Depositar</small></button>
+ <button data-page="withdraw"><span>↗</span><small>Sacar</small></button>
+ <button data-page="account"><span>●</span><small>Perfil</small></button>
 </nav>
-<footer><div class="logo">BATEUBET <span>GREEN</span></div><p>Premium Experience \xB7 2026</p><p class="mobile-note">Ambiente demonstrativo sem apostas ou movimenta\xE7\xE3o financeira.</p></footer>
+<footer><div class="logo">BATEUBET <span>GREEN</span></div><p>Premium Experience \xB7 2026</p><p><button class="secondary" data-page="support">SUPORTE</button></p><p class="mobile-note">Ambiente demonstrativo sem apostas ou movimenta\xE7\xE3o financeira.</p></footer>
 
 <script>
 function normalizeBrazilPhone(value){
@@ -336,6 +405,8 @@ function showPage(id, accountMode){
  });
  if(id==='account')renderAccount(accountMode);
  if(id==='wallet')renderWallet();
+ if(id==='deposit'||id==='withdraw')refreshDemoBalances();
+ if(id==='referral')setupReferral();
  window.scrollTo({top:0,behavior:'auto'});
 }
 document.addEventListener('click',function(e){
@@ -347,24 +418,40 @@ document.addEventListener('click',function(e){
   showPage('account',authMode);
   return;
  }
- var financeAction=target.closest('[data-finance-action]');
- if(financeAction){
-  var action=financeAction.getAttribute('data-finance-action');
-  showPage('wallet');
-  var message=document.getElementById('financeActionMessage');
-  if(message){
-   message.innerHTML=action==='deposit'
-    ? '<strong>Depósitos indisponíveis nesta demonstração</strong>O botão é apenas um atalho visual. Não existe cobrança PIX, recebimento de valores ou confirmação de depósito nesta versão.'
-    : '<strong>Saques indisponíveis nesta demonstração</strong>O saldo exibido é um registro interno de demonstração no D1. Não há solicitação de saque, transferência ou dinheiro disponível nesta versão.';
-  }
-  return;
- }
+ var promoTab=target.closest('[data-promo-tab]');
+ if(promoTab){renderPromoTab(promoTab.getAttribute('data-promo-tab'));return;}
+ var eventLink=target.closest('[data-event-page]');
+ if(eventLink){showPage(eventLink.getAttribute('data-event-page'));return;}
  var o=target.closest('[data-open]');
  if(o){showPage('casino');openGame(o.getAttribute('data-open'));return;}
  var c=target.closest('[data-category]');
  if(c){showPage('casino');setFilter(c.getAttribute('data-category'));return;}
  var p=target.closest('[data-page]');
  if(p)showPage(p.getAttribute('data-page'));
+});
+
+
+function refreshDemoBalances(){
+ fetch('/api/wallet',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(d){var v=d&&d.authenticated?formatBRLFromCents(d.balanceCents):'R$ 0,00';['depositDemoBalance','withdrawDemoBalance'].forEach(function(id){var n=document.getElementById(id);if(n)n.textContent=v;});}).catch(function(){});
+}
+function renderPromoTab(tab){
+ document.querySelectorAll('[data-promo-tab]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-promo-tab')===tab)});
+ var panel=document.getElementById('promoPanel');if(!panel)return;
+ var views={
+  rebate:'<div class="panel-glow"><div class="page-kicker">Cashback demonstrativo</div><h2>Rebate</h2><p>Espaço visual para apresentar cashback conforme regras futuras e elegibilidade verificável.</p><div class="info-grid"><div class="info-tile"><span class="muted">Disponível</span><strong>R$ 0,00</strong></div><div class="info-tile"><span class="muted">Status</span><strong style="font-size:15px">Não ativo</strong></div></div><p class="helper-note">Não há cálculo de perdas, crédito de bônus ou resgate nesta versão.</p></div>',
+  vip:'<div class="level-card"><span class="level-badge">NÍVEL VIP · DEMO</span><h2>Green Bronze</h2><p class="muted">Exibição ilustrativa do progresso VIP.</p><div class="progress-track"><span style="width:25%"></span></div><strong>Próximo nível: critérios a configurar</strong><p class="helper-note">A barra é ilustrativa. Pontuação, metas e benefícios oficiais ainda não foram definidos.</p></div>',
+  history:'<div class="form-card"><h2>Histórico de bônus</h2><div class="empty-state">Nenhum bônus demonstrativo foi coletado.</div><p class="helper-note">Esta lista será conectada às regras de bônus quando forem definidas.</p></div>',
+  events:'<div class="form-card"><h2>Eventos e oportunidades</h2><div class="feature-row"><div class="feature-icon">↗</div><div><strong>Indicação</strong><p>Compartilhamento sem rastreamento ou recompensa ativa.</p></div><button class="secondary" data-event-page="referral">ABRIR</button></div><div class="feature-row"><div class="feature-icon">♛</div><div><strong>Programa de agente</strong><p>Níveis 1, 2 e 3 com regras a configurar.</p></div><button class="secondary" data-event-page="agents">ABRIR</button></div></div>'
+ };
+ panel.innerHTML=views[tab]||views.rebate;
+}
+function setupReferral(){var field=document.getElementById('referralUrl');if(field)field.value=location.origin+location.pathname;}
+document.addEventListener('click',function(e){
+ var amount=e.target.closest('[data-demo-amount]');if(amount){document.querySelectorAll('[data-demo-amount]').forEach(function(b){b.classList.remove('active')});amount.classList.add('active');var input=document.getElementById('demoDepositAmount');if(input)input.value=amount.getAttribute('data-demo-amount');}
+ if(e.target.closest('#demoDepositSubmit')){var amountValue=Number(document.getElementById('demoDepositAmount').value);var msg=document.getElementById('demoDepositMessage');msg.textContent=amountValue>0&&amountValue<=10000?'Demonstração visual concluída. Nenhum PIX foi criado, nenhum pagamento foi iniciado e o saldo não foi alterado.':'Informe um valor de teste entre R$ 1 e R$ 10.000.';}
+ if(e.target.closest('#demoWithdrawSubmit')){var key=document.getElementById('demoPixKey').value.trim(),val=Number(document.getElementById('demoWithdrawAmount').value),m=document.getElementById('demoWithdrawMessage');m.textContent=key==='chave-teste'&&val>0&&val<=10000?'Visualização concluída. Nenhum dado foi enviado, nenhuma solicitação foi criada e nenhum saque foi realizado.':'Para testar a tela, use somente a chave fictícia "chave-teste" e um valor entre R$ 1 e R$ 10.000.';}
+ if(e.target.closest('#copyReferral')){var f=document.getElementById('referralUrl'),m=document.getElementById('referralMessage');if(f){f.select();try{document.execCommand('copy');m.textContent='Endereço copiado. O programa de indicação ainda não rastreia convites.';}catch(err){m.textContent='Selecione e copie o endereço manualmente.';}}}
+ if(e.target.closest('#shareReferral')){var u=encodeURIComponent((document.getElementById('referralUrl')||{}).value||location.href);window.open('https://wa.me/?text='+u,'_blank','noopener');}
 });
 
 var matches=[
@@ -537,25 +624,11 @@ async function renderAccount(mode) {
    var user = data.user;
 
    root.innerHTML =
-    '<div class="account-layout">' +
-     '<div class="card">' +
-      '<div class="profile-avatar">\u{1F464}</div>' +
-      '<span class="status-pill">PERFIL DEMONSTRATIVO</span>' +
-      '<h2>Olá, ' + escapeText(user.nickname) + '</h2>' +
-      '<p class="muted">Sua conta demonstrativa está ativa.</p>' +
-      '<button class="secondary" id="demoLogout">SAIR DA CONTA</button>' +
-     '</div>' +
-     '<div class="card">' +
-      '<div class="eyebrow">Resumo demonstrativo</div>' +
-      '<h2>Seu espaço Green</h2>' +
-      '<div class="score-row">' +
-       '<div class="score-box">PONTOS<strong>' + demoScore + '</strong></div>' +
-       '<div class="score-box">GIROS<strong>' + totalSpins + '</strong></div>' +
-       '<div class="score-box">FAVORITOS<strong>' + favorites.length + '</strong></div>' +
-      '</div>' +
-      '<p class="mobile-note">Pontos fictícios, sem valor financeiro ou possibilidade de saque.</p>' +
-     '</div>' +
-    '</div>';
+    '<div class="panel-glow"><div class="profile-avatar">\u{1F464}</div><span class="status-pill">PERFIL DEMONSTRATIVO</span><h2>Olá, ' + escapeText(user.nickname) + '</h2><p class="muted">ID da conta: ' + escapeText(String(user.id||'').slice(-8)) + ' · Sua área pessoal BateuBet Green.</p><div class="info-grid"><div class="info-tile"><span class="muted">Saldo demo</span><strong id="profileBalanceBRL">R$ 0,00</strong></div><div class="info-tile"><span class="muted">Pontos demo</span><strong>' + Number(demoScore).toLocaleString('pt-BR') + '</strong></div><div class="info-tile"><span class="muted">Bônus hoje</span><strong>R$ 0,00</strong></div></div><div class="quick-actions"><button class="primary" data-page="deposit">＋ DEPOSITAR</button><button class="secondary" data-page="withdraw">↗ SACAR</button></div></div>' +
+    '<div class="section-head"><h2>Seu programa VIP</h2><span class="status-pill">BRONZE · DEMO</span></div><div class="form-card"><div class="progress-track"><span style="width:25%"></span></div><p class="muted">Progresso ilustrativo. Regras e metas de promoção ainda serão configuradas.</p><button class="secondary" data-page="promotions">VER BENEFÍCIOS</button></div>' +
+    '<div class="form-card"><h3>Atalhos da sua conta</h3><div class="feature-row"><div class="feature-icon">◈</div><div><strong>Carteira</strong><p>Saldo e pontos demonstrativos.</p></div><button class="secondary" data-page="wallet">ABRIR</button></div><div class="feature-row"><div class="feature-icon">✦</div><div><strong>Promoções</strong><p>Rebate, VIP e histórico de bônus.</p></div><button class="secondary" data-page="promotions">ABRIR</button></div><div class="feature-row"><div class="feature-icon">↗</div><div><strong>Indicação e agentes</strong><p>Compartilhamento e níveis em configuração.</p></div><button class="secondary" data-page="promotions">ABRIR</button></div><div class="feature-row"><div class="feature-icon">?</div><div><strong>Suporte</strong><p>Canal oficial ainda não configurado.</p></div><button class="secondary" data-page="support">ABRIR</button></div><button class="secondary action-wide" id="demoLogout">SAIR DA CONTA</button></div>';
+
+   fetch('/api/wallet',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(w){var n=document.getElementById('profileBalanceBRL');if(n&&w&&w.authenticated)n.textContent=formatBRLFromCents(w.balanceCents);}).catch(function(){});
 
    document.getElementById('demoLogout').addEventListener('click', async function () {
     try {
