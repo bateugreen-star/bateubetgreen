@@ -206,6 +206,45 @@ main section,.grid>*{min-width:0}
 @media(max-width:700px){.container{padding-top:16px}.mobile-page-head{margin-top:4px}.panel-glow{padding:17px}.promo-tabs{gap:5px}.promo-tabs button{font-size:10px;padding:11px 1px}.amount-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.form-card{padding:14px}}
 @media(max-width:360px){.amount-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-actions{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr 1fr}}
 
+/* V4 — redesign visual real, mobile-first */
+:root{--bg:#07130d;--surface:#0d2116;--panel:#122d1d;--panel2:#1b3d29;--green:#16e58b;--green2:#08b96d;--gold:#edc66f;--white:#f4fff8;--muted:#a2b9aa;--border:#294d36}
+body{background:radial-gradient(ellipse at 50% -15%,#17452a 0,transparent 42%),var(--bg);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.05px}
+.topbar{padding:12px clamp(12px,3vw,42px);background:rgba(5,17,10,.94);border-bottom:1px solid #284b34;box-shadow:0 8px 28px #0003}
+.logo{font-size:clamp(19px,2vw,25px);letter-spacing:-1.2px}.logo small{font-size:8px;letter-spacing:3px}
+nav button{border-radius:12px;padding:10px 13px;font-size:12px}
+.container{max-width:1240px;padding:24px clamp(12px,2.5vw,30px) 38px}
+.hero{min-height:340px;padding:clamp(22px,4vw,48px);border-radius:26px;background:radial-gradient(ellipse at 80% 40%,#3d9254 0,#1c5a34 25%,#10351f 58%,#09180f 100%);box-shadow:0 22px 55px #0005;border:1px solid #3b8051}
+.hero:before{font-size:clamp(120px,23vw,245px);right:5%;opacity:.82}
+.hero:after{background:linear-gradient(90deg,#07140bf5 0%,#07140bd9 42%,#07140b35 100%)}
+.hero-content{max-width:610px}.hero h1{font-size:clamp(34px,5.2vw,62px);line-height:1.02;letter-spacing:-2px}.hero p{font-size:clamp(14px,1.5vw,17px);color:#d9eadf}
+.hero-actions{gap:9px}.primary,.secondary,.gold-button{border-radius:13px;min-height:46px}.primary{background:linear-gradient(135deg,#32f2a0,#0cbd70);box-shadow:0 8px 24px #00d47726}
+.notice{border-radius:14px;background:#10291b;border-color:#315c3e;font-size:12px}
+.section-head{margin:28px 0 13px}.section-head h2{font-size:clamp(19px,2.2vw,25px);letter-spacing:-.5px}
+.promo-strip{gap:12px}.promo{border-radius:20px;padding:22px;background:linear-gradient(130deg,#1c5936,#102b1c);box-shadow:inset 0 1px #ffffff12}.promo.gold{background:linear-gradient(130deg,#574321,#292415)}.promo strong{font-size:23px}.promo .promo-icon{font-size:48px}
+.card,.form-card,.panel-glow,.level-card{border-radius:18px;box-shadow:0 10px 28px #0002}
+.card{background:linear-gradient(150deg,#102519,#0b1b12);border-color:#284a34}.card:hover{transform:translateY(-2px);border-color:#35d88a}
+.game-art{border-radius:14px}.game-card{border-radius:17px}.game-info button{border-radius:11px}
+.mobile-page-head h1{letter-spacing:-1.4px}.panel-glow{border-radius:20px}
+.mobile-dock{background:rgba(8,26,16,.96)!important;border:1px solid #315b3e!important;box-shadow:0 12px 40px #0009!important;backdrop-filter:blur(20px)}
+.mobile-dock button{min-height:48px}.mobile-dock button.active{background:#16e58b1c!important;color:#31ee9b!important}
+footer{border-top:1px solid #294d36;padding:28px 14px 110px;text-align:center;color:var(--muted)}
+@media(max-width:700px){
+ body{background:radial-gradient(ellipse at 50% -10%,#17452a 0,transparent 35%),var(--bg)}
+ .topbar{position:sticky;top:0;padding:10px 12px;gap:8px;flex-wrap:nowrap;min-height:64px}
+ .topbar>nav{display:none}
+ .topbar .logo{font-size:18px;white-space:nowrap}.topbar .logo small{font-size:7px;letter-spacing:2px}
+ .header-actions{margin-left:auto;gap:5px;flex-wrap:nowrap}.guest-shortcuts{gap:5px}.guest-shortcut{padding:9px 10px;font-size:10px;border-radius:10px}.demo-pill{display:none}
+ .finance-shortcuts{gap:5px}.finance-shortcut{padding:9px 10px;font-size:9px;border-radius:10px}.header-balance{padding:7px 8px;font-size:9px}.header-balance strong{font-size:11px}
+ .container{padding:13px 12px 28px}.hero{min-height:330px;padding:23px 19px;border-radius:22px;align-items:flex-end}.hero:before{font-size:155px;right:-5px;top:27%;opacity:.42}.hero:after{background:linear-gradient(0deg,#07140bf7 0%,#07140bd9 48%,#07140b20 100%)}.hero-content{max-width:100%;padding-top:95px}.hero h1{font-size:37px;line-height:1.02;letter-spacing:-1.5px;margin:10px 0}.hero p{font-size:13px;line-height:1.55}.eyebrow{font-size:9px;letter-spacing:1.8px}.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px}.hero-actions button{padding:12px 8px;font-size:10px;min-height:46px}
+ .notice{margin:12px 0;padding:12px;font-size:11px;line-height:1.5}
+ .section-head{margin:23px 2px 11px;align-items:center}.section-head h2{font-size:19px;margin:0}.promo-strip{grid-template-columns:1fr;gap:10px;margin:12px 0}.promo{padding:17px;border-radius:17px;min-height:145px}.promo strong{font-size:20px}.promo p{font-size:12px;max-width:75%}.promo .promo-icon{font-size:42px}.promo button{font-size:10px;padding:10px 14px}
+ #homeFeatured{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game-art{height:125px}.game-art .emoji{font-size:58px}.game-info{padding:9px 4px 4px}.game-info h3{font-size:13px}.game-info p{font-size:10px;min-height:30px}.game-info button{font-size:9px;padding:10px 5px}
+ #home>.grid:not(#homeFeatured){grid-template-columns:1fr;gap:9px}#home>.grid:not(#homeFeatured) .card{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px}#home>.grid:not(#homeFeatured) .card h3{font-size:14px;margin:0}#home>.grid:not(#homeFeatured) .card p{font-size:11px;margin:3px 0;flex:1 1 100%}#home>.grid:not(#homeFeatured) .card button{margin-left:auto;padding:9px 11px;font-size:10px}
+ .mobile-page-head{margin:5px 2px 16px}.mobile-page-head h1{font-size:32px}.mobile-page-head p{font-size:12px;margin:5px 0}.form-card{padding:15px}.info-grid{gap:8px}.info-tile{border-radius:13px;padding:12px}.quick-actions{gap:8px}.quick-actions button{min-height:47px}
+ .mobile-dock{left:8px!important;right:8px!important;bottom:7px!important;border-radius:17px!important;padding:7px 5px calc(7px + env(safe-area-inset-bottom))!important}.mobile-dock button small{font-size:9px!important}.mobile-dock button span{font-size:20px!important}
+ footer{padding-bottom:120px}
+}
+@media(max-width:380px){.topbar .logo{font-size:16px}.guest-shortcut{padding:8px 8px;font-size:9px}.finance-shortcut{padding:8px 7px;font-size:8px}.header-balance{display:none!important}.hero h1{font-size:33px}.hero-actions{grid-template-columns:1fr}.hero{min-height:350px}}
 </style>
 </head>
 <body>
