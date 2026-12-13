@@ -18,7 +18,14 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;curso
 .topbar{background:#07130df2;border-bottom:1px solid var(--border);padding:13px 4%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:30;backdrop-filter:blur(14px)}
 .logo{font-size:23px;font-weight:1000;letter-spacing:-1px}.logo span{color:var(--green)}.logo small{display:block;font-size:9px;letter-spacing:4px;color:var(--gold);margin-top:3px}
 nav{display:flex;gap:5px;flex-wrap:wrap}nav button{background:transparent;color:#c6d8cc;border:0;padding:11px 13px;border-radius:8px;font-weight:bold}nav button:hover,nav button.active{background:var(--green);color:#06130b}
-.header-actions{display:flex;gap:8px;align-items:center}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.finance-shortcuts{display:none;align-items:center;gap:7px}
+.finance-shortcuts.visible{display:flex}
+.finance-shortcut{border:1px solid #39764e;background:#123522;color:#dfffea;padding:11px 13px;border-radius:9px;font-size:11px;font-weight:900;letter-spacing:.4px;white-space:nowrap}
+.finance-shortcut.deposit{background:linear-gradient(120deg,#00e58a,#00a85d);border:0;color:#06130b}
+.finance-shortcut:hover{filter:brightness(1.12)}
+.finance-action-message{margin-top:14px;padding:15px;border:1px solid #3b6d49;background:#10291b;border-radius:11px;color:#d5e9da}
+.finance-action-message strong{display:block;color:var(--green);margin-bottom:5px}
 .container{max-width:1400px;margin:auto;padding:24px 18px}
 section{display:none}section.show{display:block}
 h1{font-size:clamp(30px,5vw,54px);margin:12px 0}h2{font-size:25px;margin:10px 0}h3{margin:10px 0}p{line-height:1.5}
@@ -113,7 +120,7 @@ footer{border-top:1px solid var(--border);padding:28px 18px;text-align:center;co
  .topbar{position:sticky;top:0;padding:10px 12px;gap:9px}
  .logo{font-size:19px}.logo small{font-size:8px;letter-spacing:3px}
  .topbar nav{display:none}
- .header-actions{width:auto;margin-left:auto;gap:6px}
+ .header-actions{width:100%;margin-left:0;gap:6px;justify-content:flex-end;flex-wrap:wrap}
  .demo-pill{font-size:8px;padding:7px 8px}
  .header-actions .gold-button{padding:10px 11px;font-size:10px}
  .hero{min-height:335px;padding:24px 18px;border-radius:17px}
@@ -157,6 +164,7 @@ main section,.grid>*{min-width:0}
  .mobile-dock button span{font-size:18px}
  .mobile-dock button small{font-size:8px}
  .header-actions .gold-button{font-size:9px;padding:9px 8px}
+ .finance-shortcut{font-size:8px;padding:8px 7px}
  .hero h1{font-size:clamp(30px,9vw,36px)}
  .game-art{height:125px}
  .game-info{padding-left:3px;padding-right:3px}
@@ -180,7 +188,14 @@ main section,.grid>*{min-width:0}
   <button data-page="account">Minha conta</button>
   <button data-page="wallet">Carteira</button>
  </nav>
- <div class="header-actions"><span class="demo-pill"><i></i> AMBIENTE DEMO</span><button class="gold-button" data-page="account">MINHA \xC1REA</button></div>
+ <div class="header-actions">
+  <div class="finance-shortcuts" id="financeShortcuts" aria-label="Atalhos da carteira" hidden>
+   <button class="finance-shortcut deposit" type="button" data-finance-action="deposit">DEPOSITAR</button>
+   <button class="finance-shortcut" type="button" data-finance-action="withdraw">SACAR</button>
+  </div>
+  <span class="demo-pill"><i></i> AMBIENTE DEMO</span>
+  <button class="gold-button" data-page="account">MINHA \xC1REA</button>
+ </div>
 </header>
 
 <main class="container">
@@ -265,7 +280,15 @@ main section,.grid>*{min-width:0}
   <div class="card"><div class="tag">FAVORITOS</div><h3 id="walletFavorites">0</h3><p class="muted">Jogos salvos na sua lista</p></div>
  </div>
  <div class="section-head"><h2>Recursos financeiros</h2><span class="status-pill">DESATIVADOS NA DEMO</span></div>
- <div class="card finance-disabled"><h3>Depósitos e saques</h3><p class="muted">As funções financeiras permanecem desativadas. Esta versão não coleta dados bancários, não cria cobranças e não inicia transferências.</p></div>
+ <div class="card finance-disabled">
+  <h3>Central de depósitos e saques</h3>
+  <p class="muted">Esta área está preparada visualmente para uma futura integração com uma intermediadora de pagamentos autorizada. Nesta versão demonstrativa, nenhuma operação financeira é iniciada.</p>
+  <div class="finance-action-message" id="financeActionMessage" aria-live="polite">
+   <strong>Área financeira em modo de demonstração</strong>
+   Os atalhos DEPOSITAR e SACAR apenas apresentam esta central. Não informe dados bancários, não há cobrança PIX e nenhum valor é recebido ou transferido.
+  </div>
+  <p class="mobile-note">Status: integração de pagamentos não configurada. Depósitos, saques e saldo em reais permanecem indisponíveis.</p>
+ </div>
 </section>
 <section id="account">
  <div class="eyebrow">\xC1rea do usu\xE1rio</div><h1>Minha <span style="color:#00dc80">conta</span></h1>
@@ -306,6 +329,18 @@ function showPage(id){
 document.addEventListener('click',function(e){
  var target=e.target;
  if(!target || !target.closest)return;
+ var financeAction=target.closest('[data-finance-action]');
+ if(financeAction){
+  var action=financeAction.getAttribute('data-finance-action');
+  showPage('wallet');
+  var message=document.getElementById('financeActionMessage');
+  if(message){
+   message.innerHTML=action==='deposit'
+    ? '<strong>Depósitos indisponíveis nesta demonstração</strong>O botão é apenas um atalho visual. Não existe cobrança PIX, recebimento de valores ou confirmação de depósito nesta versão.'
+    : '<strong>Saques indisponíveis nesta demonstração</strong>O botão é apenas um atalho visual. Não existe saldo em reais, solicitação de saque ou transferência nesta versão.';
+  }
+  return;
+ }
  var o=target.closest('[data-open]');
  if(o){showPage('casino');openGame(o.getAttribute('data-open'));return;}
  var c=target.closest('[data-category]');
@@ -418,6 +453,14 @@ function renderWallet() {
  if (fav) fav.textContent = Number(favorites.length || 0).toLocaleString('pt-BR');
 }
 
+/* Atalhos financeiros aparecem somente quando a sessão demo está autenticada. */
+function setHeaderAuthState(authenticated) {
+ var shortcuts = document.getElementById('financeShortcuts');
+ if (!shortcuts) return;
+ shortcuts.hidden = !authenticated;
+ shortcuts.classList.toggle('visible', Boolean(authenticated));
+}
+
 /* PERFIL LOCAL DE DEMONSTRA\xC7\xC3O: somente apelido fict\xEDcio. */
 async function renderAccount(mode) {
  var root = document.getElementById('accountContent');
@@ -431,6 +474,7 @@ async function renderAccount(mode) {
    credentials: 'same-origin'
   });
   var data = await response.json();
+  setHeaderAuthState(Boolean(data.authenticated && data.user));
 
   if (data.authenticated && data.user) {
    var user = data.user;
@@ -462,6 +506,7 @@ async function renderAccount(mode) {
       method: 'POST',
       credentials: 'same-origin'
      });
+     setHeaderAuthState(false);
      renderAccount('login');
     } catch (e) {
      alert('Não foi possível sair. Tente novamente.');
@@ -471,6 +516,7 @@ async function renderAccount(mode) {
    return;
   }
  } catch (e) {
+  setHeaderAuthState(false);
   root.innerHTML = '<div class="card account-box"><p>Não foi possível conectar ao servidor. Atualize a página e tente novamente.</p></div>';
   return;
  }
@@ -580,6 +626,7 @@ function escapeText(value) {
  });
 }
 
+setHeaderAuthState(false);
 renderGames();
 renderAccount();
 <\/script>
